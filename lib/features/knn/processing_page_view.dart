@@ -1,4 +1,4 @@
-import 'package:algoritma_knn/features/prosessing/controllers/processing_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/processing_controller.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';

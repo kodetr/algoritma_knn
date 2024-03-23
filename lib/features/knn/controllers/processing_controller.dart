@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:algoritma_knn/features/prosessing/models/data.dart';
-import 'package:algoritma_knn/features/prosessing/models/processing.dart';
+import 'package:algoritma_knn/features/knn/models/data.dart';
+import 'package:algoritma_knn/features/knn/models/processing.dart';
 import 'package:algoritma_knn/helper/sql_helper.dart';
 import 'package:algoritma_knn/until/constanta.dart';
 import 'package:get/state_manager.dart';

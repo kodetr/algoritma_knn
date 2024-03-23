@@ -1,6 +1,6 @@
 import 'dart:ffi';
 
-import 'package:algoritma_knn/features/prosessing/controllers/prediksi_output_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/prediksi_output_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:flutter/material.dart';

@@ -1,4 +1,4 @@
-import 'package:algoritma_knn/features/prosessing/controllers/prediksi_input_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/prediksi_input_controller.dart';
 import 'package:get/instance_manager.dart';
 
 class PrediksiInputBinding extends Bindings {

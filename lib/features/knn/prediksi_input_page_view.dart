@@ -1,4 +1,4 @@
-import 'package:algoritma_knn/features/prosessing/controllers/prediksi_input_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/prediksi_input_controller.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
@@ -21,15 +21,20 @@ class PrediksiInputPage extends GetView<PrediksiInputController> {
         actions: [
           IconButton(
             onPressed: () async {
-              if (controller.komposisi.value == '') {
-                CustomSnackBar.showToast(
-                    context, "Data Training & Testing belum di pilih");
-              } else if (controller.komposisi.value == 'Tidak Ada') {
-                await controller.saveDistance(context);
+              List<Map<String, dynamic>> cekTrening =
+                  await controller.readDataTesting();
+
+              if (controller.komposisi.value == 'Tidak Ada') {
+                if (cekTrening.length == 1) {
+                  await controller.saveDistance(context);
+                } else {
+                  CustomSnackBar.showToast(context,
+                      "Tidak bisa di prediksi karena data Testing lebih dari satu");
+                }
               } else {
-                //  await controller.saveDistance(context);
                 CustomSnackBar.showToast(context, "Masih dalam pengembangan");
               }
+
               CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
               CacheManager.saveKomposisi(controller.komposisi.value);
             },

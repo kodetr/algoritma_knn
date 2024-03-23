@@ -1,4 +1,4 @@
-import 'package:algoritma_knn/features/prosessing/controllers/testing_input_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/testing_input_controller.dart';
 import 'package:get/instance_manager.dart';
 
 class TestingInputBinding extends Bindings {

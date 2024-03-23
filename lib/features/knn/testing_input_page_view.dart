@@ -1,4 +1,4 @@
-import 'package:algoritma_knn/features/prosessing/controllers/testing_input_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/testing_input_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';

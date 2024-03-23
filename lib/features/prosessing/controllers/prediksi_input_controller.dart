@@ -1,0 +1,145 @@
+import 'dart:convert';
+import 'dart:math';
+import 'package:algoritma_knn/helper/sql_helper.dart';
+import 'package:algoritma_knn/routes/app_pages.dart';
+import 'package:algoritma_knn/shared/snackbar.dart';
+import 'package:algoritma_knn/until/constanta.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/state_manager.dart';
+import 'package:sqflite/sqflite.dart';
+
+class PrediksiInputController extends GetxController {
+  SQLHelper database = SQLHelper.instance;
+
+  // List<num> testingSeet = [];
+  Rx<num> hasilPrediksi = Rx<num>(0);
+  RxString hasilPrediksiLabel = ''.obs;
+  RxString komposisi = ''.obs;
+
+  final jumlahKContoller = TextEditingController();
+
+  @override
+  void onInit() {
+    jumlahKContoller.text = '3';
+    komposisi.value = 'Tidak Ada';
+    super.onInit();
+  }
+
+  @override
+  void dispose() {
+    jumlahKContoller.dispose();
+    super.dispose();
+  }
+
+  Future<List<Map<String, dynamic>>> readDataTraining() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+
+    if (maps.isNotEmpty) {
+      String json = maps.first['data_training'];
+      List<dynamic> dataList = jsonDecode(json);
+      return List<Map<String, dynamic>>.from(dataList);
+    }
+
+    return [];
+  }
+
+  Future<List<Map<String, dynamic>>> readDataTesting() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBTESTING);
+
+    if (maps.isNotEmpty) {
+      String json = maps.first['data_testing'];
+      List<dynamic> dataList = jsonDecode(json);
+      return List<Map<String, dynamic>>.from(dataList);
+    }
+
+    return [];
+  }
+
+  Future<List<List<num>>> dataTraining() async {
+    List<Map<String, dynamic>> fetchedData = await readDataTraining();
+    List<List<num>> trainingSet = [];
+    if (fetchedData.isNotEmpty) {
+      for (var item in fetchedData) {
+        List<num> numericValues = [];
+        item.forEach((key, value) {
+          if (key != 'class') {
+            num data = num.parse(value.toString());
+            numericValues.add(data);
+          }
+        });
+        trainingSet.add(numericValues);
+      }
+      return trainingSet;
+    }
+    return [];
+  }
+
+  Future<List<num>> dataTesting() async {
+    List<Map<String, dynamic>> fetchedData = await readDataTesting();
+    if (fetchedData.isNotEmpty) {
+      List<num> testingSet = [];
+      for (var item in fetchedData) {
+        item.forEach((key, value) {
+          num data = num.parse(value.toString());
+          testingSet.add(data);
+        });
+      }
+      return testingSet;
+    }
+    return [];
+  }
+
+  num euclideanDistance(List<num> a, List<num> b) {
+    num sum = 0;
+    for (int i = 0; i < a.length; i++) {
+      sum += pow(a[i] - b[i], 2);
+    }
+    return sqrt(sum);
+  }
+
+  Future<void> saveDistance(BuildContext context) async {
+    List<List<num>> training = await dataTraining();
+    List<num> testing = await dataTesting();
+
+    List<num> setData = [];
+    for (var point in training) {
+      num distance = euclideanDistance(testing, point.sublist(0, point.length));
+
+      setData.add(distance);
+    }
+
+    loadDataListDistance(context, setData);
+  }
+
+  Future<void> loadDataListDistance(
+      BuildContext context, List<num> setData) async {
+    Database db = await database.db;
+
+    List<Map<String, dynamic>> fetchedData = await readDataTraining();
+    if (fetchedData.length == setData.length) {
+      for (int i = 0; i < fetchedData.length; i++) {
+        fetchedData[i]['distance'] = setData[i];
+      }
+    }
+
+    fetchedData.sort((a, b) => a['distance'].compareTo(b['distance']));
+
+    String jsonString = jsonEncode(fetchedData);
+    await db.transaction((txn) async {
+      await txn.delete(TBEUCLIDIAN);
+      await txn.insert(
+        TBEUCLIDIAN,
+        {
+          'data_euclidian': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+
+      CustomSnackBar.showToast(context, "Proses selesai");
+      Navigator.pushNamed(context, Routes.PREDIKSIOUTPUT);
+    });
+  }
+}

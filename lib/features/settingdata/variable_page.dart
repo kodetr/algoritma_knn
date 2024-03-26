@@ -1,8 +1,15 @@
+import 'dart:convert';
+
 import 'package:algoritma_knn/features/settingdata/variable_input_page.dart';
+import 'package:algoritma_knn/helper/sql_helper.dart';
+import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
+import 'package:algoritma_knn/until/constanta.dart';
+import 'package:algoritma_knn/until/excel_to_json.dart';
 import 'package:algoritma_knn/widgets/menu_item.dart';
 import 'package:flutter/material.dart';
+import 'package:sqflite/sqflite.dart';
 
 class VariablePage extends StatefulWidget {
   const VariablePage({super.key});
@@ -12,10 +19,50 @@ class VariablePage extends StatefulWidget {
 }
 
 class _VariablePageState extends State<VariablePage> {
+  SQLHelper database = SQLHelper.instance;
+  final List listVariabel = [""];
+
   void refreshPage() {
     setState(() {
       print('test');
     });
+  }
+
+  void addExceltoDB() async {
+    String? excel = await ExcelToJson().convert();
+    var data = jsonDecode(excel!);
+    List list = data['Sheet1'];
+    List<String> listData = [];
+    for (var element in list.elementAt(0).keys) {
+      if (element != 'class') {
+        listData.add(element);
+      }
+    }
+    CacheManager.saveDataVariabel(listData);
+
+    setState(() {
+      CacheManager.loadDataVariabel();
+      saveDataVariabel(CacheManager.loadDataVariabel()!);
+    });
+  }
+
+  saveDataVariabel(List<dynamic> listlabel) async {
+    Database db = await database.db;
+    await db.transaction((txn) async {
+      await txn.delete(TBLVAR);
+
+      for (var element in listlabel) {
+        await txn.insert(
+          TBLVAR,
+          {
+            "label_var": element,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+    });
+    CustomSnackBar.showToast(context, "Berhasil diimport");
+    // Get.back();
   }
 
   @override
@@ -37,15 +84,34 @@ class _VariablePageState extends State<VariablePage> {
             icon: const Icon(Icons.add),
             iconSize: 25,
           ),
-          IconButton(
-            onPressed: () {
-              setState(() {
-                CacheManager.removeVariable();
-              });
+          PopupMenuButton(
+            color: Colors.white,
+            position: PopupMenuPosition.under,
+            icon: const Icon(Icons.more_vert),
+            itemBuilder: (context) {
+              List<PopupMenuEntry> list = [];
+
+              list.add(
+                const PopupMenuItem(
+                  value: 1,
+                  child: Text('Excel'),
+                ),
+              );
+              list.add(
+                const PopupMenuItem(
+                  value: 2,
+                  child: Text('Delete'),
+                ),
+              );
+              return list;
             },
-            color: whiteColor,
-            icon: const Icon(Icons.delete),
-            iconSize: 25,
+            onSelected: (value) async {
+              if (value == 1) {
+                addExceltoDB();
+              } else if (value == 2) {
+                CacheManager.removeVariable();
+              }
+            },
           ),
         ],
       ),

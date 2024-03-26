@@ -28,7 +28,7 @@ class TrainingInputController extends GetxController {
   //   super.dispose();
   // }
 
-  void saveDataHistory(
+  void saveDataTraining(
       BuildContext context, List<Map<String, dynamic>> data) async {
     Database db = await database.db;
 

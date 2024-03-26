@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:algoritma_knn/features/knn/controllers/prediksi_output_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
@@ -15,7 +13,7 @@ class PrediksiOutputPage extends GetView<PrediksiOutputController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'PREDIKSI',
+          'PROCESSING',
         ),
         actions: [
           IconButton(

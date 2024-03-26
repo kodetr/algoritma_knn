@@ -1,8 +1,9 @@
 import 'package:algoritma_knn/features/knn/controllers/prediksi_input_controller.dart';
-import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
+import 'package:algoritma_knn/widgets/buttons.dart';
 import 'package:algoritma_knn/widgets/forms.dart';
+import 'package:algoritma_knn/widgets/menu_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 
@@ -16,30 +17,36 @@ class PrediksiInputPage extends GetView<PrediksiInputController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'PREDIKSI',
+          'PROCESSING',
         ),
         actions: [
           IconButton(
             onPressed: () async {
-              List<Map<String, dynamic>> cekTrening =
-                  await controller.readDataTesting();
+              // List<Map<String, dynamic>> cekTrening =
+              //     await controller.readDataTesting();
 
-              if (controller.komposisi.value == 'Tidak Ada') {
-                if (cekTrening.length == 1) {
-                  await controller.saveDistance(context);
-                } else {
-                  CustomSnackBar.showToast(context,
-                      "Tidak bisa di prediksi karena data Testing lebih dari satu");
-                }
-              } else {
-                CustomSnackBar.showToast(context, "Masih dalam pengembangan");
-              }
+              // if (controller.komposisi.value == 'Tidak Ada') {
+              //   if (cekTrening.length == 1) {
+              await controller.saveDistanceItem(context);
+              //   } else {
+              //     CustomSnackBar.showToast(context,
+              //         "Tidak bisa di prediksi karena data Testing lebih dari satu");
+              //   }
+              // } else {
+              //   await controller.saveDistanceMultiple(context);
+              // }
 
               CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
-              CacheManager.saveKomposisi(controller.komposisi.value);
+              // CacheManager.saveKomposisi(controller.komposisi.value);
             },
             color: whiteColor,
             icon: const Icon(Icons.sync),
+            iconSize: 25,
+          ),
+          IconButton(
+            onPressed: () async {},
+            color: whiteColor,
+            icon: const Icon(Icons.help),
             iconSize: 25,
           ),
         ],
@@ -55,6 +62,81 @@ class PrediksiInputPage extends GetView<PrediksiInputController> {
             const SizedBox(
               height: 30,
             ),
+            Text(
+              'Normalisai',
+              style:
+                  blackTextStyle.copyWith(fontWeight: semiBold, fontSize: 15),
+            ),
+            RichText(
+              textAlign: TextAlign.justify,
+              text: TextSpan(
+                text:
+                    'Melakukan perhitungan Normalisasi Data guna untuk menyelaraskan data dengan interval angka 0-1',
+                style: TextStyle(fontSize: 14.0, color: greyColor),
+              ),
+            ),
+
+            const SizedBox(
+              height: 20,
+            ),
+            Container(
+              height: 170,
+              width: MediaQuery.of(context).size.width,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(40),
+                color: lightBackgroundColor,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Wrap(
+                      spacing: 50,
+                      children: [
+                        MenuItem(
+                          height: 100,
+                          width: 100,
+                          iconWidth: 33,
+                          iconUrl: 'assets/training.png',
+                          title: 'Training',
+                          onTap: () {},
+                        ),
+                        MenuItem(
+                          height: 100,
+                          width: 100,
+                          iconWidth: 40,
+                          iconUrl: 'assets/testing.png',
+                          title: 'Testing',
+                          onTap: () {},
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            CustomFillButton(
+              title: 'Euclidean',
+              color: purpleColor,
+              onPressed: () async {},
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text:
+                      'Menghitung Euclidean Distance pada masing-masing data uji',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 30,
+            ),
 
             CustomFormField(
               title: 'Nilai K',
@@ -64,18 +146,8 @@ class PrediksiInputPage extends GetView<PrediksiInputController> {
               onValidator: (value) {
                 if (value == null ||
                     value.isEmpty ||
-                    ![
-                      '1',
-                      '2',
-                      '3',
-                      '4',
-                      '5',
-                      '6',
-                      '7',
-                      '8',
-                      '9',
-                      '10',
-                    ].contains(value)) {
+                    !['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+                        .contains(value)) {
                   return 'Silakan masukkan angka antara 1 dan 10';
                 }
 
@@ -91,67 +163,48 @@ class PrediksiInputPage extends GetView<PrediksiInputController> {
                 textAlign: TextAlign.justify,
                 text: TextSpan(
                   text:
-                      'K adalah jumlah tetangga terdekat yang akan dipertimbangkan untuk menentukan klasifikasi. Pemilihan nilai K yang tepat sangat krusial karena dapat mempengaruhi performa dari algoritma KNN',
+                      'Menentukan nilai k dengan mengambil nilai terkecil dari distance sesuai K, K adalah jumlah tetangga terdekat yang akan dipertimbangkan untuk menentukan klasifikasi. Pemilihan nilai K yang tepat sangat krusial karena dapat mempengaruhi performa dari algoritma KNN',
                   style: TextStyle(fontSize: 14.0, color: greyColor),
                 ),
               ),
             ),
             const SizedBox(
-              height: 30,
+              height: 15,
             ),
-            Text(
-              'Data Training & Testing',
-              style: blackTextStyle.copyWith(
-                fontSize: 16,
-                fontWeight: semiBold,
-              ),
+            CustomFillButton(
+              title: 'Distance',
+              color: purpleColor,
+              onPressed: () async {},
             ),
             const SizedBox(
-              height: 8,
+              height: 25,
             ),
-            InputDecorator(
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(15),
-                  ),
-                ),
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton(
-                  hint: Obx(
-                    () => Text(
-                      controller.komposisi.value.isNotEmpty
-                          ? controller.komposisi.value
-                          : 'Pilih...',
-                      style: blackTextStyle.copyWith(
-                        fontWeight: medium,
-                      ),
-                    ),
-                  ),
-                  isDense: true,
-                  isExpanded: true,
-                  items: ['Tidak Ada', '60:40', '70:30', '80:20', '90:10']
-                      .map((value) {
-                    return DropdownMenuItem(
-                      value: value,
-                      child: Text(
-                        value,
-                        style: blackTextStyle.copyWith(fontWeight: medium),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: (value) async {
-                    controller.komposisi.value = value.toString();
-                  },
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text:
+                      'Ambil jumlah kelas terbanyak dari nilai k yang sudah di tentukan untuk hasil prediksi',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
                 ),
               ),
             ),
             const SizedBox(
+              height: 10,
+            ),
+            CustomFillButton(
+              title: 'Jumlah Class',
+              color: purpleColor,
+              onPressed: () async {},
+            ),
+
+            const SizedBox(
               height: 30,
             ),
+
             // Text(
-            //   'Hasil Prediksi',
+            //   'Uji Performa',
             //   style: blackTextStyle.copyWith(
             //     fontSize: 16,
             //     fontWeight: semiBold,
@@ -160,12 +213,61 @@ class PrediksiInputPage extends GetView<PrediksiInputController> {
             // const SizedBox(
             //   height: 8,
             // ),
-            // Obx(
-            //   () => Text(
-            //     '${controller.hasilPrediksi.value} = ${controller.hasilPrediksiLabel}',
-            //     style:
-            //         blackTextStyle.copyWith(fontWeight: semiBold, fontSize: 30),
+            // InputDecorator(
+            //   decoration: const InputDecoration(
+            //     border: OutlineInputBorder(
+            //       borderRadius: BorderRadius.all(
+            //         Radius.circular(15),
+            //       ),
+            //     ),
             //   ),
+            //   child: DropdownButtonHideUnderline(
+            //     child: DropdownButton(
+            //       hint: Obx(
+            //         () => Text(
+            //           controller.komposisi.value.isNotEmpty
+            //               ? controller.komposisi.value
+            //               : 'Pilih...',
+            //           style: blackTextStyle.copyWith(
+            //             fontWeight: medium,
+            //           ),
+            //         ),
+            //       ),
+            //       isDense: true,
+            //       isExpanded: true,
+            //       items: ['Tidak Ada', '60:40', '70:30', '80:20', '90:10']
+            //           .map((value) {
+            //         return DropdownMenuItem(
+            //           value: value,
+            //           child: Text(
+            //             value,
+            //             style: blackTextStyle.copyWith(fontWeight: medium),
+            //           ),
+            //         );
+            //       }).toList(),
+            //       onChanged: (value) async {
+            //         controller.komposisi.value = value.toString();
+            //       },
+            //     ),
+            //   ),
+            // ),
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+            //   child: RichText(
+            //     textAlign: TextAlign.justify,
+            //     text: TextSpan(
+            //       text:
+            //           'Exp: Jika menerapkan dengan rasio 70% : 30% maksudnya 70% training dan 30% testing, data dibagi berdasarkan banyak data dari tabel Training',
+            //       style: TextStyle(fontSize: 14.0, color: greyColor),
+            //     ),
+            //   ),
+            // ),
+            // const SizedBox(
+            //   height: 30,
+            // ),
+            // const CustomFillButton(
+            //   title: 'UJI',
+            //   color: Color(0xff020518),
             // ),
             const SizedBox(
               height: 50,

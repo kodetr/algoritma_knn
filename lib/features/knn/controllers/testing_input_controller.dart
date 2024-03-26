@@ -58,14 +58,14 @@ class TestingInputController extends GetxController {
     return columnNames;
   }
 
-  // Future<List<String>> getDBClass() async {
-  //   Database db = await database.db;
-  //   final List<Map<String, dynamic>> data = await db.query(TBLCLASS);
+  Future<List<String>> getDBClass() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> data = await db.query(TBLCLASS);
 
-  //   final List<String> columnNames =
-  //       data.map((row) => row['label_class'].toString()).toList();
-  //   return columnNames;
-  // }
+    final List<String> columnNames =
+        data.map((row) => row['label_class'].toString()).toList();
+    return columnNames;
+  }
 
   List<PlutoColumn> getColumnsLabels(List<String> columnNames) {
     return columnNames

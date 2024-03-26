@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:algoritma_knn/features/knn/models/data.dart';
-import 'package:algoritma_knn/features/knn/models/processing.dart';
 import 'package:algoritma_knn/helper/sql_helper.dart';
 import 'package:algoritma_knn/until/constanta.dart';
 import 'package:get/state_manager.dart';
@@ -9,30 +7,6 @@ import 'package:sqflite/sqflite.dart';
 
 class ProcessingController extends GetxController {
   SQLHelper database = SQLHelper.instance;
-
-  @override
-  void onInit() {
-    getAllData();
-    getAllDataProcessing();
-    super.onInit();
-  }
-
-  Future<List<Processing>> getAllDataProcessing() async {
-    Database db = await database.db;
-    var result = await db.query(TBLPROCESSING);
-    List<Processing> list = result.isNotEmpty
-        ? result.map((c) => Processing.fromMap(c)).toList()
-        : [];
-    return list;
-  }
-
-  Future<List<Data>> getAllData() async {
-    Database db = await database.db;
-    var result = await db.query(TBLDATA);
-    List<Data> list =
-        result.isNotEmpty ? result.map((c) => Data.fromMap(c)).toList() : [];
-    return list;
-  }
 
   Future<List<Map<String, dynamic>>> readDataHistoryTraining() async {
     Database db = await database.db;

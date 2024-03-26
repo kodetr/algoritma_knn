@@ -16,6 +16,9 @@ dependencies:
   flutter_smart_dialog: ^4.9.6
   pluto_grid: ^7.0.2
   url_launcher: ^6.0.9 
+  file_picker: ^8.0.0+1
+  excel: ^4.0.3
+  excel_facility: ^1.0.1
 
 dev_dependencies:
   flutter_test:

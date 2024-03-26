@@ -73,7 +73,12 @@ class ProcessingPage extends GetView<ProcessingController> {
               ),
               ResultItemForm(
                 widgetImage: const AssetImage('assets/kmean.png'),
-                name: 'K-Mean',
+                name: 'K-Means',
+                onTap: () {},
+              ),
+              ResultItemForm(
+                widgetImage: const AssetImage('assets/apriori.png'),
+                name: 'Apriori',
                 onTap: () {},
               ),
               ResultItemForm(
@@ -217,7 +222,7 @@ class SettingDialog extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Menu Processing',
+              'Menu',
               style: blackTextStyle.copyWith(
                 fontSize: 16,
                 fontWeight: semiBold,
@@ -283,7 +288,7 @@ class MenuProcessingDialog extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Menu Processing',
+              'Menu',
               style: blackTextStyle.copyWith(
                 fontSize: 16,
                 fontWeight: semiBold,
@@ -316,7 +321,7 @@ class MenuProcessingDialog extends StatelessWidget {
                   MenuItem(
                     iconWidth: 45,
                     iconUrl: 'assets/prediksi.png',
-                    title: 'Prediksi',
+                    title: 'Processing',
                     onTap: () {
                       Navigator.pushNamed(context, Routes.PREDIKSIINPUT);
                     },
@@ -331,61 +336,61 @@ class MenuProcessingDialog extends StatelessWidget {
   }
 }
 
-class TabelDataTrainingDialog extends GetView<ProcessingController> {
-  const TabelDataTrainingDialog({Key? key}) : super(key: key);
+// class TabelDataTrainingDialog extends GetView<ProcessingController> {
+//   const TabelDataTrainingDialog({Key? key}) : super(key: key);
 
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      alignment: Alignment.bottomCenter,
-      content: Container(
-        height: 530,
-        width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.all(30),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(40),
-          color: lightBackgroundColor,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'DATA TRAINING',
-              style: blackTextStyle.copyWith(
-                fontSize: 16,
-                fontWeight: semiBold,
-              ),
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            Center(
-              child: Wrap(
-                spacing: 29,
-                runSpacing: 25,
-                children: [
-                  SingleChildScrollView(
-                      child: FutureBuilder(
-                    future: controller.getAllDataProcessing(),
-                    builder: (context, snapshot) {
-                      if (snapshot.data != null) {
-                        return Container();
-                      } else {
-                        return DataTable(
-                          columns: const [],
-                          rows: const [],
-                        );
-                      }
-                    },
-                  ))
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return AlertDialog(
+//       backgroundColor: Colors.transparent,
+//       insetPadding: EdgeInsets.zero,
+//       alignment: Alignment.bottomCenter,
+//       content: Container(
+//         height: 530,
+//         width: MediaQuery.of(context).size.width,
+//         padding: const EdgeInsets.all(30),
+//         decoration: BoxDecoration(
+//           borderRadius: BorderRadius.circular(40),
+//           color: lightBackgroundColor,
+//         ),
+//         child: Column(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             Text(
+//               'DATA TRAINING',
+//               style: blackTextStyle.copyWith(
+//                 fontSize: 16,
+//                 fontWeight: semiBold,
+//               ),
+//             ),
+//             const SizedBox(
+//               height: 30,
+//             ),
+//             // Center(
+//             //   child: Wrap(
+//             //     spacing: 29,
+//             //     runSpacing: 25,
+//             //     children: [
+//             //       SingleChildScrollView(
+//             //           child: FutureBuilder(
+//             //         future: controller.getAllDataProcessing(),
+//             //         builder: (context, snapshot) {
+//             //           if (snapshot.data != null) {
+//             //             return Container();
+//             //           } else {
+//             //             return DataTable(
+//             //               columns: const [],
+//             //               rows: const [],
+//             //             );
+//             //           }
+//             //         },
+//             //       ))
+//             //     ],
+//             //   ),
+//             // ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }

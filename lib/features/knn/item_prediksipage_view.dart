@@ -1,12 +1,12 @@
-import 'package:algoritma_knn/features/knn/controllers/prediksi_output_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/item_prediksi_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 
-class PrediksiOutputPage extends GetView<PrediksiOutputController> {
-  const PrediksiOutputPage({super.key});
+class ItemPrediksiPage extends GetView<ItemPrediksiController> {
+  const ItemPrediksiPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -116,7 +116,7 @@ class PrediksiOutputPage extends GetView<PrediksiOutputController> {
   }
 }
 
-class PrediksiDialog extends GetView<PrediksiOutputController> {
+class PrediksiDialog extends GetView<ItemPrediksiController> {
   const PrediksiDialog({Key? key}) : super(key: key);
 
   @override

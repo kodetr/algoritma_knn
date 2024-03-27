@@ -16,7 +16,7 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     Timer(const Duration(seconds: 3), () {
       Navigator.pushNamedAndRemoveUntil(
-          context, Routes.PROCESSING, (route) => false);
+          context, Routes.ALGORITMA, (route) => false);
     });
     super.initState();
   }

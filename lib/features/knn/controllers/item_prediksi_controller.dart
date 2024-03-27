@@ -8,7 +8,7 @@ import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:sqflite/sqflite.dart';
 
-class PrediksiOutputController extends GetxController {
+class ItemPrediksiController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
   PlutoGridStateManager? stateManager;

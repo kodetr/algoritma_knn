@@ -1,264 +1,275 @@
 import 'package:algoritma_knn/features/knn/controllers/processing_controller.dart';
-import 'package:algoritma_knn/routes/app_pages.dart';
-import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
-import 'package:algoritma_knn/until/cache_manager.dart';
+import 'package:algoritma_knn/widgets/buttons.dart';
+import 'package:algoritma_knn/widgets/forms.dart';
 import 'package:algoritma_knn/widgets/menu_item.dart';
-import 'package:algoritma_knn/widgets/result_item.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
+import 'package:get/state_manager.dart';
 
 class ProcessingPage extends GetView<ProcessingController> {
-  final searchController = TextEditingController(text: '');
-
-  // NotepadModel? selectedNotepads;
-
   ProcessingPage({super.key});
+
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'ALGORITMA',
+          'PROCESSING',
         ),
         actions: [
-          IconButton(
-            onPressed: () {
-              showDialog(
-                  context: context,
-                  builder: (context) => const SettingDialog());
-            },
-            color: whiteColor,
-            icon: const Icon(Icons.settings),
-            iconSize: 25,
-          )
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 24,
-        ),
-        children: [
-          const SizedBox(
-            height: 30,
-          ),
+          //   IconButton(
+          //     onPressed: () async {
+          // List<Map<String, dynamic>> cekTrening =
+          //     await controller.readDataTesting();
 
-          GridView(
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                mainAxisSpacing: 15,
-                crossAxisSpacing: 15,
-                crossAxisCount: 2,
-                childAspectRatio: 1),
-            scrollDirection: Axis.vertical,
-            shrinkWrap: true,
-            reverse: false,
-            children: [
-              ResultItemForm(
-                widgetImage: const AssetImage('assets/knn.png'),
-                name: 'K-NN',
-                onTap: () {
-                  if (CacheManager.loadDataClass() != null &&
-                      CacheManager.loadDataVariabel() != null &&
-                      CacheManager.loadDataTitle() != null &&
-                      CacheManager.loadDataTitle() != null) {
-                    showDialog(
-                        context: context,
-                        builder: (context) => const MenuProcessingDialog());
-                  } else {
-                    CustomSnackBar.showToast(context, "Setting terlebih dulu");
-                  }
-                },
-              ),
-              ResultItemForm(
-                widgetImage: const AssetImage('assets/kmean.png'),
-                name: 'K-Means',
-                onTap: () {},
-              ),
-              ResultItemForm(
-                widgetImage: const AssetImage('assets/apriori.png'),
-                name: 'Apriori',
-                onTap: () {},
-              ),
-              ResultItemForm(
-                widgetImage: const AssetImage('assets/profile.png'),
-                name: 'Developer',
-                onTap: () {
-                  Navigator.pushNamed(context, Routes.TENTANG);
-                },
-              ),
-            ],
-          ),
+          // if (controller.komposisi.value == 'Tidak Ada') {
+          //   if (cekTrening.length == 1) {
+          // await controller.saveDistanceItem(context);
+          //   } else {
+          //     CustomSnackBar.showToast(context,
+          //         "Tidak bisa di prediksi karena data Testing lebih dari satu");
+          //   }
+          // } else {
+          //   await controller.saveDistanceMultiple(context);
+          // }
 
-          // const SizedBox(
-          //   height: 14,
-          // ),
-          // CustomFormField(
-          //   title: 'Cari sesuai data...',
-          //   isShowTitle: false,
-          //   controller: searchController,
-          // ),
-          // const SizedBox(
-          //   height: 40,
-          // ),
-          // Text(
-          //   'Data List',
-          //   style: blackTextStyle.copyWith(
-          //     fontSize: 16,
-          //     fontWeight: semiBold,
-          //   ),
-          // ),
-          // const SizedBox(
-          //   height: 14,
-          // ),
-          // Wrap(
-          //   spacing: 17,
-          //   runSpacing: 17,
-          //   children: state.notepads.map((dataNotepads) {
-          //     return GestureDetector(
-          //       onTap: () {
-          //         selectedNotepads = dataNotepads;
-          //       },
-          //       child: DataNotepadItem(
-          //         dataNotepad: dataNotepads,
-          //         isSelected: dataNotepads.id == selectedNotepads?.id,
-          //       ),
-          //     );
-          //   }).toList(),
-          // ),
-          // ListView.builder(
-          //   physics: const BouncingScrollPhysics(),
-          //   scrollDirection: Axis.vertical,
-          //   shrinkWrap: true,
-          //   itemCount: 3,
-          //   itemBuilder: (context, index) {
-          //     // Kehamilan k = controller.all[index];
-
-          //     return ResultListExpenable(
-          //       widget: ExpansionTile(
-          //         textColor: Colors.white,
-          //         collapsedTextColor: Colors.white,
-          //         leading: Container(
-          //           width: 50,
-          //           height: 100,
-          //           decoration: BoxDecoration(
-          //             border: Border.all(width: 2),
-          //             shape: BoxShape.circle,
-          //             color: Colors.blue,
-          //           ),
-          //           child: const Column(
-          //             crossAxisAlignment: CrossAxisAlignment.center,
-          //             mainAxisAlignment: MainAxisAlignment.center,
-          //             children: <Widget>[
-          //               Text('1'),
-          //             ],
-          //           ),
-          //         ),
-          //         title: Text(
-          //           'Penerapan baik benar',
-          //           style: blackTextStyle.copyWith(
-          //             fontSize: 14,
-          //             fontWeight: FontWeight.w900,
-          //           ),
-          //         ),
-          //         subtitle: Text(
-          //           'Est quis ex nulla veniam ullamco mollit ipsum qui deserunt et.',
-          //           style: blackTextStyle.copyWith(
-          //             fontSize: 11,
-          //             fontWeight: medium,
-          //           ),
-          //         ),
-          //         shape: const Border(
-          //           bottom: BorderSide.none,
-          //           top: BorderSide.none,
-          //         ),
-          //         children: [
-          //           ResultProcessing(
-          //             judul: 'as',
-          //             deskripsi: 'asa',
-          //             onTapDetail: () async {
-          //               // showDialog(
-          //               //     context: context,
-          //               //     builder: (context) =>
-          //               //         const TabelDataTrainingDialog());
-
-          //               // print(await controller.readDataHistory());
-          //               for (var element
-          //                   in await controller.readDataHistoryTraining()) {
-          //                 print(element['class']);
-          //               }
-          //             },
-          //           )
-          //         ],
-          //       ),
-          //     );
+          // CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
+          // CacheManager.saveKomposisi(controller.komposisi.value);
           //   },
+          //   color: whiteColor,
+          //   icon: const Icon(Icons.sync),
+          //   iconSize: 25,
           // ),
+          IconButton(
+            onPressed: () async {},
+            color: whiteColor,
+            icon: const Icon(Icons.help),
+            iconSize: 25,
+          ),
         ],
       ),
-    );
-  }
-}
-
-class SettingDialog extends StatelessWidget {
-  const SettingDialog({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      alignment: Alignment.bottomCenter,
-      content: Container(
-        height: 230,
-        width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.all(30),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(40),
-          color: lightBackgroundColor,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 24,
+          ),
           children: [
+            const SizedBox(
+              height: 30,
+            ),
             Text(
-              'Menu',
-              style: blackTextStyle.copyWith(
-                fontSize: 16,
-                fontWeight: semiBold,
+              'Normalisai',
+              style:
+                  blackTextStyle.copyWith(fontWeight: semiBold, fontSize: 15),
+            ),
+            RichText(
+              textAlign: TextAlign.justify,
+              text: TextSpan(
+                text:
+                    'Melakukan perhitungan Normalisasi Data guna untuk menyelaraskan data dengan interval angka 0-1',
+                style: TextStyle(fontSize: 14.0, color: greyColor),
+              ),
+            ),
+
+            const SizedBox(
+              height: 20,
+            ),
+            Container(
+              height: 170,
+              width: MediaQuery.of(context).size.width,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(40),
+                color: lightBackgroundColor,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Wrap(
+                      spacing: 50,
+                      children: [
+                        MenuItem(
+                          height: 100,
+                          width: 100,
+                          iconWidth: 33,
+                          iconUrl: 'assets/training.png',
+                          title: 'Training',
+                          onTap: () {},
+                        ),
+                        MenuItem(
+                          height: 100,
+                          width: 100,
+                          iconWidth: 40,
+                          iconUrl: 'assets/testing.png',
+                          title: 'Testing',
+                          onTap: () {},
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            CustomFillButton(
+              title: 'Euclidean',
+              color: purpleColor,
+              onPressed: () async {},
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text:
+                      'Menghitung Euclidean Distance pada masing-masing data uji',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
+                ),
               ),
             ),
             const SizedBox(
               height: 30,
             ),
-            Center(
-              child: Wrap(
-                spacing: 29,
-                runSpacing: 25,
-                children: [
-                  MenuItem(
-                    iconUrl: 'assets/title.png',
-                    title: 'Judul',
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.TITLEINPUT);
-                    },
-                  ),
-                  MenuItem(
-                    iconUrl: 'assets/variable.png',
-                    title: 'Variabel',
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.VARIABEL);
-                    },
-                  ),
-                  MenuItem(
-                    iconUrl: 'assets/class.png',
-                    title: 'Class',
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.CLASS);
-                    },
-                  ),
-                ],
+
+            CustomFormField(
+              title: 'Nilai K',
+              filled: false,
+              inputType: TextInputType.number,
+              controller: controller.jumlahKContoller,
+              onValidator: (value) {
+                if (value == null ||
+                    value.isEmpty ||
+                    !['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+                        .contains(value)) {
+                  return 'Silakan masukkan angka antara 1 dan 10';
+                }
+
+                return null; // Input is valid
+              },
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text:
+                      'Menentukan nilai k dengan mengambil nilai terkecil dari distance sesuai K, K adalah jumlah tetangga terdekat yang akan dipertimbangkan untuk menentukan klasifikasi. Pemilihan nilai K yang tepat sangat krusial karena dapat mempengaruhi performa dari algoritma KNN',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
+                ),
               ),
+            ),
+            const SizedBox(
+              height: 15,
+            ),
+            CustomFillButton(
+              title: 'Distance',
+              color: purpleColor,
+              onPressed: () async {},
+            ),
+            const SizedBox(
+              height: 25,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text:
+                      'Ambil jumlah kelas terbanyak dari nilai k yang sudah di tentukan untuk hasil prediksi',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            CustomFillButton(
+              title: 'Jumlah Class',
+              color: purpleColor,
+              onPressed: () async {},
+            ),
+
+            const SizedBox(
+              height: 30,
+            ),
+
+            // Text(
+            //   'Uji Performa',
+            //   style: blackTextStyle.copyWith(
+            //     fontSize: 16,
+            //     fontWeight: semiBold,
+            //   ),
+            // ),
+            // const SizedBox(
+            //   height: 8,
+            // ),
+            // InputDecorator(
+            //   decoration: const InputDecoration(
+            //     border: OutlineInputBorder(
+            //       borderRadius: BorderRadius.all(
+            //         Radius.circular(15),
+            //       ),
+            //     ),
+            //   ),
+            //   child: DropdownButtonHideUnderline(
+            //     child: DropdownButton(
+            //       hint: Obx(
+            //         () => Text(
+            //           controller.komposisi.value.isNotEmpty
+            //               ? controller.komposisi.value
+            //               : 'Pilih...',
+            //           style: blackTextStyle.copyWith(
+            //             fontWeight: medium,
+            //           ),
+            //         ),
+            //       ),
+            //       isDense: true,
+            //       isExpanded: true,
+            //       items: ['Tidak Ada', '60:40', '70:30', '80:20', '90:10']
+            //           .map((value) {
+            //         return DropdownMenuItem(
+            //           value: value,
+            //           child: Text(
+            //             value,
+            //             style: blackTextStyle.copyWith(fontWeight: medium),
+            //           ),
+            //         );
+            //       }).toList(),
+            //       onChanged: (value) async {
+            //         controller.komposisi.value = value.toString();
+            //       },
+            //     ),
+            //   ),
+            // ),
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+            //   child: RichText(
+            //     textAlign: TextAlign.justify,
+            //     text: TextSpan(
+            //       text:
+            //           'Exp: Jika menerapkan dengan rasio 70% : 30% maksudnya 70% training dan 30% testing, data dibagi berdasarkan banyak data dari tabel Training',
+            //       style: TextStyle(fontSize: 14.0, color: greyColor),
+            //     ),
+            //   ),
+            // ),
+            // const SizedBox(
+            //   height: 30,
+            // ),
+            // const CustomFillButton(
+            //   title: 'UJI',
+            //   color: Color(0xff020518),
+            // ),
+            const SizedBox(
+              height: 50,
             ),
           ],
         ),
@@ -266,131 +277,3 @@ class SettingDialog extends StatelessWidget {
     );
   }
 }
-
-class MenuProcessingDialog extends StatelessWidget {
-  const MenuProcessingDialog({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      alignment: Alignment.bottomCenter,
-      content: Container(
-        height: 230,
-        width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.all(30),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(40),
-          color: lightBackgroundColor,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Menu',
-              style: blackTextStyle.copyWith(
-                fontSize: 16,
-                fontWeight: semiBold,
-              ),
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            Center(
-              child: Wrap(
-                spacing: 29,
-                runSpacing: 25,
-                children: [
-                  MenuItem(
-                    iconWidth: 33,
-                    iconUrl: 'assets/training.png',
-                    title: 'Training',
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.TRAININGINPUT);
-                    },
-                  ),
-                  MenuItem(
-                    iconWidth: 40,
-                    iconUrl: 'assets/testing.png',
-                    title: 'Testing',
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.TESTINGINPUT);
-                    },
-                  ),
-                  MenuItem(
-                    iconWidth: 45,
-                    iconUrl: 'assets/prediksi.png',
-                    title: 'Processing',
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.PREDIKSIINPUT);
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// class TabelDataTrainingDialog extends GetView<ProcessingController> {
-//   const TabelDataTrainingDialog({Key? key}) : super(key: key);
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return AlertDialog(
-//       backgroundColor: Colors.transparent,
-//       insetPadding: EdgeInsets.zero,
-//       alignment: Alignment.bottomCenter,
-//       content: Container(
-//         height: 530,
-//         width: MediaQuery.of(context).size.width,
-//         padding: const EdgeInsets.all(30),
-//         decoration: BoxDecoration(
-//           borderRadius: BorderRadius.circular(40),
-//           color: lightBackgroundColor,
-//         ),
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             Text(
-//               'DATA TRAINING',
-//               style: blackTextStyle.copyWith(
-//                 fontSize: 16,
-//                 fontWeight: semiBold,
-//               ),
-//             ),
-//             const SizedBox(
-//               height: 30,
-//             ),
-//             // Center(
-//             //   child: Wrap(
-//             //     spacing: 29,
-//             //     runSpacing: 25,
-//             //     children: [
-//             //       SingleChildScrollView(
-//             //           child: FutureBuilder(
-//             //         future: controller.getAllDataProcessing(),
-//             //         builder: (context, snapshot) {
-//             //           if (snapshot.data != null) {
-//             //             return Container();
-//             //           } else {
-//             //             return DataTable(
-//             //               columns: const [],
-//             //               rows: const [],
-//             //             );
-//             //           }
-//             //         },
-//             //       ))
-//             //     ],
-//             //   ),
-//             // ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }

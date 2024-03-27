@@ -6,7 +6,7 @@ abstract class Routes {
   static const VARIABEL = _Paths.VARIABEL;
   static const CLASS = _Paths.CLASS;
   static const TITLEINPUT = _Paths.TITLEINPUT;
-  static const PROCESSING = _Paths.PROCESSING;
+  static const ALGORITMA = _Paths.ALGORITMA;
   static const TRAININGINPUT = _Paths.TRAININGINPUT;
   static const TESTINGINPUT = _Paths.TESTINGINPUT;
   static const PREDIKSIINPUT = _Paths.PREDIKSIINPUT;
@@ -20,7 +20,7 @@ abstract class _Paths {
   static const VARIABEL = '/variabel';
   static const CLASS = '/class';
   static const TITLEINPUT = '/title-input';
-  static const PROCESSING = '/processing';
+  static const ALGORITMA = '/algoritma';
   static const TRAININGINPUT = '/training-input';
   static const TESTINGINPUT = '/testing-input';
   static const PREDIKSIINPUT = '/prediksi-input';

@@ -1,4 +1,5 @@
 import 'package:algoritma_knn/features/knn/controllers/processing_controller.dart';
+import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/widgets/buttons.dart';
 import 'package:algoritma_knn/widgets/forms.dart';
@@ -98,7 +99,9 @@ class ProcessingPage extends GetView<ProcessingController> {
                           iconWidth: 33,
                           iconUrl: 'assets/training.png',
                           title: 'Training',
-                          onTap: () {},
+                          onTap: () {
+                            controller.saveNorTraining(context);
+                          },
                         ),
                         MenuItem(
                           height: 100,
@@ -106,7 +109,9 @@ class ProcessingPage extends GetView<ProcessingController> {
                           iconWidth: 40,
                           iconUrl: 'assets/testing.png',
                           title: 'Testing',
-                          onTap: () {},
+                          onTap: () {
+                            controller.saveNorTesting(context);
+                          },
                         ),
                       ],
                     ),

@@ -15,7 +15,7 @@ class TrainingNorController extends GetxController {
   PlutoGridStateManager? stateManager;
 
   List<PlutoRow> rows = <PlutoRow>[].obs;
-  RxString jsonTesting = ''.obs;
+  RxString jsonTraning = ''.obs;
 
   @override
   void onInit() {
@@ -101,9 +101,9 @@ class TrainingNorController extends GetxController {
   // }
 
   List<PlutoRow> getRowsFromData() {
-    if (jsonTesting.value.isNotEmpty) {
+    if (jsonTraning.value.isNotEmpty) {
       List<Map<String, dynamic>> data = [];
-      List<dynamic> dataListTesting = jsonDecode(jsonTesting.value);
+      List<dynamic> dataListTesting = jsonDecode(jsonTraning.value);
 
       for (var element in dataListTesting) {
         // print(element.keys.elementAt(1));
@@ -122,9 +122,9 @@ class TrainingNorController extends GetxController {
 
   Future<void> loadTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBNORTRAINING);
     if (maps.isNotEmpty) {
-      jsonTesting.value = maps.first['data_training'];
+      jsonTraning.value = maps.first['data_training'];
     }
   }
 }

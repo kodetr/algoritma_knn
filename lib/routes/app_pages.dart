@@ -2,10 +2,14 @@ import 'package:algoritma_knn/features/knn/bindings/processingbinding.dart';
 import 'package:algoritma_knn/features/knn/bindings/item_prediksi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/algortma_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/testing_binding.dart';
+import 'package:algoritma_knn/features/knn/bindings/testing_normalisasi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/training_binding.dart';
+import 'package:algoritma_knn/features/knn/bindings/training_normalisasi_binding.dart';
 import 'package:algoritma_knn/features/knn/item_prediksi_page_view.dart';
 import 'package:algoritma_knn/features/knn/processing_page_view.dart';
+import 'package:algoritma_knn/features/knn/testing_normalisasi_page_view.dart';
 import 'package:algoritma_knn/features/knn/testing_page_view.dart';
+import 'package:algoritma_knn/features/knn/training_normalisasi_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_page_view.dart';
 import 'package:algoritma_knn/features/knn/algoritma_page_view.dart';
 import 'package:algoritma_knn/features/settingdata/class_page.dart';
@@ -39,9 +43,17 @@ class AppPages {
         page: () => const TrainingPage(),
         binding: TrainingBinding()),
     GetPage(
+        name: _Paths.TRAININGNOR,
+        page: () => const TrainingNorPage(),
+        binding: TrainingNorBinding()),
+    GetPage(
         name: _Paths.TESTING,
         page: () => const TestingPage(),
         binding: TestingBinding()),
+    GetPage(
+        name: _Paths.TESTINGNOR,
+        page: () => const TestingNorPage(),
+        binding: TestingNorBinding()),
     GetPage(
         name: _Paths.PROCESSING,
         page: () => ProcessingPage(),

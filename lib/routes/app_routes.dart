@@ -8,6 +8,8 @@ abstract class Routes {
   static const TITLEINPUT = _Paths.TITLEINPUT;
   static const ALGORITMA = _Paths.ALGORITMA;
   static const TRAINING = _Paths.TRAINING;
+  static const TRAININGNOR = _Paths.TRAININGNOR;
+  static const TESTINGNOR = _Paths.TESTINGNOR;
   static const TESTING = _Paths.TESTING;
   static const PROCESSING = _Paths.PROCESSING;
   static const ITEMPREDIKSI = _Paths.ITEMPREDIKSI;
@@ -22,6 +24,8 @@ abstract class _Paths {
   static const TITLEINPUT = '/title-input';
   static const ALGORITMA = '/algoritma';
   static const TRAINING = '/training';
+  static const TRAININGNOR = '/training-normalisasi';
+  static const TESTINGNOR = '/testing-normalisasi';
   static const TESTING = '/testing';
   static const PROCESSING = '/processing';
   static const ITEMPREDIKSI = '/item-prediksi';

@@ -1,7 +1,5 @@
-import 'dart:convert';
 import 'package:algoritma_knn/features/knn/controllers/training_normalisasi_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
-import 'package:algoritma_knn/until/excel_to_json.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
@@ -20,73 +18,19 @@ class TrainingNorPage extends GetView<TrainingNorController> {
         actions: [
           IconButton(
             onPressed: () {
-              controller.stateManager!.appendNewRows(count: 1);
+              List<Map<String, dynamic>> modifiedData =
+                  controller.stateManager!.rows.map((PlutoRow row) {
+                return row.cells.map((key, value) {
+                  return MapEntry(key, value.value); // Dapatkan nilai sel
+                });
+              }).toList();
+              // print(modifiedData);
+
+              controller.saveDataTraining(context, modifiedData);
             },
             color: whiteColor,
-            icon: const Icon(Icons.add),
+            icon: const Icon(Icons.save),
             iconSize: 25,
-          ),
-          PopupMenuButton(
-            color: Colors.white,
-            position: PopupMenuPosition.under,
-            icon: const Icon(Icons.more_vert),
-            itemBuilder: (context) {
-              List<PopupMenuEntry> list = [];
-              list.add(
-                const PopupMenuItem(
-                  value: 1,
-                  child: Text('Save'),
-                ),
-              );
-              list.add(
-                const PopupMenuItem(
-                  value: 2,
-                  child: Text('Excel'),
-                ),
-              );
-              list.add(
-                const PopupMenuItem(
-                  value: 3,
-                  child: Text('Delete'),
-                ),
-              );
-
-              return list;
-            },
-            onSelected: (value) async {
-              if (value == 1) {
-                List<Map<String, dynamic>> modifiedData =
-                    controller.stateManager!.rows.map((PlutoRow row) {
-                  return row.cells.map((key, value) {
-                    return MapEntry(key, value.value); // Dapatkan nilai sel
-                  });
-                }).toList();
-                // print(modifiedData);
-
-                controller.saveDataTraining(context, modifiedData);
-
-                //! for (var element in modifiedData) {
-                //!   // print(element['X']); // mengambil data X
-                //!   // print(element.keys.elementAt(0)); // mengambil kolom
-
-                //!   element.forEach((key, value) {
-                //!     print(key);
-                //!   });
-                //! }
-              } else if (value == 2) {
-                var excel = await ExcelToJson().convert();
-                var data = jsonDecode(excel!);
-                List list = data['Sheet1'];
-                List<Map<String, dynamic>> listData = [];
-                for (var element in list) {
-                  listData.add(element);
-                }
-
-                controller.saveDataTraining(context, listData);
-              } else if (value == 3) {
-                controller.stateManager!.removeCurrentRow();
-              }
-            },
           ),
         ],
       ),

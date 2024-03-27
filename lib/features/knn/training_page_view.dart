@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-import 'package:algoritma_knn/features/knn/controllers/training_input_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/training_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/excel_to_json.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 
-class TrainingInputPage extends GetView<TrainingInputController> {
-  const TrainingInputPage({super.key});
+class TrainingPage extends GetView<TrainingController> {
+  const TrainingPage({super.key});
   // final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override

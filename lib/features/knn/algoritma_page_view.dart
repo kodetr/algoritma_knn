@@ -307,7 +307,7 @@ class MenuProcessingDialog extends StatelessWidget {
                     iconUrl: 'assets/training.png',
                     title: 'Training',
                     onTap: () {
-                      Navigator.pushNamed(context, Routes.TRAININGINPUT);
+                      Navigator.pushNamed(context, Routes.TRAINING);
                     },
                   ),
                   MenuItem(
@@ -315,7 +315,7 @@ class MenuProcessingDialog extends StatelessWidget {
                     iconUrl: 'assets/testing.png',
                     title: 'Testing',
                     onTap: () {
-                      Navigator.pushNamed(context, Routes.TESTINGINPUT);
+                      Navigator.pushNamed(context, Routes.TESTING);
                     },
                   ),
                   MenuItem(
@@ -323,7 +323,7 @@ class MenuProcessingDialog extends StatelessWidget {
                     iconUrl: 'assets/prediksi.png',
                     title: 'Processing',
                     onTap: () {
-                      Navigator.pushNamed(context, Routes.PREDIKSIINPUT);
+                      Navigator.pushNamed(context, Routes.PROCESSING);
                     },
                   ),
                 ],

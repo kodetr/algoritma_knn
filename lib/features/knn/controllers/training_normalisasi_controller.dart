@@ -9,7 +9,7 @@ import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:sqflite/sqflite.dart';
 
-class TestingInputController extends GetxController {
+class TrainingNorController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
   PlutoGridStateManager? stateManager;
@@ -19,7 +19,7 @@ class TestingInputController extends GetxController {
 
   @override
   void onInit() {
-    loadTesting();
+    loadTraining();
     super.onInit();
   }
 
@@ -28,17 +28,17 @@ class TestingInputController extends GetxController {
   //   super.dispose();
   // }
 
-  void saveDataTesting(
-      BuildContext context, List<Map<String, dynamic>> list) async {
+  void saveDataTraining(
+      BuildContext context, List<Map<String, dynamic>> data) async {
     Database db = await database.db;
 
-    String jsonString = jsonEncode(list);
+    String jsonString = jsonEncode(data);
     await db.transaction((txn) async {
-      await txn.delete(TBTESTING);
+      await txn.delete(TBTRAINING);
       await txn.insert(
-        TBTESTING,
+        TBTRAINING,
         {
-          'data_testing': jsonString,
+          'data_training': jsonString,
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
@@ -79,7 +79,7 @@ class TestingInputController extends GetxController {
         .toList();
   }
 
-  // List<PlutoColumn> getColumnsValue(List<String> columnNames) {
+  // List<PlutoColumn> getColumnsClassValue(List<String> columnNames) {
   //   return columnNames
   //       .map(
   //         (name) => PlutoColumn(
@@ -120,11 +120,11 @@ class TestingInputController extends GetxController {
     }
   }
 
-  Future<void> loadTesting() async {
+  Future<void> loadTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTESTING);
+    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
     if (maps.isNotEmpty) {
-      jsonTesting.value = maps.first['data_testing'];
+      jsonTesting.value = maps.first['data_training'];
     }
   }
 }

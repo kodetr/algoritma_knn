@@ -1,12 +1,12 @@
 import 'package:algoritma_knn/features/knn/bindings/processingbinding.dart';
 import 'package:algoritma_knn/features/knn/bindings/item_prediksi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/algortma_binding.dart';
-import 'package:algoritma_knn/features/knn/bindings/testing_input_binding.dart';
-import 'package:algoritma_knn/features/knn/bindings/training_input_binding.dart';
-import 'package:algoritma_knn/features/knn/item_prediksipage_view.dart';
+import 'package:algoritma_knn/features/knn/bindings/testing_binding.dart';
+import 'package:algoritma_knn/features/knn/bindings/training_binding.dart';
+import 'package:algoritma_knn/features/knn/item_prediksi_page_view.dart';
 import 'package:algoritma_knn/features/knn/processing_page_view.dart';
-import 'package:algoritma_knn/features/knn/testing_input_page_view.dart';
-import 'package:algoritma_knn/features/knn/training_input_page_view.dart';
+import 'package:algoritma_knn/features/knn/testing_page_view.dart';
+import 'package:algoritma_knn/features/knn/training_page_view.dart';
 import 'package:algoritma_knn/features/knn/algoritma_page_view.dart';
 import 'package:algoritma_knn/features/settingdata/class_page.dart';
 import 'package:algoritma_knn/features/settingdata/title_input_page.dart';
@@ -35,21 +35,21 @@ class AppPages {
       binding: AlgoritmaBinding(),
     ),
     GetPage(
-        name: _Paths.TRAININGINPUT,
-        page: () => const TrainingInputPage(),
-        binding: TrainingInputBinding()),
+        name: _Paths.TRAINING,
+        page: () => const TrainingPage(),
+        binding: TrainingBinding()),
     GetPage(
-        name: _Paths.TESTINGINPUT,
-        page: () => const TestingInputPage(),
-        binding: TestingInputBinding()),
+        name: _Paths.TESTING,
+        page: () => const TestingPage(),
+        binding: TestingBinding()),
     GetPage(
-        name: _Paths.PREDIKSIINPUT,
+        name: _Paths.PROCESSING,
         page: () => ProcessingPage(),
         binding: ProcessingBinding()),
-    // GetPage(
-    //     name: _Paths.PREDIKSIOUTPUT,
-    //     page: () => const PrediksiOutputPage(),
-    //     binding: PrediksiOutputBinding()),
+    GetPage(
+        name: _Paths.ITEMPREDIKSI,
+        page: () => const ItemPrediksiPage(),
+        binding: ItemPrediksiBinding()),
     GetPage(
       name: _Paths.VARIABEL,
       page: () => const VariablePage(),

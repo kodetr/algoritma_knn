@@ -62,7 +62,7 @@ class ProcessingPage extends GetView<ProcessingController> {
               height: 30,
             ),
             Text(
-              'Normalisai',
+              'Normalisasi',
               style:
                   blackTextStyle.copyWith(fontWeight: semiBold, fontSize: 15),
             ),

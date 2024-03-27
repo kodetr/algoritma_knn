@@ -143,7 +143,7 @@ class ProcessingController extends GetxController {
       );
 
       CustomSnackBar.showToast(context, "Proses selesai");
-      Navigator.pushNamed(context, Routes.PREDIKSIOUTPUT);
+      Navigator.pushNamed(context, Routes.ITEMPREDIKSI);
     });
   }
 

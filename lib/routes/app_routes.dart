@@ -7,10 +7,10 @@ abstract class Routes {
   static const CLASS = _Paths.CLASS;
   static const TITLEINPUT = _Paths.TITLEINPUT;
   static const ALGORITMA = _Paths.ALGORITMA;
-  static const TRAININGINPUT = _Paths.TRAININGINPUT;
-  static const TESTINGINPUT = _Paths.TESTINGINPUT;
-  static const PREDIKSIINPUT = _Paths.PREDIKSIINPUT;
-  static const PREDIKSIOUTPUT = _Paths.PREDIKSIOUTPUT;
+  static const TRAINING = _Paths.TRAINING;
+  static const TESTING = _Paths.TESTING;
+  static const PROCESSING = _Paths.PROCESSING;
+  static const ITEMPREDIKSI = _Paths.ITEMPREDIKSI;
   static const TENTANG = _Paths.TENTANG;
 }
 
@@ -21,9 +21,9 @@ abstract class _Paths {
   static const CLASS = '/class';
   static const TITLEINPUT = '/title-input';
   static const ALGORITMA = '/algoritma';
-  static const TRAININGINPUT = '/training-input';
-  static const TESTINGINPUT = '/testing-input';
-  static const PREDIKSIINPUT = '/prediksi-input';
-  static const PREDIKSIOUTPUT = '/prediksi-output';
+  static const TRAINING = '/training';
+  static const TESTING = '/testing';
+  static const PROCESSING = '/processing';
+  static const ITEMPREDIKSI = '/item-prediksi';
   static const TENTANG = '/tentang';
 }

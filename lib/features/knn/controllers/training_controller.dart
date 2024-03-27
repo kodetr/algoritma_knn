@@ -9,7 +9,7 @@ import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:sqflite/sqflite.dart';
 
-class TrainingInputController extends GetxController {
+class TrainingController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
   PlutoGridStateManager? stateManager;

@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-import 'package:algoritma_knn/features/knn/controllers/testing_input_controller.dart';
+import 'package:algoritma_knn/features/knn/controllers/testing_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/excel_to_json.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 
-class TestingInputPage extends GetView<TestingInputController> {
-  const TestingInputPage({super.key});
+class TestingPage extends GetView<TestingController> {
+  const TestingPage({super.key});
 
   @override
   Widget build(BuildContext context) {

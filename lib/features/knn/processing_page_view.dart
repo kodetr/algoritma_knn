@@ -120,9 +120,11 @@ class ProcessingPage extends GetView<ProcessingController> {
               ),
             ),
             CustomFillButton(
-              title: 'Euclidean',
+              title: 'Euclidean Distance',
               color: purpleColor,
-              onPressed: () async {},
+              onPressed: () async {
+                controller.saveNorEuclideanDistance(context);
+              },
             ),
             const SizedBox(
               height: 10,
@@ -176,7 +178,7 @@ class ProcessingPage extends GetView<ProcessingController> {
               height: 15,
             ),
             CustomFillButton(
-              title: 'Distance',
+              title: 'Hasil Nilai K',
               color: purpleColor,
               onPressed: () async {},
             ),

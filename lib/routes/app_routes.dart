@@ -13,6 +13,7 @@ abstract class Routes {
   static const TESTING = _Paths.TESTING;
   static const PROCESSING = _Paths.PROCESSING;
   static const ITEMPREDIKSI = _Paths.ITEMPREDIKSI;
+  static const EUCLIDEAN = _Paths.EUCLIDEAN;
   static const TENTANG = _Paths.TENTANG;
 }
 
@@ -26,6 +27,7 @@ abstract class _Paths {
   static const TRAINING = '/training';
   static const TRAININGNOR = '/training-normalisasi';
   static const TESTINGNOR = '/testing-normalisasi';
+  static const EUCLIDEAN = '/euclidean';
   static const TESTING = '/testing';
   static const PROCESSING = '/processing';
   static const ITEMPREDIKSI = '/item-prediksi';

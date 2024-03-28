@@ -122,7 +122,7 @@ class TestingNorController extends GetxController {
 
   Future<void> loadTesting() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBNORTTESTING);
+    final List<Map<String, dynamic>> maps = await db.query(TBNORTESTING);
     if (maps.isNotEmpty) {
       jsonTesting.value = maps.first['data_testing'];
     }

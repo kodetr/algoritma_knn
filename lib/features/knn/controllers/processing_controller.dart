@@ -58,6 +58,32 @@ class ProcessingController extends GetxController {
     return [];
   }
 
+  Future<List<Map<String, dynamic>>> readDataNorTraining() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBNORTRAINING);
+
+    if (maps.isNotEmpty) {
+      String json = maps.first['data_training'];
+      List<dynamic> dataList = jsonDecode(json);
+      return List<Map<String, dynamic>>.from(dataList);
+    }
+
+    return [];
+  }
+
+  Future<List<Map<String, dynamic>>> readDataNorTesting() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBNORTESTING);
+
+    if (maps.isNotEmpty) {
+      String json = maps.first['data_testing'];
+      List<dynamic> dataList = jsonDecode(json);
+      return List<Map<String, dynamic>>.from(dataList);
+    }
+
+    return [];
+  }
+
   Future<List<List<num>>> dataTraining() async {
     List<Map<String, dynamic>> fetchedData = await readDataTraining();
     List<List<num>> trainingSet = [];
@@ -211,9 +237,9 @@ class ProcessingController extends GetxController {
     String jsonString = jsonEncode(normalisasiDataset);
     Database db = await database.db;
     await db.transaction((txn) async {
-      await txn.delete(TBNORTTESTING);
+      await txn.delete(TBNORTESTING);
       await txn.insert(
-        TBNORTTESTING,
+        TBNORTESTING,
         {
           'data_testing': jsonString,
         },
@@ -222,6 +248,91 @@ class ProcessingController extends GetxController {
 
       CustomSnackBar.showToast(context, "Proses selesai");
       Navigator.pushNamed(context, Routes.TESTINGNOR);
+    });
+  }
+
+  // Fungsi untuk menghitung Euclidean distance yang disesuaikan
+  double euclideanDistanceCustom(Map<String, dynamic> sample1,
+      Map<String, dynamic> sample2, List<String> keys) {
+    var squareSum = 0.0;
+    for (var key in keys) {
+      // Penanganan untuk fitur numerik
+      if (sample1[key] is double && sample2[key] is double) {
+        squareSum += pow(sample1[key] - sample2[key], 2);
+      }
+      // Penanganan untuk fitur kategori, asumsikan sudah diubah menjadi numerik
+      else if (sample1[key] is int && sample2[key] is int) {
+        // Misal, menggunakan jarak sederhana atau metode lain
+        squareSum += (sample1[key] != sample2[key]) ? 1 : 0;
+      }
+    }
+    return sqrt(squareSum);
+  }
+
+  Future<void> saveNorEuclideanDistance(BuildContext context) async {
+    List<Map<String, dynamic>> fetchedTraining = await readDataNorTraining();
+    List<Map<String, dynamic>> fetchedTesting = await readDataNorTesting();
+
+    List<Map<String, dynamic>> training = [];
+
+    for (var entry in fetchedTraining) {
+      Map<String, dynamic> newEntry = Map.from(entry);
+      newEntry.remove('No');
+      newEntry.remove('class');
+      training.add(newEntry);
+    }
+
+    var key = training.first.keys;
+    List<Map<String, dynamic>> distanceList = [];
+
+    int no = 1;
+    for (var testSample in fetchedTesting) {
+      var distances = fetchedTraining.map((trainSample) {
+        return euclideanDistanceCustom(testSample, trainSample, key.toList());
+      });
+
+      List<dynamic> list = [];
+      for (var element in distances) {
+        list.add(element);
+      }
+
+      Map<String, dynamic> map = {'uji$no': list};
+      distanceList.add(map);
+      no++;
+    }
+
+    List<Map<String, dynamic>> distanceListNew = [];
+
+    int length = fetchedTraining.length;
+    for (int i = 0; i < length; i++) {
+      Map<String, dynamic> row = {};
+
+      for (var item in distanceList) {
+        item.forEach((key, value) {
+          row[key] = value[i];
+        });
+      }
+
+      distanceListNew.add(row);
+    }
+    print(distanceListNew);
+    // distanceList.removeWhere((map) => map.containsValue(null));
+
+    // proses save database
+    String jsonString = jsonEncode(distanceListNew);
+    Database db = await database.db;
+    await db.transaction((txn) async {
+      await txn.delete(TBEUCLIDIAN);
+      await txn.insert(
+        TBEUCLIDIAN,
+        {
+          'data_euclidian': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+
+      CustomSnackBar.showToast(context, "Proses selesai");
+      Navigator.pushNamed(context, Routes.EUCLIDEAN);
     });
   }
 
@@ -237,48 +348,47 @@ class ProcessingController extends GetxController {
     return sqrt(sum);
   }
 
-  Future<void> saveDistanceItem(BuildContext context) async {
-    List<List<num>> training = await dataTraining();
-    List<num> testing = await dataTesting();
+  // Future<void> saveDistanceItem(BuildContext context) async {
+  //   List<List<num>> training = await dataTraining();
+  //   List<num> testing = await dataTesting();
 
-    List<num> setData = [];
-    for (var point in training) {
-      num distance = euclideanDistance(testing, point.sublist(0, point.length));
+  //   List<num> setData = [];
+  //   for (var point in training) {
+  //     num distance = euclideanDistance(testing, point.sublist(0, point.length));
 
-      setData.add(distance);
-    }
+  //     setData.add(distance);
+  //   }
 
-    loadDataListDistanceItem(context, setData);
-  }
+  //   loadDataListDistanceItem(context, setData);
+  // }
 
-  Future<void> loadDataListDistanceItem(
-      BuildContext context, List<num> setData) async {
-    Database db = await database.db;
+  // Future<void> loadDataListDistanceItem(
+  //     BuildContext context, List<num> setData) async {
+  //   Database db = await database.db;
 
-    List<Map<String, dynamic>> fetchedData = await readDataTraining();
-    if (fetchedData.length == setData.length) {
-      for (int i = 0; i < fetchedData.length; i++) {
-        fetchedData[i]['distance'] = setData[i];
-      }
-    }
+  //   List<Map<String, dynamic>> fetchedData = await readDataTraining();
+  //   if (fetchedData.length == setData.length) {
+  //     for (int i = 0; i < fetchedData.length; i++) {
+  //       fetchedData[i]['distance'] = setData[i];
+  //     }
+  //   }
 
-    fetchedData.sort((a, b) => a['distance'].compareTo(b['distance']));
+  //   fetchedData.sort((a, b) => a['distance'].compareTo(b['distance']));
 
-    String jsonString = jsonEncode(fetchedData);
-    await db.transaction((txn) async {
-      await txn.delete(TBEUCLIDIAN);
-      await txn.insert(
-        TBEUCLIDIAN,
-        {
-          'data_euclidian': jsonString,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+  //   String jsonString = jsonEncode(fetchedData);
+  //   await db.transaction((txn) async {
+  //     await txn.delete(TBEUCLIDIAN);
+  //     await txn.insert(
+  //       TBEUCLIDIAN,
+  //       {
+  //         'data_euclidian': jsonString,
+  //       },
+  //       conflictAlgorithm: ConflictAlgorithm.replace,
+  //     );
 
-      CustomSnackBar.showToast(context, "Proses selesai");
-      Navigator.pushNamed(context, Routes.ITEMPREDIKSI);
-    });
-  }
+  //     CustomSnackBar.showToast(context, "Proses selesai");
+  //     Navigator.pushNamed(context, Routes.ITEMPREDIKSI);
+  //   });
 
   //! ---------------------------------------------------------------
   //! prediksi lebih dari satu data testing

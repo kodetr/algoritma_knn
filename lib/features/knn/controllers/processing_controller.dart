@@ -22,7 +22,7 @@ class ProcessingController extends GetxController {
 
   @override
   void onInit() {
-    jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK()!;
+    jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK() ?? '3';
     // komposisi.value = 'Tidak Ada';
     super.onInit();
   }

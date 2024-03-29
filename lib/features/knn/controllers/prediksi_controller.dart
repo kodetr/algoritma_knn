@@ -23,8 +23,7 @@ class PrediksiController extends GetxController {
 
   Future<List<String>> getDBPrediksi() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> data = await db.query(TBEUCLIDIAN);
-
+    final List<Map<String, dynamic>> data = await db.query(PREDIKSI);
     List<Map<String, dynamic>> decodedData = List<Map<String, dynamic>>.from(
         jsonDecode(data.first['data_prediksi']));
 
@@ -47,13 +46,13 @@ class PrediksiController extends GetxController {
   List<PlutoRow> getRowsFromData() {
     if (jsonPrediksi.value.isNotEmpty) {
       List<Map<String, dynamic>> data = [];
-      List<dynamic> dataListEuclidean = jsonDecode(jsonPrediksi.value);
+      List<dynamic> dataListPrediksi = jsonDecode(jsonPrediksi.value);
 
-      for (var element in dataListEuclidean) {
+      for (var element in dataListPrediksi) {
         data.add(element);
       }
 
-      return dataListEuclidean.map((rowData) {
+      return data.map((rowData) {
         final cells = rowData.map((key, value) {
           return MapEntry(key, PlutoCell(value: value));
         });

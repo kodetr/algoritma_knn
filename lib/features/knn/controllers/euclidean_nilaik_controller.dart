@@ -191,7 +191,7 @@ class EuclideanNilaiKController extends GetxController {
 
     int index = 0;
     countClass.forEach((key, value) {
-      countClass[key]!['Kelas Asli'] = dataClasses[index];
+      countClass[key]!['Kelas Actual'] = dataClasses[index];
       // countClass[key]!['Kelas Prediksi'] =
       //     countClass[key]!['Lulus'] > countClass[key]!['Tidak Lulus']
       //         ? 'Lulus'
@@ -246,5 +246,6 @@ class EuclideanNilaiKController extends GetxController {
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
     });
+    print('data_prediksi berhasil disimpan');
   }
 }

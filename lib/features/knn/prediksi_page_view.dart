@@ -22,6 +22,25 @@ class PrediksiPage extends GetView<PrediksiController> {
               if (snapshot.data != null) {
                 final columnVar = snapshot.data![0];
 
+                columnVar.sort((a, b) {
+                  if (a == "uji") {
+                    return -1;
+                  } else if (b == "uji") {
+                    return 1;
+                  }
+                  if (a == "Kelas Actual") {
+                    return -1;
+                  } else if (b == "Kelas Actual") {
+                    return 1;
+                  }
+                  if (a == "Kelas Prediksi") {
+                    return -1;
+                  } else if (b == "Kelas Prediksi") {
+                    return 1;
+                  }
+                  return 0;
+                });
+
                 List<PlutoColumn> columnsAll = [];
 
                 List<PlutoColumn> columnsLabels =

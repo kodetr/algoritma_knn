@@ -1,4 +1,5 @@
 import 'package:algoritma_knn/features/knn/bindings/euclidean_binding.dart';
+import 'package:algoritma_knn/features/knn/bindings/euclidean_nilaik_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/processingbinding.dart';
 import 'package:algoritma_knn/features/knn/bindings/item_prediksi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/algortma_binding.dart';
@@ -6,6 +7,7 @@ import 'package:algoritma_knn/features/knn/bindings/testing_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/testing_normalisasi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/training_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/training_normalisasi_binding.dart';
+import 'package:algoritma_knn/features/knn/euclidean_nilaik_page_view.dart';
 import 'package:algoritma_knn/features/knn/euclidean_page_view.dart';
 import 'package:algoritma_knn/features/knn/item_prediksi_page_view.dart';
 import 'package:algoritma_knn/features/knn/processing_page_view.dart';
@@ -68,6 +70,10 @@ class AppPages {
         name: _Paths.EUCLIDEAN,
         page: () => const EuclideanPage(),
         binding: EuclideanBinding()),
+    GetPage(
+        name: _Paths.EUCLIDEANNILAIK,
+        page: () => const EuclideanNilaiKPage(),
+        binding: EuclideanNilaiKBinding()),
     GetPage(
       name: _Paths.VARIABEL,
       page: () => const VariablePage(),

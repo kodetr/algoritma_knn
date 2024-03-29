@@ -1,4 +1,5 @@
 import 'package:algoritma_knn/features/knn/controllers/euclidean_controller.dart';
+import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
@@ -8,6 +9,8 @@ class EuclideanPage extends GetView<EuclideanController> {
 
   @override
   Widget build(BuildContext context) {
+    const double smallestValue = 1.0;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -31,6 +34,14 @@ class EuclideanPage extends GetView<EuclideanController> {
                 return PlutoGrid(
                     columns: columnsAll,
                     rows: controller.rows,
+                    // rowColorCallback: (rowColorContext) {
+                    //   print(rowColorContext.row.cells['uji1']);
+                    //   // if (rowColorContext.rowIdx <
+                    //   //     int.parse(CacheManager().loadDat()!)) {
+                    //   //   return Colors.green.withOpacity(0.3);
+                    //   // }
+                    //   return Colors.white;
+                    // },
                     onChanged: (PlutoGridOnChangedEvent event) {
                       print(event.value);
                     },
@@ -38,6 +49,14 @@ class EuclideanPage extends GetView<EuclideanController> {
                       print(event);
                     },
                     onLoaded: (event) {
+                      for (var row in controller.rows) {
+                        if (row.cells['uji1']!.value == smallestValue) {
+                          print('putih');
+                          // controller.rows.setColor(Colors
+                          //     .yellow); // Menggunakan method setColor untuk memberikan warna pada baris
+                        }
+                      }
+
                       controller.stateManager = event.stateManager;
 
                       final List<PlutoRow> newRows =

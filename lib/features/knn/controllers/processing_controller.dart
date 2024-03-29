@@ -304,6 +304,7 @@ class ProcessingController extends GetxController {
     List<Map<String, dynamic>> distanceListNew = [];
 
     int length = fetchedTraining.length;
+
     for (int i = 0; i < length; i++) {
       Map<String, dynamic> row = {};
 
@@ -315,7 +316,7 @@ class ProcessingController extends GetxController {
 
       distanceListNew.add(row);
     }
-    print(distanceListNew);
+
     // distanceList.removeWhere((map) => map.containsValue(null));
 
     // proses save database

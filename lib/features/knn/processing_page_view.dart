@@ -1,11 +1,13 @@
 import 'package:algoritma_knn/features/knn/controllers/processing_controller.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/theme.dart';
+import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/widgets/buttons.dart';
 import 'package:algoritma_knn/widgets/forms.dart';
 import 'package:algoritma_knn/widgets/menu_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
+import 'package:pluto_grid/pluto_grid.dart';
 
 class ProcessingPage extends GetView<ProcessingController> {
   ProcessingPage({super.key});
@@ -180,7 +182,10 @@ class ProcessingPage extends GetView<ProcessingController> {
             CustomFillButton(
               title: 'Hasil Nilai K',
               color: purpleColor,
-              onPressed: () async {},
+              onPressed: () {
+                CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
+                Navigator.pushNamed(context, Routes.EUCLIDEANNILAIK);
+              },
             ),
             const SizedBox(
               height: 25,

@@ -1,3 +1,4 @@
+import 'package:algoritma_knn/features/knn/bindings/confusion_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_nilaik_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/prediksi_binding.dart';
@@ -8,6 +9,7 @@ import 'package:algoritma_knn/features/knn/bindings/testing_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/testing_normalisasi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/training_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/training_normalisasi_binding.dart';
+import 'package:algoritma_knn/features/knn/confusion_page_view.dart';
 import 'package:algoritma_knn/features/knn/euclidean_nilaik_page_view.dart';
 import 'package:algoritma_knn/features/knn/euclidean_page_view.dart';
 import 'package:algoritma_knn/features/knn/item_prediksi_page_view.dart';
@@ -80,6 +82,10 @@ class AppPages {
         name: _Paths.PREDIKSI,
         page: () => const PrediksiPage(),
         binding: PrediksiBinding()),
+    GetPage(
+        name: _Paths.CONFUSION,
+        page: () => const ConfusionPage(),
+        binding: ConfusionBinding()),
     GetPage(
       name: _Paths.VARIABEL,
       page: () => const VariablePage(),

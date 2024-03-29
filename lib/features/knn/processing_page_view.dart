@@ -1,14 +1,15 @@
 import 'package:algoritma_knn/features/knn/controllers/processing_controller.dart';
+import 'package:algoritma_knn/pages/webview_page%20copy.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
+import 'package:algoritma_knn/until/constanta.dart';
 import 'package:algoritma_knn/widgets/buttons.dart';
 import 'package:algoritma_knn/widgets/forms.dart';
 import 'package:algoritma_knn/widgets/menu_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
-import 'package:pluto_grid/pluto_grid.dart';
 
 class ProcessingPage extends GetView<ProcessingController> {
   ProcessingPage({super.key});
@@ -47,7 +48,11 @@ class ProcessingPage extends GetView<ProcessingController> {
           //   iconSize: 25,
           // ),
           IconButton(
-            onPressed: () async {},
+            onPressed: () {
+              // Navigator.pushNamed(context, '/webview',
+              //     arguments: WebViewPage(urlWeb: INFOKNN));
+              // Navigator.pushNamed(context, WebViewPage(urlWeb: INFOKNN));
+            },
             color: whiteColor,
             icon: const Icon(Icons.help),
             iconSize: 25,
@@ -223,7 +228,7 @@ class ProcessingPage extends GetView<ProcessingController> {
               title: 'CONFUSION & PERFORMANCE',
               color: purpleColor,
               onPressed: () async {
-                Navigator.pushNamed(context, Routes.PREDIKSI);
+                Navigator.pushNamed(context, Routes.CONFUSION);
               },
             ),
             const SizedBox(

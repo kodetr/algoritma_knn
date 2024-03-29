@@ -13,10 +13,12 @@ abstract class Routes {
   static const TESTING = _Paths.TESTING;
   static const PROCESSING = _Paths.PROCESSING;
   static const PREDIKSI = _Paths.PREDIKSI;
+  static const CONFUSION = _Paths.CONFUSION;
   static const ITEMPREDIKSI = _Paths.ITEMPREDIKSI;
   static const EUCLIDEAN = _Paths.EUCLIDEAN;
   static const EUCLIDEANNILAIK = _Paths.EUCLIDEANNILAIK;
   static const TENTANG = _Paths.TENTANG;
+  static const WEBPAGE = _Paths.WEBPAGE;
 }
 
 abstract class _Paths {
@@ -32,8 +34,10 @@ abstract class _Paths {
   static const EUCLIDEAN = '/euclidean';
   static const EUCLIDEANNILAIK = '/euclidean-nilaik';
   static const PREDIKSI = '/prediksi';
+  static const CONFUSION = '/confusion';
   static const TESTING = '/testing';
   static const PROCESSING = '/processing';
   static const ITEMPREDIKSI = '/item-prediksi';
   static const TENTANG = '/tentang';
+  static const WEBPAGE = '/web-page';
 }

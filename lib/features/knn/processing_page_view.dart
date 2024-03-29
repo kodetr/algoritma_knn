@@ -1,5 +1,6 @@
 import 'package:algoritma_knn/features/knn/controllers/processing_controller.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
+import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/widgets/buttons.dart';
@@ -152,11 +153,9 @@ class ProcessingPage extends GetView<ProcessingController> {
               inputType: TextInputType.number,
               controller: controller.jumlahKContoller,
               onValidator: (value) {
-                if (value == null ||
-                    value.isEmpty ||
-                    !['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
-                        .contains(value)) {
-                  return 'Silakan masukkan angka antara 1 dan 10';
+                List<int> numbers = List.generate(20, (index) => index + 1);
+                if (value == null || value.isEmpty || numbers.contains(value)) {
+                  return 'Silakan masukkan angka antara 1 dan 20';
                 }
 
                 return null; // Input is valid
@@ -180,11 +179,16 @@ class ProcessingPage extends GetView<ProcessingController> {
               height: 15,
             ),
             CustomFillButton(
-              title: 'Hasil Nilai K',
+              title: 'DISTANCE',
               color: purpleColor,
               onPressed: () {
-                CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
-                Navigator.pushNamed(context, Routes.EUCLIDEANNILAIK);
+                if (controller.jumlahKContoller.text.isNotEmpty) {
+                  CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
+                  Navigator.pushNamed(context, Routes.EUCLIDEANNILAIK);
+                } else {
+                  CustomSnackBar.showToast(
+                      context, "Inputan nilai K belum diisi!");
+                }
               },
             ),
             const SizedBox(
@@ -205,9 +209,36 @@ class ProcessingPage extends GetView<ProcessingController> {
               height: 10,
             ),
             CustomFillButton(
-              title: 'Jumlah Class',
+              title: 'PREDIKSI',
               color: purpleColor,
-              onPressed: () async {},
+              onPressed: () async {
+                Navigator.pushNamed(context, Routes.PREDIKSI);
+              },
+            ),
+
+            const SizedBox(
+              height: 25,
+            ),
+            CustomFillButton(
+              title: 'CONFUSION & PERFORMANCE',
+              color: purpleColor,
+              onPressed: () async {
+                Navigator.pushNamed(context, Routes.PREDIKSI);
+              },
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text:
+                      'Confusion Matrix, atau Matriks Kebingungan, adalah sebuah tabel yang sering digunakan untuk menggambarkan kinerja model klasifikasi pada set data uji untuk yang mana nilai sebenarnya diketahui. Confusion Matrix membantu menyediakan wawasan mendalam tentang seberapa baik model memprediksi dan jenis kesalahan apa yang dibuat oleh model.',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
+                ),
+              ),
             ),
 
             const SizedBox(

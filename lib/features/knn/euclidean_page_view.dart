@@ -49,13 +49,13 @@ class EuclideanPage extends GetView<EuclideanController> {
                       print(event);
                     },
                     onLoaded: (event) {
-                      for (var row in controller.rows) {
-                        if (row.cells['uji1']!.value == smallestValue) {
-                          print('putih');
-                          // controller.rows.setColor(Colors
-                          //     .yellow); // Menggunakan method setColor untuk memberikan warna pada baris
-                        }
-                      }
+                      // for (var row in controller.rows) {
+                      //   if (row.cells['uji1']!.value == smallestValue) {
+                      //     print('putih');
+                      //     // controller.rows.setColor(Colors
+                      //     //     .yellow); // Menggunakan method setColor untuk memberikan warna pada baris
+                      //   }
+                      // }
 
                       controller.stateManager = event.stateManager;
 

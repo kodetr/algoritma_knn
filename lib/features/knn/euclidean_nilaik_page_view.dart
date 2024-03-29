@@ -11,7 +11,7 @@ class EuclideanNilaiKPage extends GetView<EuclideanNilaiKController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'EUCLIDEAN',
+          'DISTANCE',
         ),
       ),
       body: Container(
@@ -23,6 +23,7 @@ class EuclideanNilaiKPage extends GetView<EuclideanNilaiKController> {
                 final columnVar = snapshot.data![0];
 
                 List<PlutoColumn> columnsAll = [];
+
                 List<PlutoColumn> columnsLabels =
                     controller.getColumnsLabels(columnVar);
 
@@ -31,6 +32,13 @@ class EuclideanNilaiKPage extends GetView<EuclideanNilaiKController> {
                 return PlutoGrid(
                     columns: columnsAll,
                     rows: controller.rows,
+                    // rowColorCallback: (rowColorContext) {
+                    // print(rowColorContext.row.cells['uji1']);
+                    // if (rowColorContext.rowIdx < 1) {
+                    //   return Colors.green.withOpacity(0.3);
+                    // }
+                    //   return Colors.white;
+                    // },
                     onChanged: (PlutoGridOnChangedEvent event) {
                       print(event.value);
                     },

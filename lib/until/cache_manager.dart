@@ -50,7 +50,7 @@ class CacheManager {
 
   static String? loadDataKNNJUMLAHK() {
     final box = GetStorage();
-    return box.read(CacheManagerKey.KNNJUMLAHK.toString());
+    return box.read(CacheManagerKey.KNNJUMLAHK.toString() ?? '3');
   }
 
   static void saveKomposisi(String data) {

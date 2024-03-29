@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:algoritma_knn/helper/sql_helper.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
+import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/until/constanta.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,7 +22,7 @@ class ProcessingController extends GetxController {
 
   @override
   void onInit() {
-    jumlahKContoller.text = '3';
+    jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK()!;
     // komposisi.value = 'Tidak Ada';
     super.onInit();
   }

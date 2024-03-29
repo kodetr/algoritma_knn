@@ -26,7 +26,7 @@ class PrediksiController extends GetxController {
     final List<Map<String, dynamic>> data = await db.query(TBEUCLIDIAN);
 
     List<Map<String, dynamic>> decodedData = List<Map<String, dynamic>>.from(
-        jsonDecode(data.first['data_euclidian']));
+        jsonDecode(data.first['data_prediksi']));
 
     List<String> keyColum = decodedData.first.keys.toList();
     return keyColum;

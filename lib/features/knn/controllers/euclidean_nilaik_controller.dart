@@ -16,11 +16,13 @@ class EuclideanNilaiKController extends GetxController {
   List<PlutoRow> rows = <PlutoRow>[].obs;
   RxString jsonEuclidean = ''.obs;
   RxString jsonTraining = ''.obs;
+  RxString jsonTesting = ''.obs;
 
   @override
   void onInit() {
     readDataTraining();
     loadEuclidean();
+    loadTesting();
     super.onInit();
   }
 
@@ -116,7 +118,8 @@ class EuclideanNilaiKController extends GetxController {
         }
       }
 
-      // print(result);
+      // simpan DB
+      prediksi(uniqueKeys, result);
 
       return result.map((rowData) {
         final cells = rowData.map((key, value) {
@@ -158,5 +161,90 @@ class EuclideanNilaiKController extends GetxController {
           : '';
       return item;
     }).toList();
+  }
+
+  Future<void> loadTesting() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBNORTESTING);
+    if (maps.isNotEmpty) {
+      jsonTesting.value = maps.first['data_testing'];
+    }
+  }
+
+  void prediksi(Set<String> uniqueKeys, List<Map<String, dynamic>> result) {
+    //! kelas asli testing
+    List<dynamic> dataListTesting = jsonDecode(jsonTesting.value);
+    List<String> dataClasses =
+        dataListTesting.map((item) => item['class'] as String).toList();
+
+    //! menghitung jumlah dari masing-masing class
+    Map<String, Map<String, dynamic>> countClass = {};
+
+    for (var item in result) {
+      item.forEach((key, value) {
+        countClass.putIfAbsent(key, () => classCount());
+        if (key.isNotEmpty && value != '') {
+          countClass[key]![value] = (countClass[key]![value] ?? 0) + 1;
+        }
+      });
+    }
+
+    int index = 0;
+    countClass.forEach((key, value) {
+      countClass[key]!['Kelas Asli'] = dataClasses[index];
+      // countClass[key]!['Kelas Prediksi'] =
+      //     countClass[key]!['Lulus'] > countClass[key]!['Tidak Lulus']
+      //         ? 'Lulus'
+      //         : 'Tidak Lulus';
+      countClass[key]!['Kelas Prediksi'] = kelasPrediksi(value,
+          CacheManager.loadDataClass()![0], CacheManager.loadDataClass()![1]);
+      index++;
+    });
+
+    saveDBPrediksi(countClass);
+  }
+
+  String kelasPrediksi(
+      Map<String, dynamic> data, String class1, String class2) {
+    // Mengambil nilai untuk key1 dan key2 dari data
+    int value1 = data[class1] ?? '';
+    int value2 = data[class2] ?? '';
+
+    // Membandingkan nilai dan mengembalikan hasil berdasarkan perbandingan
+    return value1 > value2 ? class1 : class2;
+  }
+
+  Map<String, dynamic> classCount() {
+    Map<String, dynamic> map = {};
+    for (String classType in CacheManager.loadDataClass()!) {
+      map[classType] = 0;
+    }
+    return map;
+  }
+
+  void saveDBPrediksi(Map<String, Map<String, dynamic>> data) async {
+    Database db = await database.db;
+
+    List<Map<String, dynamic>> dataList = [];
+
+    int index = 0;
+    data.forEach((key, value) {
+      Map<String, dynamic> newData = Map.from(value);
+      newData["uji"] = index + 1;
+      dataList.add(newData);
+      index++;
+    });
+
+    String jsonString = jsonEncode(dataList);
+    await db.transaction((txn) async {
+      await txn.delete(PREDIKSI);
+      await txn.insert(
+        PREDIKSI,
+        {
+          'data_prediksi': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    });
   }
 }

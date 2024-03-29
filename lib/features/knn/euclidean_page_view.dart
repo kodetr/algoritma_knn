@@ -1,5 +1,4 @@
 import 'package:algoritma_knn/features/knn/controllers/euclidean_controller.dart';
-import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
@@ -9,8 +8,6 @@ class EuclideanPage extends GetView<EuclideanController> {
 
   @override
   Widget build(BuildContext context) {
-    const double smallestValue = 1.0;
-
     return Scaffold(
       appBar: AppBar(
         title: const Text(

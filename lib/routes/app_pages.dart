@@ -1,3 +1,5 @@
+import 'package:algoritma_knn/features/kmeans/bindings/training_binding.dart';
+import 'package:algoritma_knn/features/kmeans/training_page_view.dart';
 import 'package:algoritma_knn/features/knn/bindings/confusion_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_nilaik_binding.dart';
@@ -5,7 +7,7 @@ import 'package:algoritma_knn/features/knn/bindings/item_prediksi_k_binding.dart
 import 'package:algoritma_knn/features/knn/bindings/prediksi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/processingbinding.dart';
 import 'package:algoritma_knn/features/knn/bindings/item_prediksi_binding.dart';
-import 'package:algoritma_knn/features/knn/bindings/algortma_binding.dart';
+import 'package:algoritma_knn/features/home/bindings/algortma_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/testing_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/testing_normalisasi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/training_binding.dart';
@@ -21,7 +23,7 @@ import 'package:algoritma_knn/features/knn/testing_normalisasi_page_view.dart';
 import 'package:algoritma_knn/features/knn/testing_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_normalisasi_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_page_view.dart';
-import 'package:algoritma_knn/features/knn/algoritma_page_view.dart';
+import 'package:algoritma_knn/features/home/algoritma_page_view.dart';
 import 'package:algoritma_knn/features/settingdata/class_page.dart';
 import 'package:algoritma_knn/features/settingdata/title_input_page.dart';
 import 'package:algoritma_knn/features/settingdata/variable_page.dart';
@@ -113,5 +115,9 @@ class AppPages {
       name: _Paths.WEBPAGE,
       page: () => const WebViewPage(),
     ),
+    GetPage(
+        name: _Paths.TRAININGKMEANS,
+        page: () => const TrainingKmeansPage(),
+        binding: TrainingKmeansBinding()),
   ];
 }

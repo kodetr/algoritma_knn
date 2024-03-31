@@ -90,6 +90,11 @@ class CacheManager {
     return List<Map<String, dynamic>>.from(
         jsonDecoded.map((item) => Map<String, dynamic>.from(item)));
   }
+
+  static Future<void> removeTestingItem() async {
+    final box = GetStorage();
+    await box.remove(CacheManagerKey.TESTINGITEM.toString());
+  }
 }
 
 enum CacheManagerKey {

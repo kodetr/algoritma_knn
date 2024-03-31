@@ -94,26 +94,26 @@ class ItemPrediksiKController extends GetxController {
   //? normalisasi data Training
   //? ---------------------------------------------------------------
 
-  Map<String, dynamic> findMinMax(List<Map<String, dynamic>> data) {
-    Map<String, dynamic> minMax = {};
+  // Map<String, dynamic> findMinMax(List<Map<String, dynamic>> data) {
+  //   Map<String, dynamic> minMax = {};
 
-    for (var sample in data) {
-      sample.forEach((key, value) {
-        if (!minMax.containsKey(key)) {
-          minMax[key] = {'min': value, 'max': value};
-        } else {
-          if (value < minMax[key]['min']) {
-            minMax[key]['min'] = value;
-          }
-          if (value > minMax[key]['max']) {
-            minMax[key]['max'] = value;
-          }
-        }
-      });
-    }
+  //   for (var sample in data) {
+  //     sample.forEach((key, value) {
+  //       if (!minMax.containsKey(key)) {
+  //         minMax[key] = {'min': value, 'max': value};
+  //       } else {
+  //         if (value < minMax[key]['min']) {
+  //           minMax[key]['min'] = value;
+  //         }
+  //         if (value > minMax[key]['max']) {
+  //           minMax[key]['max'] = value;
+  //         }
+  //       }
+  //     });
+  //   }
 
-    return minMax;
-  }
+  //   return minMax;
+  // }
 
   //? ---------------------------------------------------------------
   //? normalisasi data Testing

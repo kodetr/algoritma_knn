@@ -92,20 +92,24 @@ class ItemPrediksiController extends GetxController {
 
   Future<void> resultLoadPrediksi() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBEUCLIDIAN);
-    jsonEuclidian = jsonDecode(maps.first['data_euclidian'])
-        .sublist(0, int.parse(CacheManager.loadDataKNNJUMLAHK().toString()));
+    try {
+      final List<Map<String, dynamic>> maps = await db.query(TBEUCLIDIAN);
+      jsonEuclidian = jsonDecode(maps.first['data_euclidian'])
+          .sublist(0, int.parse(CacheManager.loadDataKNNJUMLAHK().toString()));
 
-    // print(classCount());
-    resultListPrediksi.clear();
-    classCount().forEach((key, value) {
-      double hasil =
-          (value / int.parse(CacheManager.loadDataKNNJUMLAHK().toString())) *
-              100;
+      // print(classCount());
+      resultListPrediksi.clear();
+      classCount().forEach((key, value) {
+        double hasil =
+            (value / int.parse(CacheManager.loadDataKNNJUMLAHK().toString())) *
+                100;
 
-      resultListPrediksi
-          .add('Kelas "$key" jumlah "$value" dengan : "${hasil.round()}%"');
-    });
+        resultListPrediksi
+            .add('Kelas "$key" jumlah "$value" dengan : "${hasil.round()}%"');
+      });
+    } catch (e) {
+      print("Nilai K melebihi data training");
+    }
   }
 
   Map<String, int> classCount() {

@@ -114,12 +114,15 @@ class ItemPrediksiKPage extends GetView<ItemPrediksiKController> {
                     return MapEntry(key, value.value); // Dapatkan nilai sel
                   });
                 }).toList();
+                if (modifiedData.isNotEmpty) {
+                  CacheManager.saveTestingItem(modifiedData);
 
-                CacheManager.saveTestingItem(modifiedData);
-
-                print(CacheManager.loadTestingItem());
-                CustomSnackBar.showToast(
-                    context, "Data Testing berhasil disimpan");
+                  CustomSnackBar.showToast(
+                      context, "Data Testing berhasil disimpan");
+                } else {
+                  CustomSnackBar.showToast(
+                      context, "Data Testing masih kosong");
+                }
               },
             ),
             const SizedBox(

@@ -131,10 +131,10 @@ class ProcessingController extends GetxController {
         if (!minMax.containsKey(key)) {
           minMax[key] = {'min': value, 'max': value};
         } else {
-          if (value < minMax[key]['min']) {
+          if (num.parse(value) < num.parse(minMax[key]['min'])) {
             minMax[key]['min'] = value;
           }
-          if (value > minMax[key]['max']) {
+          if (num.parse(value) > num.parse(minMax[key]['max'])) {
             minMax[key]['max'] = value;
           }
         }
@@ -146,54 +146,59 @@ class ProcessingController extends GetxController {
 
   Future<void> saveNorTraining(BuildContext context) async {
     List<Map<String, dynamic>> fetchedData = await readDataTraining();
+    if (fetchedData.length > 1) {
+      List<Map<String, dynamic>> cleanedDataset = [];
 
-    List<Map<String, dynamic>> cleanedDataset = [];
+      for (var entry in fetchedData) {
+        Map<String, dynamic> newEntry = Map.from(entry);
+        newEntry.remove('No');
+        newEntry.remove('class');
+        cleanedDataset.add(newEntry);
+      }
 
-    for (var entry in fetchedData) {
-      Map<String, dynamic> newEntry = Map.from(entry);
-      newEntry.remove('No');
-      newEntry.remove('class');
-      cleanedDataset.add(newEntry);
-    }
+      List<Map<String, dynamic>> normalisasiDataset = [];
+      Map<String, dynamic> maxmin = findMinMax(cleanedDataset);
 
-    List<Map<String, dynamic>> normalisasiDataset = [];
-    Map maxmin = findMinMax(cleanedDataset);
+      for (var element in cleanedDataset) {
+        Map<String, dynamic> map = {};
+        element.forEach((key, value) {
+          double result =
+              (double.parse(value) - double.parse(maxmin[key]['min'])) /
+                  (double.parse(maxmin[key]['max']) -
+                      double.parse(maxmin[key]['min']));
 
-    for (var element in cleanedDataset) {
-      Map<String, dynamic> map = {};
-      element.forEach((key, value) {
-        double result = (value - maxmin[key]['min']) /
-            (maxmin[key]['max'] - maxmin[key]['min']);
+          map.addEntries([MapEntry(key, result)]);
+        });
+        normalisasiDataset.add(map);
+      }
 
-        map.addEntries([MapEntry(key, result)]);
+      List<Map<String, dynamic>> dataBaru = [];
+      for (int i = 0; i < normalisasiDataset.length; i++) {
+        Map<String, dynamic> combinedEntry = Map.from(normalisasiDataset[i]);
+        normalisasiDataset[i]['No'] = fetchedData[i]['No'];
+        normalisasiDataset[i]['class'] = fetchedData[i]['class'];
+        dataBaru.add(combinedEntry);
+      }
+
+      // proses save database
+      String jsonString = jsonEncode(normalisasiDataset);
+      Database db = await database.db;
+      await db.transaction((txn) async {
+        await txn.delete(TBNORTRAINING);
+        await txn.insert(
+          TBNORTRAINING,
+          {
+            'data_training': jsonString,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+
+        CustomSnackBar.showToast(context, "Proses selesai");
+        Navigator.pushNamed(context, Routes.TRAININGNOR);
       });
-      normalisasiDataset.add(map);
+    } else {
+      CustomSnackBar.showToast(context, "Data Training harus lebih dari satu");
     }
-
-    List<Map<String, dynamic>> dataBaru = [];
-    for (int i = 0; i < normalisasiDataset.length; i++) {
-      Map<String, dynamic> combinedEntry = Map.from(normalisasiDataset[i]);
-      normalisasiDataset[i]['No'] = fetchedData[i]['No'];
-      normalisasiDataset[i]['class'] = fetchedData[i]['class'];
-      dataBaru.add(combinedEntry);
-    }
-
-    // proses save database
-    String jsonString = jsonEncode(normalisasiDataset);
-    Database db = await database.db;
-    await db.transaction((txn) async {
-      await txn.delete(TBNORTRAINING);
-      await txn.insert(
-        TBNORTRAINING,
-        {
-          'data_training': jsonString,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
-
-      CustomSnackBar.showToast(context, "Proses selesai");
-      Navigator.pushNamed(context, Routes.TRAININGNOR);
-    });
   }
 
   //? ---------------------------------------------------------------
@@ -202,54 +207,59 @@ class ProcessingController extends GetxController {
 
   Future<void> saveNorTesting(BuildContext context) async {
     List<Map<String, dynamic>> fetchedData = await readDataTesting();
+    if (fetchedData.length > 1) {
+      List<Map<String, dynamic>> cleanedDataset = [];
 
-    List<Map<String, dynamic>> cleanedDataset = [];
+      for (var entry in fetchedData) {
+        Map<String, dynamic> newEntry = Map.from(entry);
+        newEntry.remove('No');
+        newEntry.remove('class');
+        cleanedDataset.add(newEntry);
+      }
 
-    for (var entry in fetchedData) {
-      Map<String, dynamic> newEntry = Map.from(entry);
-      newEntry.remove('No');
-      newEntry.remove('class');
-      cleanedDataset.add(newEntry);
-    }
+      List<Map<String, dynamic>> normalisasiDataset = [];
+      Map maxmin = findMinMax(cleanedDataset);
 
-    List<Map<String, dynamic>> normalisasiDataset = [];
-    Map maxmin = findMinMax(cleanedDataset);
+      for (var element in cleanedDataset) {
+        Map<String, dynamic> map = {};
+        element.forEach((key, value) {
+          double result =
+              (double.parse(value) - double.parse(maxmin[key]['min'])) /
+                  (double.parse(maxmin[key]['max']) -
+                      double.parse(maxmin[key]['min']));
 
-    for (var element in cleanedDataset) {
-      Map<String, dynamic> map = {};
-      element.forEach((key, value) {
-        double result = (value - maxmin[key]['min']) /
-            (maxmin[key]['max'] - maxmin[key]['min']);
+          map.addEntries([MapEntry(key, result)]);
+        });
+        normalisasiDataset.add(map);
+      }
 
-        map.addEntries([MapEntry(key, result)]);
+      List<Map<String, dynamic>> dataBaru = [];
+      for (int i = 0; i < normalisasiDataset.length; i++) {
+        Map<String, dynamic> combinedEntry = Map.from(normalisasiDataset[i]);
+        normalisasiDataset[i]['No'] = fetchedData[i]['No'];
+        normalisasiDataset[i]['class'] = fetchedData[i]['class'];
+        dataBaru.add(combinedEntry);
+      }
+
+      // proses save database
+      String jsonString = jsonEncode(normalisasiDataset);
+      Database db = await database.db;
+      await db.transaction((txn) async {
+        await txn.delete(TBNORTESTING);
+        await txn.insert(
+          TBNORTESTING,
+          {
+            'data_testing': jsonString,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+
+        CustomSnackBar.showToast(context, "Proses selesai");
+        Navigator.pushNamed(context, Routes.TESTINGNOR);
       });
-      normalisasiDataset.add(map);
+    } else {
+      CustomSnackBar.showToast(context, "Data Testing harus lebih dari satu");
     }
-
-    List<Map<String, dynamic>> dataBaru = [];
-    for (int i = 0; i < normalisasiDataset.length; i++) {
-      Map<String, dynamic> combinedEntry = Map.from(normalisasiDataset[i]);
-      normalisasiDataset[i]['No'] = fetchedData[i]['No'];
-      normalisasiDataset[i]['class'] = fetchedData[i]['class'];
-      dataBaru.add(combinedEntry);
-    }
-
-    // proses save database
-    String jsonString = jsonEncode(normalisasiDataset);
-    Database db = await database.db;
-    await db.transaction((txn) async {
-      await txn.delete(TBNORTESTING);
-      await txn.insert(
-        TBNORTESTING,
-        {
-          'data_testing': jsonString,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
-
-      CustomSnackBar.showToast(context, "Proses selesai");
-      Navigator.pushNamed(context, Routes.TESTINGNOR);
-    });
   }
 
   // Fungsi untuk menghitung Euclidean distance yang disesuaikan

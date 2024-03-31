@@ -334,6 +334,7 @@ class MenuProcessingDialog extends GetView<AlgoritmaController> {
                                 onPressed: () async {
                                   Navigator.pushNamed(
                                       context, Routes.ITEMPREDIKSIK);
+                                  CacheManager.removeTestingItem();
                                 },
                               ),
                               SimpleDialogOption(

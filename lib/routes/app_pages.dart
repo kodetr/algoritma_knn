@@ -1,6 +1,7 @@
 import 'package:algoritma_knn/features/knn/bindings/confusion_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_nilaik_binding.dart';
+import 'package:algoritma_knn/features/knn/bindings/item_prediksi_k_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/prediksi_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/processingbinding.dart';
 import 'package:algoritma_knn/features/knn/bindings/item_prediksi_binding.dart';
@@ -12,6 +13,7 @@ import 'package:algoritma_knn/features/knn/bindings/training_normalisasi_binding
 import 'package:algoritma_knn/features/knn/confusion_page_view.dart';
 import 'package:algoritma_knn/features/knn/euclidean_nilaik_page_view.dart';
 import 'package:algoritma_knn/features/knn/euclidean_page_view.dart';
+import 'package:algoritma_knn/features/knn/item_prediksi_k_page_view.dart';
 import 'package:algoritma_knn/features/knn/item_prediksi_page_view.dart';
 import 'package:algoritma_knn/features/knn/prediksi_page_view.dart';
 import 'package:algoritma_knn/features/knn/processing_page_view.dart';
@@ -25,6 +27,7 @@ import 'package:algoritma_knn/features/settingdata/title_input_page.dart';
 import 'package:algoritma_knn/features/settingdata/variable_page.dart';
 import 'package:algoritma_knn/pages/about_page.dart';
 import 'package:algoritma_knn/pages/splash_page.dart';
+import 'package:algoritma_knn/pages/webview_page.dart';
 import 'package:get/route_manager.dart';
 
 part 'app_routes.dart';
@@ -71,6 +74,10 @@ class AppPages {
         page: () => const ItemPrediksiPage(),
         binding: ItemPrediksiBinding()),
     GetPage(
+        name: _Paths.ITEMPREDIKSIK,
+        page: () => ItemPrediksiKPage(),
+        binding: ItemPrediksiKBinding()),
+    GetPage(
         name: _Paths.EUCLIDEAN,
         page: () => const EuclideanPage(),
         binding: EuclideanBinding()),
@@ -101,6 +108,10 @@ class AppPages {
     GetPage(
       name: _Paths.TENTANG,
       page: () => const TentangPage(),
+    ),
+    GetPage(
+      name: _Paths.WEBPAGE,
+      page: () => const WebViewPage(),
     ),
   ];
 }

@@ -25,14 +25,11 @@ class ItemPrediksiController extends GetxController {
     super.onInit();
   }
 
-  Future<List<dynamic>> readDataTesting() async {
-    Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTESTING);
+  List readDataTesting() {
+    final List<Map<String, dynamic>> maps = CacheManager.loadTestingItem();
     List<dynamic> dataListall = [];
     if (maps.isNotEmpty) {
-      String json = maps.first['data_testing'];
-      List<dynamic> dataList = jsonDecode(json);
-      for (var element in dataList) {
+      for (var element in maps) {
         dataListall.add(element);
       }
     }
@@ -46,7 +43,8 @@ class ItemPrediksiController extends GetxController {
 
     final List<String> columnNames =
         data.map((row) => row['label_var'].toString()).toList();
-
+    columnNames.remove('No');
+    columnNames.remove('class');
     // await db.close();
     return columnNames;
   }

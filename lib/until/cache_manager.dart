@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:get_storage/get_storage.dart';
 
 class CacheManager {
@@ -72,6 +74,22 @@ class CacheManager {
     final box = GetStorage();
     await box.remove(CacheManagerKey.DATACLASS.toString());
   }
+
+  static void saveTestingItem(List<Map<String, dynamic>> list) {
+    final box = GetStorage();
+    String jsonString = jsonEncode(list);
+    box.write(CacheManagerKey.TESTINGITEM.toString(), jsonString);
+  }
+
+  static List<Map<String, dynamic>> loadTestingItem() {
+    final box = GetStorage();
+    String jsonString =
+        box.read<String>(CacheManagerKey.TESTINGITEM.toString()) ?? "[]";
+    List<dynamic> jsonDecoded = jsonDecode(jsonString);
+
+    return List<Map<String, dynamic>>.from(
+        jsonDecoded.map((item) => Map<String, dynamic>.from(item)));
+  }
 }
 
 enum CacheManagerKey {
@@ -80,5 +98,6 @@ enum CacheManagerKey {
   DATATITLE,
   DATADESC,
   KNNJUMLAHK,
-  KOMPOSISI
+  KOMPOSISI,
+  TESTINGITEM,
 }

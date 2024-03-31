@@ -267,7 +267,7 @@ class SettingDialog extends StatelessWidget {
   }
 }
 
-class MenuProcessingDialog extends StatelessWidget {
+class MenuProcessingDialog extends GetView<AlgoritmaController> {
   const MenuProcessingDialog({Key? key}) : super(key: key);
 
   @override
@@ -323,7 +323,30 @@ class MenuProcessingDialog extends StatelessWidget {
                     iconUrl: 'assets/prediksi.png',
                     title: 'Processing',
                     onTap: () {
-                      Navigator.pushNamed(context, Routes.PROCESSING);
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return SimpleDialog(
+                            title: const Text('Processing'),
+                            children: <Widget>[
+                              SimpleDialogOption(
+                                child: const Text('Prediksi'),
+                                onPressed: () async {
+                                  Navigator.pushNamed(
+                                      context, Routes.ITEMPREDIKSIK);
+                                },
+                              ),
+                              SimpleDialogOption(
+                                child: const Text('Performance'),
+                                onPressed: () {
+                                  Navigator.pushNamed(
+                                      context, Routes.PROCESSING);
+                                },
+                              ),
+                            ],
+                          );
+                        },
+                      );
                     },
                   ),
                 ],
@@ -335,6 +358,8 @@ class MenuProcessingDialog extends StatelessWidget {
     );
   }
 }
+
+
 
 // class TabelDataTrainingDialog extends GetView<ProcessingController> {
 //   const TabelDataTrainingDialog({Key? key}) : super(key: key);

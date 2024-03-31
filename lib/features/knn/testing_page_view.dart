@@ -102,6 +102,8 @@ class TestingPage extends GetView<TestingController> {
                 List<PlutoColumn> columnsAll = [];
                 List<PlutoColumn> columnsLabels =
                     controller.getColumnsLabels(columnVar);
+                // print(controller.loadJumlahTesting());
+                columnsAll.addAll(columnsLabels);
 
                 List<PlutoColumn> columnsClass = [
                   PlutoColumn(
@@ -110,9 +112,9 @@ class TestingPage extends GetView<TestingController> {
                     type: PlutoColumnType.select(columnClassList),
                   ),
                 ];
-
-                columnsAll.addAll(columnsLabels);
                 columnsAll.addAll(columnsClass);
+
+                // }
 
                 return PlutoGrid(
                     columns: columnsAll,

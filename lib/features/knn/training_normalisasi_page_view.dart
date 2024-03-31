@@ -1,5 +1,4 @@
 import 'package:algoritma_knn/features/knn/controllers/training_normalisasi_controller.dart';
-import 'package:algoritma_knn/shared/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
@@ -15,24 +14,6 @@ class TrainingNorPage extends GetView<TrainingNorController> {
         title: const Text(
           'TRAINING',
         ),
-        actions: [
-          IconButton(
-            onPressed: () {
-              List<Map<String, dynamic>> modifiedData =
-                  controller.stateManager!.rows.map((PlutoRow row) {
-                return row.cells.map((key, value) {
-                  return MapEntry(key, value.value); // Dapatkan nilai sel
-                });
-              }).toList();
-              // print(modifiedData);
-
-              controller.saveDataTraining(context, modifiedData);
-            },
-            color: whiteColor,
-            icon: const Icon(Icons.save),
-            iconSize: 25,
-          ),
-        ],
       ),
       body: Container(
           padding: const EdgeInsets.all(10),

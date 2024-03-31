@@ -10,16 +10,13 @@ class WebViewPage extends StatelessWidget {
         if (settings.name == '/webview') {
           final args = settings.arguments as String;
           return MaterialPageRoute(builder: (context) {
-            return WebViewPage(urlWeb: args);
+            return WebViewPage();
           });
         }
         // Define other routes here
         return null;
       },
-      routes: {
-        '/webview': (context) =>
-            const WebViewPage(urlWeb: 'URL_YANG_AKAN_DITAMPILKAN'),
-      },
+    
     );
   }
 }

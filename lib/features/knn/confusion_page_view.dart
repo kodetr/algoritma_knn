@@ -31,37 +31,40 @@ class ConfusionPage extends GetView<ConfusionController> {
             const SizedBox(
               height: 10,
             ),
-            Obx(() => DataTable(
-                  headingRowColor: const MaterialStatePropertyAll(Colors.blue),
-                  // headingTextStyle: const TextStyle(color: Colors.white),
-                  dataRowColor: const MaterialStatePropertyAll(Colors.amber),
-                  columns: <DataColumn>[
-                    DataColumn(
-                        label: Text(
-                      'Aktual',
-                      style: blackTextStyle.copyWith(fontWeight: bold),
-                    )),
-                    DataColumn(
-                        label: Text('${CacheManager.loadDataClass()![0]}')),
-                    DataColumn(
-                        label: Text('${CacheManager.loadDataClass()![1]}')),
-                  ],
-                  rows: <DataRow>[
-                    DataRow(
-                      cells: <DataCell>[
-                        DataCell(Text('${CacheManager.loadDataClass()![0]}')),
-                        DataCell(Text('${controller.tp.value}')),
-                        DataCell(Text('${controller.fn.value}')),
-                      ],
-                    ),
-                    DataRow(
-                      cells: <DataCell>[
-                        DataCell(Text('${CacheManager.loadDataClass()![1]}')),
-                        DataCell(Text('${controller.fp.value}')),
-                        DataCell(Text('${controller.tn.value}')),
-                      ],
-                    ),
-                  ],
+            Obx(() => Center(
+                  child: DataTable(
+                    headingRowColor:
+                        const MaterialStatePropertyAll(Colors.blue),
+                    // headingTextStyle: const TextStyle(color: Colors.white),
+                    dataRowColor: const MaterialStatePropertyAll(Colors.amber),
+                    columns: <DataColumn>[
+                      DataColumn(
+                          label: Text(
+                        'Aktual',
+                        style: blackTextStyle.copyWith(fontWeight: bold),
+                      )),
+                      DataColumn(
+                          label: Text('${CacheManager.loadDataClass()![0]}')),
+                      DataColumn(
+                          label: Text('${CacheManager.loadDataClass()![1]}')),
+                    ],
+                    rows: <DataRow>[
+                      DataRow(
+                        cells: <DataCell>[
+                          DataCell(Text('${CacheManager.loadDataClass()![0]}')),
+                          DataCell(Text('${controller.tp.value}')),
+                          DataCell(Text('${controller.fn.value}')),
+                        ],
+                      ),
+                      DataRow(
+                        cells: <DataCell>[
+                          DataCell(Text('${CacheManager.loadDataClass()![1]}')),
+                          DataCell(Text('${controller.fp.value}')),
+                          DataCell(Text('${controller.tn.value}')),
+                        ],
+                      ),
+                    ],
+                  ),
                 )),
             const SizedBox(
               height: 40,

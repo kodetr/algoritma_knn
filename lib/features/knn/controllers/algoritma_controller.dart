@@ -33,4 +33,15 @@ class AlgoritmaController extends GetxController {
 
     return [];
   }
+
+  Future<List<Map<String, dynamic>>> loadTesting() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBTESTING);
+    if (maps.isNotEmpty) {
+      String jsonTesting = maps.first['data_testing'];
+      List<dynamic> dataListTesting = jsonDecode(jsonTesting);
+      return List<Map<String, dynamic>>.from(dataListTesting);
+    }
+    return [];
+  }
 }

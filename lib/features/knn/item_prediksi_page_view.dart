@@ -13,7 +13,7 @@ class ItemPrediksiPage extends GetView<ItemPrediksiController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'PROCESSING',
+          'PREDIKSI',
         ),
         actions: [
           IconButton(
@@ -21,11 +21,7 @@ class ItemPrediksiPage extends GetView<ItemPrediksiController> {
               showDialog(
                 context: context,
                 builder: (context) {
-                  if (CacheManager.loadDataKomposisi() != 'Tidak Ada') {
-                    return const PrediksiKomposisiDialog();
-                  } else {
-                    return const PrediksiDialog();
-                  }
+                  return const PrediksiDialog();
                 },
               );
             },
@@ -164,71 +160,16 @@ class PrediksiDialog extends GetView<ItemPrediksiController> {
                 const SizedBox(
                   height: 20,
                 ),
-                Text('Jadi data Testing dengan nilai',
+                Text('Jadi dari data Testing',
                     style: blackTextStyle.copyWith(
                         fontSize: 15, fontWeight: medium)),
-                FutureBuilder(
-                  future: controller.readDataTesting(),
-                  builder: (context, snapshot) {
-                    return Text(
-                        snapshot.data != null
-                            ? snapshot.data!.elementAt(0).toString().substring(
-                                1,
-                                snapshot.data!.elementAt(0).toString().length -
-                                    1)
-                            : '',
-                        style: blackTextStyle.copyWith(
-                            fontSize: 12, fontWeight: bold));
-                  },
-                ),
+                Text('${CacheManager.loadTestingItem()}',
+                    style: blackTextStyle.copyWith(
+                        fontSize: 12, fontWeight: bold)),
                 Text('Adalah Kelas "${controller.resultPrediksi()}"',
                     style: blackTextStyle.copyWith(
                         fontSize: 15, fontWeight: medium)),
               ],
-            )
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class PrediksiKomposisiDialog extends StatelessWidget {
-  const PrediksiKomposisiDialog({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.zero,
-      alignment: Alignment.bottomCenter,
-      content: Container(
-        // margin: const EdgeInsets.only(top: 50),
-        height: 600,
-        width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.all(30),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(30),
-          color: lightBackgroundColor,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Hasil Prediksi',
-              style: blackTextStyle.copyWith(
-                fontSize: 16,
-                fontWeight: semiBold,
-              ),
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            const SingleChildScrollView(
-              scrollDirection: Axis.vertical,
-              child: Column(
-                children: [],
-              ),
             )
           ],
         ),

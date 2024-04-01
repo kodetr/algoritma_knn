@@ -73,9 +73,9 @@ class SentroidController extends GetxController {
   List<PlutoRow> getRowsFromData() {
     if (jsonData.value.isNotEmpty) {
       List<Map<String, dynamic>> data = [];
-      List<dynamic> dataListTesting = jsonDecode(jsonData.value);
+      List<dynamic> dataList = jsonDecode(jsonData.value);
 
-      for (var element in dataListTesting) {
+      for (var element in dataList) {
         // print(element.keys.elementAt(1));
         data.add(element);
       }

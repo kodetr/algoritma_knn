@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 import 'package:algoritma_knn/helper/sql_helper.dart';
+import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/until/constanta.dart';
 import 'package:flutter/material.dart';
@@ -13,20 +14,6 @@ class ProcessingKmeansController extends GetxController {
 
   Rx<num> hasilPrediksi = Rx<num>(0);
   RxString hasilPrediksiLabel = ''.obs;
-
-  final jumlahKContoller = TextEditingController();
-
-  @override
-  void onInit() {
-    jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK() ?? '3';
-    super.onInit();
-  }
-
-  @override
-  void dispose() {
-    jumlahKContoller.dispose();
-    super.dispose();
-  }
 
   Future<List<Map<String, dynamic>>> readData() async {
     Database db = await database.db;
@@ -70,31 +57,8 @@ class ProcessingKmeansController extends GetxController {
   }
 
   //? ---------------------------------------------------------------
-  //? normalisasi data Training
+  //? Euclidean Distance
   //? ---------------------------------------------------------------
-
-  Map<String, dynamic> findMinMax(List<Map<String, dynamic>> data) {
-    Map<String, dynamic> minMax = {};
-
-    for (var sample in data) {
-      sample.forEach((key, value) {
-        if (!minMax.containsKey(key)) {
-          minMax[key] = {'min': value, 'max': value};
-        } else {
-          if (double.parse(value.toString()) <
-              double.parse(minMax[key]['min'].toString())) {
-            minMax[key]['min'] = value;
-          }
-          if (double.parse(value.toString()) >
-              double.parse(minMax[key]['max'].toString())) {
-            minMax[key]['max'] = value;
-          }
-        }
-      });
-    }
-
-    return minMax;
-  }
 
   // Fungsi untuk menghitung Euclidean distance yang disesuaikan
   double euclideanDistanceCustom(Map<String, dynamic> sample1,
@@ -114,15 +78,47 @@ class ProcessingKmeansController extends GetxController {
     return sqrt(squareSum);
   }
 
-  //! ---------------------------------------------------------------
-  //! prediksi satu data centroid
-  //! ---------------------------------------------------------------
+  Future<void> saveEuclideanDistance(BuildContext context) async {
+    List<Map<String, dynamic>> fetchData = await readData();
+    List<Map<String, dynamic>> fetchSentroid = await readSentroid();
+    print(fetchData);
+    print(fetchSentroid);
+    List<Map<String, dynamic>> data = [];
 
-  num euclideanDistance(List<num> a, List<num> b) {
-    num sum = 0;
-    for (int i = 0; i < a.length; i++) {
-      sum += pow(a[i] - b[i], 2);
+    for (var entry in fetchData) {
+      Map<String, dynamic> newEntry = Map.from(entry);
+      newEntry.remove('No');
+      data.add(newEntry);
     }
-    return sqrt(sum);
+
+    var key = data.first.keys;
+    List<Map<String, dynamic>> distanceList = [];
+
+    int no = 1;
+    for (var testSample in fetchSentroid) {
+      var distances = fetchSentroid.map((trainSample) {
+        return euclideanDistanceCustom(testSample, trainSample, key.toList());
+      });
+
+      List<dynamic> list = [];
+      for (var element in distances) {
+        list.add(element);
+      }
+
+      Map<String, dynamic> map = {'DC$no': list};
+      distanceList.add(map);
+      no++;
+    }
+    // print(distanceList);
+
+    // Navigator.pushNamed(context, Routes.KMEANSEUCLIDEAN);
   }
+
+  // num euclideanDistance(List<num> a, List<num> b) {
+  //   num sum = 0;
+  //   for (int i = 0; i < a.length; i++) {
+  //     sum += pow(a[i] - b[i], 2);
+  //   }
+  //   return sqrt(sum);
+  // }
 }

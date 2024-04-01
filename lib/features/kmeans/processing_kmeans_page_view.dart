@@ -49,7 +49,7 @@ class ProcessingKmeansPage extends GetView<ProcessingKmeansController> {
               title: 'Distance',
               color: purpleColor,
               onPressed: () async {
-                // Navigator.pushNamed(context, Routes.KMEANSEUCLIDEAN);
+                controller.saveEuclideanDistance(context);
               },
             ),
             const SizedBox(

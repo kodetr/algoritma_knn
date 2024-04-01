@@ -25,8 +25,8 @@ class _ClassInputPageState extends State<ClassInputPage> {
     Database db = await database.db;
     await db.transaction((txn) async {
       await txn.delete(TBLCLASS);
-      await txn.delete(TBTESTING);
-      await txn.delete(TBTRAINING);
+      await txn.delete(TBLTESTING);
+      await txn.delete(TBLTRAINING);
 
       for (var element in listlabel) {
         txn.insert(

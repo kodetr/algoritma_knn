@@ -33,7 +33,7 @@ class EuclideanNilaiKController extends GetxController {
 
   Future<void> readDataTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTRAINING);
 
     if (maps.isNotEmpty) {
       jsonTraining.value = maps.first['data_training'];
@@ -42,7 +42,7 @@ class EuclideanNilaiKController extends GetxController {
 
   Future<List<String>> getDBEuclidean() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> data = await db.query(TBEUCLIDIAN);
+    final List<Map<String, dynamic>> data = await db.query(TBLEUCLIDIAN);
 
     List<Map<String, dynamic>> decodedData = List<Map<String, dynamic>>.from(
         jsonDecode(data.first['data_euclidian']));
@@ -134,7 +134,7 @@ class EuclideanNilaiKController extends GetxController {
 
   Future<void> loadEuclidean() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBEUCLIDIAN);
+    final List<Map<String, dynamic>> maps = await db.query(TBLEUCLIDIAN);
     if (maps.isNotEmpty) {
       jsonEuclidean.value = maps.first['data_euclidian'];
     }
@@ -165,7 +165,7 @@ class EuclideanNilaiKController extends GetxController {
 
   Future<void> loadTesting() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBNORTESTING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLNORTESTING);
     if (maps.isNotEmpty) {
       jsonTesting.value = maps.first['data_testing'];
     }
@@ -237,9 +237,9 @@ class EuclideanNilaiKController extends GetxController {
 
     String jsonString = jsonEncode(dataList);
     await db.transaction((txn) async {
-      await txn.delete(PREDIKSI);
+      await txn.delete(TBLPREDIKSI);
       await txn.insert(
-        PREDIKSI,
+        TBLPREDIKSI,
         {
           'data_prediksi': jsonString,
         },

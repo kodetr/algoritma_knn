@@ -28,7 +28,7 @@ class EuclideanController extends GetxController {
 
   Future<List<String>> getDBEuclidean() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> data = await db.query(TBEUCLIDIAN);
+    final List<Map<String, dynamic>> data = await db.query(TBLEUCLIDIAN);
 
     List<Map<String, dynamic>> decodedData = List<Map<String, dynamic>>.from(
         jsonDecode(data.first['data_euclidian']));
@@ -71,7 +71,7 @@ class EuclideanController extends GetxController {
 
   Future<void> loadEuclidean() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBEUCLIDIAN);
+    final List<Map<String, dynamic>> maps = await db.query(TBLEUCLIDIAN);
     if (maps.isNotEmpty) {
       jsonEuclidean.value = maps.first['data_euclidian'];
     }

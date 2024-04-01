@@ -34,7 +34,7 @@ class ConfusionController extends GetxController {
 
   Future<void> loadPrediksi() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(PREDIKSI);
+    final List<Map<String, dynamic>> maps = await db.query(TBLPREDIKSI);
     if (maps.isNotEmpty) {
       List<Map<String, dynamic>> listData = List<Map<String, dynamic>>.from(
           jsonDecode(maps.first['data_prediksi']));

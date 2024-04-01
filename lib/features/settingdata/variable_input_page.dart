@@ -25,7 +25,7 @@ class _VariableInputPageState extends State<VariableInputPage> {
     Database db = await database.db;
     await db.transaction((txn) async {
       await txn.delete(TBLVAR);
-      await txn.delete(TBKMEANS);
+      await txn.delete(TBLDATAKMEANS);
 
       for (var element in listlabel) {
         await txn.insert(

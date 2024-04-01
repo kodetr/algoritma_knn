@@ -84,7 +84,7 @@ class ItemPrediksiController extends GetxController {
 
   Future<void> loadPrediksi() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBEUCLIDIAN);
+    final List<Map<String, dynamic>> maps = await db.query(TBLEUCLIDIAN);
     if (maps.isNotEmpty) {
       jsonprediski.value = maps.first['data_euclidian'];
     }
@@ -93,7 +93,7 @@ class ItemPrediksiController extends GetxController {
   Future<void> resultLoadPrediksi() async {
     Database db = await database.db;
     try {
-      final List<Map<String, dynamic>> maps = await db.query(TBEUCLIDIAN);
+      final List<Map<String, dynamic>> maps = await db.query(TBLEUCLIDIAN);
       jsonEuclidian = jsonDecode(maps.first['data_euclidian'])
           .sublist(0, int.parse(CacheManager.loadDataKNNJUMLAHK().toString()));
 

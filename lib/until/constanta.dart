@@ -1,15 +1,16 @@
 String TBLVAR = 'tblvar';
 String TBLCLASS = 'tblclass';
 //! KNN
-String TBTRAINING = 'tbltraining';
-String TBNORTRAINING = 'tblnortraining';
-String TBTESTING = 'tbltesting';
-String TBNORTESTING = 'tblnortesting';
-String TBEUCLIDIAN = 'tbleuclidian';
-String PREDIKSI = 'tblprediksi';
+String TBLTRAINING = 'tbltraining';
+String TBLNORTRAINING = 'tblnortraining';
+String TBLTESTING = 'tbltesting';
+String TBLNORTESTING = 'tblnortesting';
+String TBLEUCLIDIAN = 'tbleuclidian';
+String TBLPREDIKSI = 'tblprediksi';
 //! KMEANS
-String TBKMEANS = 'tblkmeans';
-String TBLCENTROID = 'tblkmeanscentroid';
+String TBLDATAKMEANS = 'tblkmeans';
+String TBLSENTROID = 'tblkmeanscentroid';
+String TBLKMEANSEUCLIDIAN = 'tblkmeanseuclidian';
 
 String INFOKNN =
     'https://docs.google.com/spreadsheets/d/1G49SwYRIlpVG4jNxKuKMPHQUh3fYEPNQg4PpLAMQJcM/preview#gid=0';

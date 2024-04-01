@@ -23,7 +23,7 @@ class PrediksiController extends GetxController {
 
   Future<List<String>> getDBPrediksi() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> data = await db.query(PREDIKSI);
+    final List<Map<String, dynamic>> data = await db.query(TBLPREDIKSI);
     List<Map<String, dynamic>> decodedData = List<Map<String, dynamic>>.from(
         jsonDecode(data.first['data_prediksi']));
 
@@ -65,7 +65,7 @@ class PrediksiController extends GetxController {
 
   Future<void> loadPrediksi() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(PREDIKSI);
+    final List<Map<String, dynamic>> maps = await db.query(TBLPREDIKSI);
     if (maps.isNotEmpty) {
       jsonPrediksi.value = maps.first['data_prediksi'];
     }

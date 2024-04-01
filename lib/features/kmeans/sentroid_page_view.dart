@@ -1,13 +1,13 @@
 import 'dart:convert';
-import 'package:algoritma_knn/features/kmeans/controllers/centroid_controller.dart';
+import 'package:algoritma_knn/features/kmeans/controllers/sentroid_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/excel_to_json.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 
-class CentroidKmeansPage extends GetView<CentroidController> {
-  const CentroidKmeansPage({super.key});
+class SentroidKmeansPage extends GetView<SentroidController> {
+  const SentroidKmeansPage({super.key});
   // final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
@@ -15,7 +15,7 @@ class CentroidKmeansPage extends GetView<CentroidController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'CENTROID',
+          'SENTROID',
         ),
         actions: [
           IconButton(

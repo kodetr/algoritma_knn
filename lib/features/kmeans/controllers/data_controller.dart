@@ -34,9 +34,9 @@ class DataKmeansController extends GetxController {
 
     String jsonString = jsonEncode(data);
     await db.transaction((txn) async {
-      await txn.delete(TBKMEANS);
+      await txn.delete(TBLDATAKMEANS);
       await txn.insert(
-        TBKMEANS,
+        TBLDATAKMEANS,
         {
           'data_label': jsonString,
         },
@@ -92,7 +92,7 @@ class DataKmeansController extends GetxController {
 
   Future<void> loadLabel() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBKMEANS);
+    final List<Map<String, dynamic>> maps = await db.query(TBLDATAKMEANS);
 
     if (maps.isNotEmpty) {
       jsonData.value = maps.first['data_label'];

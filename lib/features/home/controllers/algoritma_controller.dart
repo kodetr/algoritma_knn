@@ -10,7 +10,7 @@ class AlgoritmaController extends GetxController {
 
   Future<List<Map<String, dynamic>>> readDataHistoryTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTRAINING);
 
     if (maps.isNotEmpty) {
       String jsonTraining = maps.first['data_training'];
@@ -23,7 +23,7 @@ class AlgoritmaController extends GetxController {
 
   Future<List<Map<String, dynamic>>> readDataHistoryTesting() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTRAINING);
 
     if (maps.isNotEmpty) {
       String jsonTesting = maps.first['data_testing'];
@@ -36,7 +36,7 @@ class AlgoritmaController extends GetxController {
 
   Future<List<Map<String, dynamic>>> loadTesting() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTESTING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTESTING);
     if (maps.isNotEmpty) {
       String jsonTesting = maps.first['data_testing'];
       List<dynamic> dataListTesting = jsonDecode(jsonTesting);

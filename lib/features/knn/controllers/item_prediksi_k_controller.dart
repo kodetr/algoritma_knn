@@ -36,7 +36,7 @@ class ItemPrediksiKController extends GetxController {
 
   Future<List<Map<String, dynamic>>> readDataTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTRAINING);
 
     if (maps.isNotEmpty) {
       String json = maps.first['data_training'];
@@ -178,9 +178,9 @@ class ItemPrediksiKController extends GetxController {
 
     String jsonString = jsonEncode(fetchedData);
     await db.transaction((txn) async {
-      await txn.delete(TBEUCLIDIAN);
+      await txn.delete(TBLEUCLIDIAN);
       await txn.insert(
-        TBEUCLIDIAN,
+        TBLEUCLIDIAN,
         {
           'data_euclidian': jsonString,
         },

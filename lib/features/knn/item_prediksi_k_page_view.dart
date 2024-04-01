@@ -1,5 +1,4 @@
 import 'package:algoritma_knn/features/knn/controllers/item_prediksi_k_controller.dart';
-import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';

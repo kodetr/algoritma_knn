@@ -34,9 +34,9 @@ class TrainingController extends GetxController {
 
     String jsonString = jsonEncode(data);
     await db.transaction((txn) async {
-      await txn.delete(TBTRAINING);
+      await txn.delete(TBLTRAINING);
       await txn.insert(
-        TBTRAINING,
+        TBLTRAINING,
         {
           'data_training': jsonString,
         },
@@ -122,7 +122,7 @@ class TrainingController extends GetxController {
 
   Future<void> loadTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTRAINING);
     if (maps.isNotEmpty) {
       jsonTesting.value = maps.first['data_training'];
     }

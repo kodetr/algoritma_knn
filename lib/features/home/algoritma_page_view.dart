@@ -311,14 +311,16 @@ class MenuKMeansDialog extends GetView<AlgoritmaController> {
                     iconUrl: 'assets/testing.png',
                     title: 'Centroid',
                     onTap: () {
-                      Navigator.pushNamed(context, Routes.CENTROIDKMEANS);
+                      Navigator.pushNamed(context, Routes.SENTROIDKMEANS);
                     },
                   ),
                   MenuItem(
                     iconWidth: 45,
                     iconUrl: 'assets/prediksi.png',
                     title: 'Processing',
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
+                    },
                   ),
                   MenuItem(
                     iconWidth: 45,

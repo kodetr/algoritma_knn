@@ -50,8 +50,8 @@ class _VariablePageState extends State<VariablePage> {
     Database db = await database.db;
     await db.transaction((txn) async {
       await txn.delete(TBLVAR);
-      await txn.delete(TBKMEANS);
-      await txn.delete(TBLCENTROID);
+      await txn.delete(TBLDATAKMEANS);
+      await txn.delete(TBLSENTROID);
 
       for (var element in listlabel) {
         await txn.insert(

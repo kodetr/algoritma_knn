@@ -34,9 +34,9 @@ class TestingController extends GetxController {
 
     String jsonString = jsonEncode(list);
     await db.transaction((txn) async {
-      await txn.delete(TBTESTING);
+      await txn.delete(TBLTESTING);
       await txn.insert(
-        TBTESTING,
+        TBLTESTING,
         {
           'data_testing': jsonString,
         },
@@ -122,7 +122,7 @@ class TestingController extends GetxController {
 
   Future<void> loadTesting() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTESTING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTESTING);
     if (maps.isNotEmpty) {
       jsonTesting.value = maps.first['data_testing'];
     }

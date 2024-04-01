@@ -35,7 +35,7 @@ class ProcessingController extends GetxController {
 
   Future<List<Map<String, dynamic>>> readDataTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTRAINING);
 
     if (maps.isNotEmpty) {
       String json = maps.first['data_training'];
@@ -48,7 +48,7 @@ class ProcessingController extends GetxController {
 
   Future<List<Map<String, dynamic>>> readDataTesting() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTESTING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLTESTING);
 
     if (maps.isNotEmpty) {
       String json = maps.first['data_testing'];
@@ -61,7 +61,7 @@ class ProcessingController extends GetxController {
 
   Future<List<Map<String, dynamic>>> readDataNorTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBNORTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLNORTRAINING);
 
     if (maps.isNotEmpty) {
       String json = maps.first['data_training'];
@@ -74,7 +74,7 @@ class ProcessingController extends GetxController {
 
   Future<List<Map<String, dynamic>>> readDataNorTesting() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBNORTESTING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLNORTESTING);
 
     if (maps.isNotEmpty) {
       String json = maps.first['data_testing'];
@@ -186,9 +186,9 @@ class ProcessingController extends GetxController {
       String jsonString = jsonEncode(normalisasiDataset);
       Database db = await database.db;
       await db.transaction((txn) async {
-        await txn.delete(TBNORTRAINING);
+        await txn.delete(TBLNORTRAINING);
         await txn.insert(
-          TBNORTRAINING,
+          TBLNORTRAINING,
           {
             'data_training': jsonString,
           },
@@ -247,9 +247,9 @@ class ProcessingController extends GetxController {
       String jsonString = jsonEncode(normalisasiDataset);
       Database db = await database.db;
       await db.transaction((txn) async {
-        await txn.delete(TBNORTESTING);
+        await txn.delete(TBLNORTESTING);
         await txn.insert(
-          TBNORTESTING,
+          TBLNORTESTING,
           {
             'data_testing': jsonString,
           },
@@ -336,9 +336,9 @@ class ProcessingController extends GetxController {
     String jsonString = jsonEncode(distanceListNew);
     Database db = await database.db;
     await db.transaction((txn) async {
-      await txn.delete(TBEUCLIDIAN);
+      await txn.delete(TBLEUCLIDIAN);
       await txn.insert(
-        TBEUCLIDIAN,
+        TBLEUCLIDIAN,
         {
           'data_euclidian': jsonString,
         },

@@ -131,10 +131,12 @@ class ProcessingController extends GetxController {
         if (!minMax.containsKey(key)) {
           minMax[key] = {'min': value, 'max': value};
         } else {
-          if (num.parse(value) < num.parse(minMax[key]['min'])) {
+          if (double.parse(value.toString()) <
+              double.parse(minMax[key]['min'].toString())) {
             minMax[key]['min'] = value;
           }
-          if (num.parse(value) > num.parse(minMax[key]['max'])) {
+          if (double.parse(value.toString()) >
+              double.parse(minMax[key]['max'].toString())) {
             minMax[key]['max'] = value;
           }
         }
@@ -162,10 +164,10 @@ class ProcessingController extends GetxController {
       for (var element in cleanedDataset) {
         Map<String, dynamic> map = {};
         element.forEach((key, value) {
-          double result =
-              (double.parse(value) - double.parse(maxmin[key]['min'])) /
-                  (double.parse(maxmin[key]['max']) -
-                      double.parse(maxmin[key]['min']));
+          double result = (double.parse(value.toString()) -
+                  double.parse(maxmin[key]['min'].toString())) /
+              (double.parse(maxmin[key]['max'].toString()) -
+                  double.parse(maxmin[key]['min'].toString()));
 
           map.addEntries([MapEntry(key, result)]);
         });
@@ -218,15 +220,15 @@ class ProcessingController extends GetxController {
       }
 
       List<Map<String, dynamic>> normalisasiDataset = [];
-      Map maxmin = findMinMax(cleanedDataset);
+      Map<String, dynamic> maxmin = findMinMax(cleanedDataset);
 
       for (var element in cleanedDataset) {
         Map<String, dynamic> map = {};
         element.forEach((key, value) {
-          double result =
-              (double.parse(value) - double.parse(maxmin[key]['min'])) /
-                  (double.parse(maxmin[key]['max']) -
-                      double.parse(maxmin[key]['min']));
+          double result = (double.parse(value.toString()) -
+                  double.parse(maxmin[key]['min'].toString())) /
+              (double.parse(maxmin[key]['max'].toString()) -
+                  double.parse(maxmin[key]['min'].toString()));
 
           map.addEntries([MapEntry(key, result)]);
         });

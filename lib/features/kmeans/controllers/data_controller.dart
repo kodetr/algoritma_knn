@@ -9,17 +9,17 @@ import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:sqflite/sqflite.dart';
 
-class TrainingKmeansController extends GetxController {
+class DataKmeansController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
   PlutoGridStateManager? stateManager;
 
   List<PlutoRow> rows = <PlutoRow>[].obs;
-  RxString jsonTesting = ''.obs;
+  RxString jsonData = ''.obs;
 
   @override
   void onInit() {
-    loadTraining();
+    loadLabel();
     super.onInit();
   }
 
@@ -28,17 +28,17 @@ class TrainingKmeansController extends GetxController {
   //   super.dispose();
   // }
 
-  void saveDataTraining(
+  void saveDataLabel(
       BuildContext context, List<Map<String, dynamic>> data) async {
     Database db = await database.db;
 
     String jsonString = jsonEncode(data);
     await db.transaction((txn) async {
-      await txn.delete(TBTRAINING);
+      await txn.delete(TBKMEANS);
       await txn.insert(
-        TBTRAINING,
+        TBKMEANS,
         {
-          'data_training': jsonString,
+          'data_label': jsonString,
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
@@ -70,31 +70,10 @@ class TrainingKmeansController extends GetxController {
         .toList();
   }
 
-  // List<PlutoColumn> getColumnsClassValue(List<String> columnNames) {
-  //   return columnNames
-  //       .map(
-  //         (name) => PlutoColumn(
-  //           title: 'Value $name',
-  //           field: 'value_$name',
-  //           type: PlutoColumnType.text(),
-  //         ),
-  //       )
-  //       .toList();
-  // }
-
-  // List<PlutoRow> createRowsFromData(List<Map<String, dynamic>> data) {
-  //   return data.map((rowData) {
-  //     final cells = rowData.map((key, value) {
-  //       return MapEntry(key, PlutoCell(value: value));
-  //     });
-  //     return PlutoRow(cells: cells);
-  //   }).toList();
-  // }
-
   List<PlutoRow> getRowsFromData() {
-    if (jsonTesting.value.isNotEmpty) {
+    if (jsonData.value.isNotEmpty) {
       List<Map<String, dynamic>> data = [];
-      List<dynamic> dataListTesting = jsonDecode(jsonTesting.value);
+      List<dynamic> dataListTesting = jsonDecode(jsonData.value);
 
       for (var element in dataListTesting) {
         // print(element.keys.elementAt(1));
@@ -111,11 +90,12 @@ class TrainingKmeansController extends GetxController {
     }
   }
 
-  Future<void> loadTraining() async {
+  Future<void> loadLabel() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBTRAINING);
+    final List<Map<String, dynamic>> maps = await db.query(TBKMEANS);
+
     if (maps.isNotEmpty) {
-      jsonTesting.value = maps.first['data_training'];
+      jsonData.value = maps.first['data_label'];
     }
   }
 }

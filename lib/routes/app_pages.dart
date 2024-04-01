@@ -1,11 +1,15 @@
-import 'package:algoritma_knn/features/kmeans/bindings/training_binding.dart';
-import 'package:algoritma_knn/features/kmeans/training_page_view.dart';
+import 'package:algoritma_knn/features/kmeans/bindings/centroid_binding.dart';
+import 'package:algoritma_knn/features/kmeans/bindings/data_binding.dart';
+import 'package:algoritma_knn/features/kmeans/bindings/processing_kmeans_binding.dart';
+import 'package:algoritma_knn/features/kmeans/centroid_page_view.dart';
+import 'package:algoritma_knn/features/kmeans/data_page_view.dart';
+import 'package:algoritma_knn/features/kmeans/processing_kmeans_page_view.dart';
 import 'package:algoritma_knn/features/knn/bindings/confusion_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_nilaik_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/item_prediksi_k_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/prediksi_binding.dart';
-import 'package:algoritma_knn/features/knn/bindings/processingbinding.dart';
+import 'package:algoritma_knn/features/knn/bindings/processing_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/item_prediksi_binding.dart';
 import 'package:algoritma_knn/features/home/bindings/algortma_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/testing_binding.dart';
@@ -116,8 +120,19 @@ class AppPages {
       page: () => const WebViewPage(),
     ),
     GetPage(
-        name: _Paths.TRAININGKMEANS,
-        page: () => const TrainingKmeansPage(),
-        binding: TrainingKmeansBinding()),
+      name: _Paths.DATAKMEANS,
+      page: () => const DataKmeansPage(),
+      binding: DataKmeansBinding(),
+    ),
+    GetPage(
+      name: _Paths.PROCESSINGKMEANS,
+      page: () => ProcessingKmeansPage(),
+      binding: ProcessingKmeansBinding(),
+    ),
+    GetPage(
+      name: _Paths.CENTROIDKMEANS,
+      page: () => const CentroidKmeansPage(),
+      binding: CentroidBinding(),
+    ),
   ];
 }

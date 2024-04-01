@@ -1,13 +1,13 @@
 import 'dart:convert';
-import 'package:algoritma_knn/features/kmeans/controllers/training_controller.dart';
+import 'package:algoritma_knn/features/kmeans/controllers/centroid_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/excel_to_json.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 
-class TrainingKmeansPage extends GetView<TrainingKmeansController> {
-  const TrainingKmeansPage({super.key});
+class CentroidKmeansPage extends GetView<CentroidController> {
+  const CentroidKmeansPage({super.key});
   // final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
@@ -15,7 +15,7 @@ class TrainingKmeansPage extends GetView<TrainingKmeansController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'TRAINING',
+          'CENTROID',
         ),
         actions: [
           IconButton(
@@ -63,7 +63,7 @@ class TrainingKmeansPage extends GetView<TrainingKmeansController> {
                 }).toList();
                 // print(modifiedData);
 
-                controller.saveDataTraining(context, modifiedData);
+                controller.saveDataLabel(context, modifiedData);
 
                 //! for (var element in modifiedData) {
                 //!   // print(element['X']); // mengambil data X
@@ -82,7 +82,7 @@ class TrainingKmeansPage extends GetView<TrainingKmeansController> {
                   listData.add(element);
                 }
 
-                controller.saveDataTraining(context, listData);
+                controller.saveDataLabel(context, listData);
               } else if (value == 3) {
                 controller.stateManager!.removeCurrentRow();
               }
@@ -118,6 +118,7 @@ class TrainingKmeansPage extends GetView<TrainingKmeansController> {
 
                       final List<PlutoRow> newRows =
                           controller.getRowsFromData();
+
                       event.stateManager.appendRows(newRows);
 
                       // configuration:

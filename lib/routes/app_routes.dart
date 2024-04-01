@@ -8,7 +8,6 @@ abstract class Routes {
   static const TITLEINPUT = _Paths.TITLEINPUT;
   static const ALGORITMA = _Paths.ALGORITMA;
   static const TRAINING = _Paths.TRAINING;
-  static const TRAININGKMEANS = _Paths.TRAININGKMEANS;
   static const TRAININGNOR = _Paths.TRAININGNOR;
   static const TESTINGNOR = _Paths.TESTINGNOR;
   static const TESTING = _Paths.TESTING;
@@ -19,6 +18,10 @@ abstract class Routes {
   static const ITEMPREDIKSIK = _Paths.ITEMPREDIKSIK;
   static const EUCLIDEAN = _Paths.EUCLIDEAN;
   static const EUCLIDEANNILAIK = _Paths.EUCLIDEANNILAIK;
+  static const DATAKMEANS = _Paths.DATAKMEANS;
+  static const PROCESSINGKMEANS = _Paths.PROCESSINGKMEANS;
+  static const CENTROIDKMEANS = _Paths.CENTROIDKMEANS;
+
   static const TENTANG = _Paths.TENTANG;
   static const WEBPAGE = _Paths.WEBPAGE;
 }
@@ -31,7 +34,6 @@ abstract class _Paths {
   static const TITLEINPUT = '/title-input';
   static const ALGORITMA = '/algoritma';
   static const TRAINING = '/training';
-  static const TRAININGKMEANS = '/training-kmeans';
   static const TRAININGNOR = '/training-normalisasi';
   static const TESTINGNOR = '/testing-normalisasi';
   static const EUCLIDEAN = '/euclidean';
@@ -42,6 +44,10 @@ abstract class _Paths {
   static const PROCESSING = '/processing';
   static const ITEMPREDIKSI = '/item-prediksi';
   static const ITEMPREDIKSIK = '/item-prediksi-k';
+  static const DATAKMEANS = '/data-kmeans';
+  static const PROCESSINGKMEANS = '/processing-kmeans';
+  static const CENTROIDKMEANS = '/data-centroid';
+
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';
 }

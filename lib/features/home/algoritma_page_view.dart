@@ -273,7 +273,7 @@ class MenuKMeansDialog extends GetView<AlgoritmaController> {
       insetPadding: EdgeInsets.zero,
       alignment: Alignment.bottomCenter,
       content: Container(
-        height: 230,
+        height: 370,
         width: MediaQuery.of(context).size.width,
         padding: const EdgeInsets.all(30),
         decoration: BoxDecoration(
@@ -301,9 +301,17 @@ class MenuKMeansDialog extends GetView<AlgoritmaController> {
                   MenuItem(
                     iconWidth: 33,
                     iconUrl: 'assets/training.png',
-                    title: 'Training',
+                    title: 'Data',
                     onTap: () {
-                      Navigator.pushNamed(context, Routes.TRAININGKMEANS);
+                      Navigator.pushNamed(context, Routes.DATAKMEANS);
+                    },
+                  ),
+                  MenuItem(
+                    iconWidth: 33,
+                    iconUrl: 'assets/testing.png',
+                    title: 'Centroid',
+                    onTap: () {
+                      Navigator.pushNamed(context, Routes.CENTROIDKMEANS);
                     },
                   ),
                   MenuItem(

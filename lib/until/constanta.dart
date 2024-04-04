@@ -9,8 +9,7 @@ String TBLEUCLIDIAN = 'tbleuclidian';
 String TBLPREDIKSI = 'tblprediksi';
 //! KMEANS
 String TBLDATAKMEANS = 'tblkmeans';
-String TBLSENTROID = 'tblkmeanscentroid';
-String TBLKMEANSEUCLIDIAN = 'tblkmeanseuclidian';
+String TBLDATAKMEANSPROCESSING = 'tblkmeanprocessing';
 
 String INFOKNN =
     'https://docs.google.com/spreadsheets/d/1G49SwYRIlpVG4jNxKuKMPHQUh3fYEPNQg4PpLAMQJcM/preview#gid=0';

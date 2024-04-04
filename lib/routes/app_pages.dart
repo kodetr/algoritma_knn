@@ -1,11 +1,9 @@
-import 'package:algoritma_knn/features/kmeans/bindings/euclidean_kmeans_binding.dart';
-import 'package:algoritma_knn/features/kmeans/bindings/sentroid_binding.dart';
 import 'package:algoritma_knn/features/kmeans/bindings/data_binding.dart';
 import 'package:algoritma_knn/features/kmeans/bindings/processing_kmeans_binding.dart';
-import 'package:algoritma_knn/features/kmeans/euclidean_kmeans_page_view.dart';
-import 'package:algoritma_knn/features/kmeans/sentroid_page_view.dart';
+import 'package:algoritma_knn/features/kmeans/bindings/tabel_kmeans_binding.dart';
 import 'package:algoritma_knn/features/kmeans/data_page_view.dart';
 import 'package:algoritma_knn/features/kmeans/processing_kmeans_page_view.dart';
+import 'package:algoritma_knn/features/kmeans/tabel_kmeans_page_view.dart';
 import 'package:algoritma_knn/features/knn/bindings/confusion_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_binding.dart';
 import 'package:algoritma_knn/features/knn/bindings/euclidean_nilaik_binding.dart';
@@ -132,14 +130,9 @@ class AppPages {
       binding: ProcessingKmeansBinding(),
     ),
     GetPage(
-      name: _Paths.SENTROIDKMEANS,
-      page: () => const SentroidKmeansPage(),
-      binding: SentroidBinding(),
-    ),
-    GetPage(
-      name: _Paths.KMEANSEUCLIDEAN,
-      page: () => const EuclideanKmeansPage(),
-      binding: EuclideanKmeansBinding(),
+      name: _Paths.TABELKMEANS,
+      page: () => const TabelKmeansPage(),
+      binding: TabelKmeansBinding(),
     ),
   ];
 }

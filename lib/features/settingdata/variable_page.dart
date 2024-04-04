@@ -38,6 +38,7 @@ class _VariablePageState extends State<VariablePage> {
         listData.add(element);
       }
     }
+
     CacheManager.saveDataVariabel(listData);
 
     setState(() {
@@ -51,7 +52,6 @@ class _VariablePageState extends State<VariablePage> {
     await db.transaction((txn) async {
       await txn.delete(TBLVAR);
       await txn.delete(TBLDATAKMEANS);
-      await txn.delete(TBLSENTROID);
 
       for (var element in listlabel) {
         await txn.insert(
@@ -112,6 +112,9 @@ class _VariablePageState extends State<VariablePage> {
                 addExceltoDB();
               } else if (value == 2) {
                 CacheManager.removeVariable();
+                setState(() {
+                  CacheManager.loadDataVariabel();
+                });
               }
             },
           ),

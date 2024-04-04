@@ -20,8 +20,8 @@ abstract class Routes {
   static const EUCLIDEANNILAIK = _Paths.EUCLIDEANNILAIK;
   static const DATAKMEANS = _Paths.DATAKMEANS;
   static const PROCESSINGKMEANS = _Paths.PROCESSINGKMEANS;
-  static const SENTROIDKMEANS = _Paths.SENTROIDKMEANS;
   static const KMEANSEUCLIDEAN = _Paths.KMEANSEUCLIDEAN;
+  static const TABELKMEANS = _Paths.TABELKMEANS;
 
   static const TENTANG = _Paths.TENTANG;
   static const WEBPAGE = _Paths.WEBPAGE;
@@ -47,8 +47,8 @@ abstract class _Paths {
   static const ITEMPREDIKSIK = '/item-prediksi-k';
   static const DATAKMEANS = '/data-kmeans';
   static const PROCESSINGKMEANS = '/processing-kmeans';
-  static const SENTROIDKMEANS = '/data-centroid';
   static const KMEANSEUCLIDEAN = '/euclidean-kmeans';
+  static const TABELKMEANS = '/tabel-kmeans';
 
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';

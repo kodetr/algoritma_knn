@@ -1,7 +1,8 @@
 import 'dart:convert';
-import 'dart:math';
+import 'package:algoritma_knn/algoritma/kmeans/modul/k_means_cluster_base.dart';
 import 'package:algoritma_knn/helper/sql_helper.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
+import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/until/constanta.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,14 @@ class ProcessingKmeansController extends GetxController {
 
   Rx<num> hasilPrediksi = Rx<num>(0);
   RxString hasilPrediksiLabel = ''.obs;
+  final jumlahKContoller = TextEditingController();
+
+  @override
+  void onInit() {
+    jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK() ?? '3';
+    // komposisi.value = 'Tidak Ada';
+    super.onInit();
+  }
 
   Future<List<Map<String, dynamic>>> readData() async {
     Database db = await database.db;
@@ -28,97 +37,102 @@ class ProcessingKmeansController extends GetxController {
     return [];
   }
 
-  Future<List<Map<String, dynamic>>> readSentroid() async {
-    Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBLSENTROID);
+  //! ---------------------------------------------------------------
+  //! KMEANS
+  //! ---------------------------------------------------------------
 
-    if (maps.isNotEmpty) {
-      String json = maps.first['data_label'];
-      List<dynamic> dataList = jsonDecode(json);
-      return List<Map<String, dynamic>>.from(dataList);
-    }
+  Future<void> saveLoadKmeans(BuildContext context) async {
+    List<List<dynamic>> result = [];
+    List<Map<String, dynamic>> data = await readData();
 
-    return [];
-  }
-
-  Future<List<num>> dataCentroid() async {
-    List<Map<String, dynamic>> fetchedData = await readSentroid();
-    if (fetchedData.isNotEmpty) {
-      List<num> testingSet = [];
-      for (var item in fetchedData) {
-        item.forEach((key, value) {
-          num data = num.parse(value.toString());
-          testingSet.add(data);
-        });
-      }
-      return testingSet;
-    }
-    return [];
-  }
-
-  //? ---------------------------------------------------------------
-  //? Euclidean Distance
-  //? ---------------------------------------------------------------
-
-  // Fungsi untuk menghitung Euclidean distance yang disesuaikan
-  double euclideanDistanceCustom(Map<String, dynamic> sample1,
-      Map<String, dynamic> sample2, List<String> keys) {
-    var squareSum = 0.0;
-    for (var key in keys) {
-      // Penanganan untuk fitur numerik
-      if (sample1[key] is double && sample2[key] is double) {
-        squareSum += pow(sample1[key] - sample2[key], 2);
-      }
-      // Penanganan untuk fitur kategori, asumsikan sudah diubah menjadi numerik
-      else if (sample1[key] is int && sample2[key] is int) {
-        // Misal, menggunakan jarak sederhana atau metode lain
-        squareSum += (sample1[key] != sample2[key]) ? 1 : 0;
-      }
-    }
-    return sqrt(squareSum);
-  }
-
-  Future<void> saveEuclideanDistance(BuildContext context) async {
-    List<Map<String, dynamic>> fetchData = await readData();
-    List<Map<String, dynamic>> fetchSentroid = await readSentroid();
-    print(fetchData);
-    print(fetchSentroid);
-    List<Map<String, dynamic>> data = [];
-
-    for (var entry in fetchData) {
-      Map<String, dynamic> newEntry = Map.from(entry);
-      newEntry.remove('No');
-      data.add(newEntry);
-    }
-
-    var key = data.first.keys;
-    List<Map<String, dynamic>> distanceList = [];
-
-    int no = 1;
-    for (var testSample in fetchSentroid) {
-      var distances = fetchSentroid.map((trainSample) {
-        return euclideanDistanceCustom(testSample, trainSample, key.toList());
+    for (var item in data) {
+      List<dynamic> coordinates = [];
+      item.forEach((key, value) {
+        coordinates.add(value);
       });
-
-      List<dynamic> list = [];
-      for (var element in distances) {
-        list.add(element);
-      }
-
-      Map<String, dynamic> map = {'DC$no': list};
-      distanceList.add(map);
-      no++;
+      result.add(coordinates);
     }
-    // print(distanceList);
 
-    // Navigator.pushNamed(context, Routes.KMEANSEUCLIDEAN);
+    List<Instance> instances = [];
+
+    int i = 0;
+    for (var element in result) {
+      final location = element
+          .sublist(0, element.length)
+          .map((dynamic x) => num.parse(x.toString()))
+          .toList();
+      instances.add(Instance(location: location, id: (i + 1).toString()));
+      i++;
+    }
+
+    List<Cluster> clusters =
+        initialClusters(int.parse(jumlahKContoller.text), instances, seed: 0);
+    // Run the algorithm.
+    // var info = kMeans(clusters: clusters, instances: instances);
+    // print(info);
+
+    List<String> dataCluster = [];
+    // print(clusters);
+    for (var cluster in clusters) {
+      for (var iris in cluster.instances) {
+        // print("${iris.location}");
+        dataCluster.add(
+            "${iris.id},${int.parse(cluster.id.substring(8, 9))},${iris.location}");
+
+        // print(
+        //     "${iris.id},${int.parse(cluster.id.substring(8, 9))},${iris.location}");
+      }
+    }
+
+    List<List<dynamic>> resultProses = [];
+    for (String item in dataCluster) {
+      List<dynamic> parts = processItem(item);
+      resultProses.add(parts);
+    }
+
+    resultProses.sort(
+      (a, b) {
+        return a[0].compareTo(b[0]);
+      },
+    );
+
+    // for (var item in result) {
+    //   print(item);
+    // }
+    // print(resultProses);
+
+    // simpan data DB
+    String jsonString = jsonEncode(resultProses);
+    Database db = await database.db;
+    await db.transaction((txn) async {
+      await txn.delete(TBLDATAKMEANSPROCESSING);
+      await txn.insert(
+        TBLDATAKMEANSPROCESSING,
+        {
+          'data_label': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+
+      CustomSnackBar.showToast(context, "Proses selesai");
+      Navigator.pushNamed(context, Routes.TABELKMEANS);
+    });
   }
 
-  // num euclideanDistance(List<num> a, List<num> b) {
-  //   num sum = 0;
-  //   for (int i = 0; i < a.length; i++) {
-  //     sum += pow(a[i] - b[i], 2);
-  //   }
-  //   return sqrt(sum);
-  // }
+  List<dynamic> processItem(String item) {
+    item =
+        item.replaceAll("[", "").replaceAll("]", ""); // Menghapus kurung siku
+    List<String> parts = item.split(","); // Memisahkan berdasarkan koma
+    List<dynamic> processedData = [];
+    for (int i = 0; i < parts.length; i++) {
+      if (i == 0 || i == 1) {
+        processedData.add(int.parse(
+            parts[i])); // Menambahkan elemen pertama dan kedua sebagai integer
+      } else {
+        processedData.add(double.parse(parts[
+            i])); // Menambahkan elemen ketiga dan seterusnya sebagai double
+      }
+    }
+    return processedData;
+  }
 }

@@ -2,7 +2,7 @@ import 'dart:math' show Random;
 
 /// A function that returns a distance measure between two points [a]
 /// and [b] in space.
-typedef num DistanceMeasure(List<num> a, List<num> b);
+typedef DistanceMeasure = num Function(List<num> a, List<num> b);
 
 /// A convenience container class that stores commonly used
 /// [DistanceMeasure] functions.
@@ -66,6 +66,7 @@ class Instance extends Location {
 
   @override
   String toString() => "instance $id: $location";
+  // String toString() => "$location";
 }
 
 /// A cluster of instances.
@@ -83,13 +84,13 @@ class Cluster extends Location {
   bool shift() {
     var nextLocation = List<num>.filled(location.length, 0.0);
     int n = 0;
-    instances.forEach((Instance instance) {
+    for (var instance in instances) {
       for (int i = 0; i < instance.location.length; i++) {
         nextLocation[i] =
             (nextLocation[i] * n + instance.location[i]) / (n + 1);
       }
       n++;
-    });
+    }
     bool
         shifted = /*List<bool>.generate(location.length,
             (i) => (location[i] - nextLocation[i]).abs() < precision)*/
@@ -135,11 +136,17 @@ List<Cluster> initialClusters(int k, List<Instance> instances, {int? seed}) {
 
   Cluster? prev;
   var clusters =
-      List<Cluster>.generate(k, (i) => nextCluster(prev, "cluster[$i]"));
+      List<Cluster>.generate(k, (i) => nextCluster(prev, "cluster[${k - i}]"));
 
-  instances.forEach((instance) {
+  // clusters.sort(
+  //   (a, b) {
+  //     return b.id.compareTo(a.id);
+  //   },
+  // );
+
+  for (var instance in instances) {
     instance.reallocate(clusters);
-  });
+  }
   return clusters;
 }
 
@@ -156,15 +163,16 @@ Map<String, dynamic> kMeans({
   for (i = 0; i < maxIterations; i++) {
     List<bool> shifted =
         clusters.map((Cluster cluster) => cluster.shift()).toList();
-    clusters.forEach((cluster) {
-      if (!info["cluster-motion"].containsKey(cluster.id))
+    for (var cluster in clusters) {
+      if (!info["cluster-motion"].containsKey(cluster.id)) {
         info["cluster-motion"][cluster.id] = <List<num>>[];
+      }
       info["cluster-motion"][cluster.id].add(List<num>.from(cluster.location));
-    });
+    }
     if (shifted.every((x) => !x)) break;
-    instances.forEach((Instance instance) {
+    for (var instance in instances) {
       instance.reallocate(clusters);
-    });
+    }
   }
 
   info["iterations"] = i == maxIterations

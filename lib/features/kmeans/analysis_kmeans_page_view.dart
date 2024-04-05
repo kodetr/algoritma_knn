@@ -19,8 +19,12 @@ class _AnalysisState extends State<AnalysisLmeansPage> {
 
   @override
   void initState() {
+    super.initState();
     chartData = <ChartSampleData>[
-      ChartSampleData(x: 2005, y: 0, yValue: 0, secondSeriesYValue: 0),
+      ChartSampleData(
+        x: 2005,
+        y: 1,
+      ),
       ChartSampleData(x: 2006, y: 10, yValue: 9, secondSeriesYValue: 30),
       ChartSampleData(x: 2007, y: 20, yValue: 24, secondSeriesYValue: 50),
       ChartSampleData(x: 2008, y: 30, yValue: 35, secondSeriesYValue: 50),
@@ -28,16 +32,16 @@ class _AnalysisState extends State<AnalysisLmeansPage> {
       ChartSampleData(x: 2010, y: 50, yValue: 52, secondSeriesYValue: 58),
       ChartSampleData(x: 2011, y: 20, yValue: 12, secondSeriesYValue: 30),
     ];
-    super.initState();
   }
 
   /// Returns the list of chart series
   /// which need to render on the scatter chart.
-  List<ScatterSeries<ChartSampleData, dynamic>> _getDefaultScatterSeries() {
+  List<ScatterSeries<ChartSampleData, dynamic>> _getScatterSeries() {
     return <ScatterSeries<ChartSampleData, dynamic>>[
       ScatterSeries<ChartSampleData, dynamic>(
         dataSource: chartData,
         opacity: 0.7,
+        color: const Color.fromARGB(255, 181, 21, 0),
         xValueMapper: (ChartSampleData sales, _) => sales.x as dynamic,
         yValueMapper: (ChartSampleData sales, _) => sales.y,
         markerSettings: const MarkerSettings(height: 10, width: 10),
@@ -46,6 +50,7 @@ class _AnalysisState extends State<AnalysisLmeansPage> {
       ScatterSeries<ChartSampleData, dynamic>(
         opacity: 0.7,
         dataSource: chartData,
+        color: const Color.fromARGB(255, 236, 224, 3),
         xValueMapper: (ChartSampleData sales, _) => sales.x as dynamic,
         yValueMapper: (ChartSampleData sales, _) => sales.yValue,
         markerSettings: const MarkerSettings(height: 10, width: 10),
@@ -83,7 +88,7 @@ class _AnalysisState extends State<AnalysisLmeansPage> {
           axisLine: AxisLine(width: 0),
           minorTickLines: MinorTickLines(size: 0)),
       tooltipBehavior: TooltipBehavior(enable: true),
-      series: _getDefaultScatterSeries(),
+      series: _getScatterSeries(),
     );
   }
 }

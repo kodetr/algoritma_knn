@@ -1,4 +1,5 @@
 import 'package:algoritma_knn/features/home/controllers/algoritma_controller.dart';
+import 'package:algoritma_knn/features/kmeans/analysis_kmeans_page_view.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
@@ -317,8 +318,14 @@ class MenuKMeansDialog extends GetView<AlgoritmaController> {
                   MenuItem(
                     iconWidth: 45,
                     iconUrl: 'assets/analysis.png',
-                    title: 'Analysis',
-                    onTap: () {},
+                    title: 'Charts',
+                    onTap: () {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const AnalysisLmeansPage()),
+                      );
+                    },
                   ),
                 ],
               ),

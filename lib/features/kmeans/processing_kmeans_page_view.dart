@@ -1,5 +1,4 @@
 import 'package:algoritma_knn/features/kmeans/controllers/processing_kmeans_controller.dart';
-import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
@@ -61,7 +60,7 @@ class ProcessingKmeansPage extends GetView<ProcessingKmeansController> {
               height: 20,
             ),
             CustomFillButton(
-              title: 'LOAD KMEANS',
+              title: 'CLUSTER',
               color: purpleColor,
               onPressed: () async {
                 if (controller.jumlahKContoller.text.isNotEmpty) {

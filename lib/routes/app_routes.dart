@@ -49,6 +49,7 @@ abstract class _Paths {
   static const PROCESSINGKMEANS = '/processing-kmeans';
   static const KMEANSEUCLIDEAN = '/euclidean-kmeans';
   static const TABELKMEANS = '/tabel-kmeans';
+  static const ANALYSISKMEANS = '/analysis-kmeans';
 
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';

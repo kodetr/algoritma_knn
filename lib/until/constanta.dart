@@ -11,6 +11,8 @@ String TBLPREDIKSI = 'tblprediksi';
 //! KMEANS
 String TBLDATAKMEANS = 'tblkmeans';
 String TBLDATAKMEANSPROCESSING = 'tblkmeanprocessing';
+//! APRIORI
+String TBLDATAAPRIORI = 'tbldataapriori';
 
 String INFOKNN =
     'https://docs.google.com/spreadsheets/d/1G49SwYRIlpVG4jNxKuKMPHQUh3fYEPNQg4PpLAMQJcM/preview#gid=0';

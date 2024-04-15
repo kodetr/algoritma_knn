@@ -123,7 +123,7 @@ class SettingDialog extends StatelessWidget {
       insetPadding: EdgeInsets.zero,
       alignment: Alignment.bottomCenter,
       content: Container(
-        height: 600,
+        height: 560,
         width: MediaQuery.of(context).size.width,
         padding: const EdgeInsets.all(30),
         decoration: BoxDecoration(
@@ -142,7 +142,7 @@ class SettingDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(
-                height: 30,
+                height: 20,
               ),
               Wrap(
                 spacing: 29,
@@ -168,7 +168,7 @@ class SettingDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(
-                height: 30,
+                height: 20,
               ),
               Wrap(
                 spacing: 29,
@@ -201,7 +201,7 @@ class SettingDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(
-                height: 30,
+                height: 20,
               ),
               Wrap(
                 spacing: 29,
@@ -431,7 +431,7 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
                       iconUrl: 'assets/training.png',
                       title: 'Data',
                       onTap: () {
-                        // Navigator.pushNamed(context, Routes.DATAKMEANS);
+                        Navigator.pushNamed(context, Routes.DATAAPRIORI);
                       },
                     ),
                     MenuItem(

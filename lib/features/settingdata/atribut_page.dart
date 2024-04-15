@@ -51,7 +51,7 @@ class _AtributPageState extends State<AtributPage> {
     Database db = await database.db;
     await db.transaction((txn) async {
       await txn.delete(TBLATRIBUT);
-      // await txn.delete(TBLDATAKMEANS);
+      await txn.delete(TBLDATAAPRIORI);
 
       for (var element in listlabel) {
         await txn.insert(

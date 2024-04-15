@@ -1,3 +1,4 @@
+String TBLATRIBUT = 'tblatribut';
 String TBLVAR = 'tblvar';
 String TBLCLASS = 'tblclass';
 //! KNN

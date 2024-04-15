@@ -35,6 +35,18 @@ class CacheManager {
         ?.cast<String>();
   }
 
+  static void saveDataAtribut(List list) {
+    final box = GetStorage();
+    box.write(CacheManagerKey.DATAATRIBUT.toString(), list);
+  }
+
+  static List? loadDataAtribut() {
+    final box = GetStorage();
+    return box
+        .read<List>(CacheManagerKey.DATAATRIBUT.toString())
+        ?.cast<String>();
+  }
+
   static void saveDataClass(List<dynamic> list) {
     final box = GetStorage();
     box.write(CacheManagerKey.DATACLASS.toString(), list);
@@ -70,6 +82,11 @@ class CacheManager {
     await box.remove(CacheManagerKey.DATAVARIABEL.toString());
   }
 
+  static Future<void> removeAtribut() async {
+    final box = GetStorage();
+    await box.remove(CacheManagerKey.DATAATRIBUT.toString());
+  }
+
   static Future<void> removeClass() async {
     final box = GetStorage();
     await box.remove(CacheManagerKey.DATACLASS.toString());
@@ -99,6 +116,7 @@ class CacheManager {
 
 enum CacheManagerKey {
   DATAVARIABEL,
+  DATAATRIBUT,
   DATACLASS,
   DATATITLE,
   DATADESC,

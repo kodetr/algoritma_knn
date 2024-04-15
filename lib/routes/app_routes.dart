@@ -4,6 +4,7 @@ abstract class Routes {
   Routes._();
   static const SPLASH = _Paths.SPLASH;
   static const VARIABEL = _Paths.VARIABEL;
+  static const ATRIBUT = _Paths.ATRIBUT;
   static const CLASS = _Paths.CLASS;
   static const TITLEINPUT = _Paths.TITLEINPUT;
   static const ALGORITMA = _Paths.ALGORITMA;
@@ -31,6 +32,7 @@ abstract class _Paths {
   _Paths._();
   static const SPLASH = '/splash';
   static const VARIABEL = '/variabel';
+  static const ATRIBUT = '/atribut';
   static const CLASS = '/class';
   static const TITLEINPUT = '/title-input';
   static const ALGORITMA = '/algoritma';
@@ -49,7 +51,6 @@ abstract class _Paths {
   static const PROCESSINGKMEANS = '/processing-kmeans';
   static const KMEANSEUCLIDEAN = '/euclidean-kmeans';
   static const TABELKMEANS = '/tabel-kmeans';
-  static const ANALYSISKMEANS = '/analysis-kmeans';
 
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';

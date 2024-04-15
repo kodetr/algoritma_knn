@@ -28,6 +28,7 @@ import 'package:algoritma_knn/features/knn/testing_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_normalisasi_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_page_view.dart';
 import 'package:algoritma_knn/features/home/algoritma_page_view.dart';
+import 'package:algoritma_knn/features/settingdata/atribut_page.dart';
 import 'package:algoritma_knn/features/settingdata/class_page.dart';
 import 'package:algoritma_knn/features/settingdata/title_input_page.dart';
 import 'package:algoritma_knn/features/settingdata/variable_page.dart';
@@ -102,6 +103,10 @@ class AppPages {
     GetPage(
       name: _Paths.VARIABEL,
       page: () => const VariablePage(),
+    ),
+    GetPage(
+      name: _Paths.ATRIBUT,
+      page: () => const AtributPage(),
     ),
     GetPage(
       name: _Paths.TITLEINPUT,

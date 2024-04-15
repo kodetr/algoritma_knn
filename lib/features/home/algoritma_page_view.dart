@@ -439,7 +439,7 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
                       iconUrl: 'assets/table.png',
                       title: 'Tabular',
                       onTap: () {
-                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
+                        Navigator.pushNamed(context, Routes.TABULARAPRIORI);
                       },
                     ),
                     MenuItem(

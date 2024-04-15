@@ -1,5 +1,7 @@
 import 'package:algoritma_knn/features/apriori/bindings/data_apriori_binding.dart';
+import 'package:algoritma_knn/features/apriori/bindings/tabular_apriori_binding.dart';
 import 'package:algoritma_knn/features/apriori/data_apriori_page_view.dart';
+import 'package:algoritma_knn/features/apriori/tabular_apriori_page_view.dart';
 import 'package:algoritma_knn/features/kmeans/bindings/data_binding.dart';
 import 'package:algoritma_knn/features/kmeans/bindings/processing_kmeans_binding.dart';
 import 'package:algoritma_knn/features/kmeans/bindings/tabel_kmeans_binding.dart';
@@ -145,6 +147,11 @@ class AppPages {
       name: _Paths.DATAAPRIORI,
       page: () => const DataAprioriPage(),
       binding: DataAprioriBinding(),
+    ),
+    GetPage(
+      name: _Paths.TABULARAPRIORI,
+      page: () => const TabularAprioriPage(),
+      binding: TabularAprioriBinding(),
     ),
   ];
 }

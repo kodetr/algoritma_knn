@@ -34,9 +34,7 @@ class _AtributPageState extends State<AtributPage> {
     List list = data['Sheet1'];
     List<String> listData = [];
     for (var element in list.elementAt(0).keys) {
-      if (element != 'class') {
-        listData.add(element);
-      }
+      listData.add(element);
     }
 
     CacheManager.saveDataAtribut(listData);

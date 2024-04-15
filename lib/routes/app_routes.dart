@@ -24,6 +24,7 @@ abstract class Routes {
   static const KMEANSEUCLIDEAN = _Paths.KMEANSEUCLIDEAN;
   static const TABELKMEANS = _Paths.TABELKMEANS;
   static const DATAAPRIORI = _Paths.DATAAPRIORI;
+  static const TABULARAPRIORI = _Paths.TABULARAPRIORI;
 
   static const TENTANG = _Paths.TENTANG;
   static const WEBPAGE = _Paths.WEBPAGE;
@@ -53,6 +54,7 @@ abstract class _Paths {
   static const KMEANSEUCLIDEAN = '/euclidean-kmeans';
   static const TABELKMEANS = '/tabel-kmeans';
   static const DATAAPRIORI = '/data-apriori';
+  static const TABULARAPRIORI = '/tabular-apriori';
 
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';

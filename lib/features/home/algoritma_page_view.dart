@@ -400,59 +400,85 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
       insetPadding: EdgeInsets.zero,
       alignment: Alignment.bottomCenter,
       content: Container(
-        height: 230,
+        height: 360,
         width: MediaQuery.of(context).size.width,
         padding: const EdgeInsets.all(30),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(40),
           color: lightBackgroundColor,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Menu',
-              style: blackTextStyle.copyWith(
-                fontSize: 16,
-                fontWeight: semiBold,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Menu',
+                style: blackTextStyle.copyWith(
+                  fontSize: 16,
+                  fontWeight: semiBold,
+                ),
               ),
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            Center(
-              child: Wrap(
-                spacing: 29,
-                runSpacing: 25,
-                children: [
-                  MenuItem(
-                    iconWidth: 33,
-                    iconUrl: 'assets/training.png',
-                    title: 'Data',
-                    onTap: () {
-                      // Navigator.pushNamed(context, Routes.DATAKMEANS);
-                    },
-                  ),
-                  MenuItem(
-                    iconWidth: 45,
-                    iconUrl: 'assets/table.png',
-                    title: 'Tabular',
-                    onTap: () {
-                      // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
-                    },
-                  ),
-                  MenuItem(
-                    iconWidth: 45,
-                    iconUrl: 'assets/frekuensi.png',
-                    title: 'Frekuensi',
-                    onTap: () {
-                      // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
-                    },
-                  ),
-                ],
+              const SizedBox(
+                height: 30,
               ),
-            ),
-          ],
+              Center(
+                child: Wrap(
+                  spacing: 29,
+                  runSpacing: 25,
+                  children: [
+                    MenuItem(
+                      iconWidth: 33,
+                      iconUrl: 'assets/training.png',
+                      title: 'Data',
+                      onTap: () {
+                        // Navigator.pushNamed(context, Routes.DATAKMEANS);
+                      },
+                    ),
+                    MenuItem(
+                      iconWidth: 45,
+                      iconUrl: 'assets/table.png',
+                      title: 'Tabular',
+                      onTap: () {
+                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
+                      },
+                    ),
+                    MenuItem(
+                      iconWidth: 45,
+                      iconUrl: 'assets/frekuensi.png',
+                      title: 'Frekuensi',
+                      onTap: () {
+                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
+                      },
+                    ),
+                    MenuItem(
+                      iconWidth: 45,
+                      iconUrl: 'assets/support.png',
+                      title: 'Support',
+                      onTap: () {
+                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
+                      },
+                    ),
+                    MenuItem(
+                      iconWidth: 45,
+                      iconUrl: 'assets/support.png',
+                      title: 'Confidance',
+                      onTap: () {
+                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
+                      },
+                    ),
+                    MenuItem(
+                      iconWidth: 45,
+                      iconUrl: 'assets/support.png',
+                      title: 'Lift Rasio',
+                      onTap: () {
+                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

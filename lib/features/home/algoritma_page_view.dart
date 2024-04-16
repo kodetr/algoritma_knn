@@ -453,23 +453,7 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
                     MenuItem(
                       iconWidth: 45,
                       iconUrl: 'assets/support.png',
-                      title: 'Support',
-                      onTap: () {
-                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
-                      },
-                    ),
-                    MenuItem(
-                      iconWidth: 45,
-                      iconUrl: 'assets/support.png',
-                      title: 'Confidance',
-                      onTap: () {
-                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
-                      },
-                    ),
-                    MenuItem(
-                      iconWidth: 45,
-                      iconUrl: 'assets/support.png',
-                      title: 'Lift Rasio',
+                      title: 'K-Item',
                       onTap: () {
                         // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
                       },

@@ -11,7 +11,7 @@ class TabularAprioriPage extends GetView<TabularAprioriController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'APRIORI TABULAR',
+          'TABULAR',
         ),
       ),
       body: Container(

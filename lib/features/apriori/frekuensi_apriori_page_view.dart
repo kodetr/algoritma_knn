@@ -13,7 +13,7 @@ class FrekuensiAprioriPage extends GetView<FrekuensiAprioriController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'APRIORI FREKUENSI',
+          'FREKUENSI',
         ),
       ),
       body: SingleChildScrollView(

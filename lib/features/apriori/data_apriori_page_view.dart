@@ -15,7 +15,7 @@ class DataAprioriPage extends GetView<DataAprioriController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'DATA APRIORI',
+          'DATA',
         ),
         actions: [
           IconButton(

@@ -17,7 +17,7 @@ class KItemAprioriPage extends GetView<KItemAprioriController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'ITEMS SET',
+          'ITEMSET',
         ),
       ),
       body: Form(

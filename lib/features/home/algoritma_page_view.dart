@@ -453,7 +453,7 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
                     MenuItem(
                       iconWidth: 45,
                       iconUrl: 'assets/support.png',
-                      title: 'Item set',
+                      title: 'Itemset',
                       onTap: () {
                         Navigator.pushNamed(context, Routes.KITEMAPRIORI);
                       },

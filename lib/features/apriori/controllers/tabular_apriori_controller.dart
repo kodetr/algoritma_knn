@@ -1,11 +1,8 @@
 import 'dart:convert';
-import 'dart:js';
 
 import 'package:algoritma_knn/helper/sql_helper.dart';
-import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/until/constanta.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
@@ -32,9 +29,9 @@ class TabularAprioriController extends GetxController {
     // Parsing data JSON ke list dinamis
     List<dynamic> transactions = jsonDecode(data.first['data_apriori']);
     Set<String> allItems = {};
-    allItems.add(CacheManager.loadDataAtribut()![1]);
+    allItems.add(CacheManager.loadDataAtribut()![0]);
     for (var transaction in transactions) {
-      allItems.add(transaction[CacheManager.loadDataAtribut()![2]]);
+      allItems.add(transaction[CacheManager.loadDataAtribut()![1]]);
     }
 
     return allItems.toList();
@@ -61,8 +58,8 @@ class TabularAprioriController extends GetxController {
       Set<String> allItems = {};
 
       for (var transaction in dataList) {
-        allCustomers.add(transaction[CacheManager.loadDataAtribut()![1]]);
-        allItems.add(transaction[CacheManager.loadDataAtribut()![2]]);
+        allCustomers.add(transaction[CacheManager.loadDataAtribut()![0]]);
+        allItems.add(transaction[CacheManager.loadDataAtribut()![1]]);
       }
 
       // Map untuk menyimpan data itemsets
@@ -73,8 +70,8 @@ class TabularAprioriController extends GetxController {
 
       // Mengisi data itemsets
       for (var transaction in dataList) {
-        itemsets[transaction[CacheManager.loadDataAtribut()![1]]]![
-            transaction[CacheManager.loadDataAtribut()![2]]] = 1;
+        itemsets[transaction[CacheManager.loadDataAtribut()![0]]]![
+            transaction[CacheManager.loadDataAtribut()![1]]] = 1;
       }
 
       List<List<dynamic>> dataAll = [];
@@ -92,7 +89,7 @@ class TabularAprioriController extends GetxController {
       List<String> header = [];
       header.addAll(allItems.toList());
       // menambahkan data pelanggan di awal index
-      header.insert(0, CacheManager.loadDataAtribut()![1]);
+      header.insert(0, CacheManager.loadDataAtribut()![0]);
 
       print(dataAll);
       saveDataTabular(dataAll);

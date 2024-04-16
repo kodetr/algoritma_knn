@@ -1,5 +1,4 @@
 import 'package:algoritma_knn/features/apriori/controllers/tabular_apriori_controller.dart';
-import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';

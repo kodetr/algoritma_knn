@@ -23,14 +23,14 @@ class AlgoritmaPage extends GetView<AlgoritmaController> {
           'ALGORITMA',
         ),
         actions: [
-          IconButton(
-            onPressed: () {
-              Navigator.pushNamed(context, Routes.TENTANG);
-            },
-            color: whiteColor,
-            icon: const Icon(Icons.help),
-            iconSize: 25,
-          ),
+          // IconButton(
+          //   onPressed: () {
+          //     Navigator.pushNamed(context, Routes.TENTANG);
+          //   },
+          //   color: whiteColor,
+          //   icon: const Icon(Icons.help),
+          //   iconSize: 25,
+          // ),
           IconButton(
             onPressed: () {
               showDialog(
@@ -447,7 +447,7 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
                       iconUrl: 'assets/frekuensi.png',
                       title: 'Frekuensi',
                       onTap: () {
-                        // Navigator.pushNamed(context, Routes.PROCESSINGKMEANS);
+                        Navigator.pushNamed(context, Routes.FREKUENSIAPRIORI);
                       },
                     ),
                     MenuItem(

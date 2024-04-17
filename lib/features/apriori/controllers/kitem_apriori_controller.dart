@@ -13,10 +13,12 @@ class KItemAprioriController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
   final jumlahKContoller = TextEditingController();
+  final itemsetContoller = TextEditingController();
 
   @override
   void onInit() {
     jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK() ?? '1';
+    itemsetContoller.text = CacheManager.loadItemSet() ?? '3';
     super.onInit();
   }
 

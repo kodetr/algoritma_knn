@@ -1,6 +1,7 @@
 import 'package:algoritma_knn/features/apriori/controllers/kitem_apriori_controller.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
+import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/widgets/buttons.dart';
 import 'package:algoritma_knn/widgets/forms.dart';
 import 'package:flutter/material.dart';
@@ -62,11 +63,36 @@ class KItemAprioriPage extends GetView<KItemAprioriController> {
             const SizedBox(
               height: 15,
             ),
+            CustomFormField(
+              title: 'Itemset',
+              filled: false,
+              inputType: TextInputType.number,
+              controller: controller.itemsetContoller,
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text: 'Menentukan frekuensi itemset',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 15,
+            ),
             CustomFillButton(
               title: 'PROCESSING',
               color: purpleColor,
               onPressed: () {
                 if (controller.jumlahKContoller.text.isNotEmpty) {
+                  CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
+                  CacheManager.saveItemSet(controller.itemsetContoller.text);
+
                   controller.btntest();
                 } else {
                   CustomSnackBar.showToast(

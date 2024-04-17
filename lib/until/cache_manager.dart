@@ -67,16 +67,6 @@ class CacheManager {
     return box.read(CacheManagerKey.KNNJUMLAHK.toString());
   }
 
-  static void saveItemSet(String data) {
-    final box = GetStorage();
-    box.write(CacheManagerKey.ITEMSET.toString(), data);
-  }
-
-  static String? loadItemSet() {
-    final box = GetStorage();
-    return box.read(CacheManagerKey.ITEMSET.toString());
-  }
-
   static void saveKomposisi(String data) {
     final box = GetStorage();
     box.write(CacheManagerKey.KOMPOSISI.toString(), data);
@@ -133,5 +123,4 @@ enum CacheManagerKey {
   KNNJUMLAHK,
   KOMPOSISI,
   TESTINGITEM,
-  ITEMSET,
 }

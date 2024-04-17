@@ -38,9 +38,9 @@ class KItemAprioriPage extends GetView<KItemAprioriController> {
               inputType: TextInputType.number,
               controller: controller.jumlahKContoller,
               onValidator: (value) {
-                List<int> numbers = List.generate(20, (index) => index + 1);
+                List<int> numbers = List.generate(6, (index) => index + 1);
                 if (value == null || value.isEmpty || numbers.contains(value)) {
-                  return 'Silakan masukkan angka antara 1 dan 20';
+                  return 'Silakan masukkan angka antara 1 dan 3';
                 }
 
                 return null;
@@ -63,37 +63,18 @@ class KItemAprioriPage extends GetView<KItemAprioriController> {
             const SizedBox(
               height: 15,
             ),
-            CustomFormField(
-              title: 'Itemset',
-              filled: false,
-              inputType: TextInputType.number,
-              controller: controller.itemsetContoller,
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: RichText(
-                textAlign: TextAlign.justify,
-                text: TextSpan(
-                  text: 'Menentukan frekuensi itemset',
-                  style: TextStyle(fontSize: 14.0, color: greyColor),
-                ),
-              ),
-            ),
-            const SizedBox(
-              height: 15,
-            ),
             CustomFillButton(
               title: 'PROCESSING',
               color: purpleColor,
               onPressed: () {
-                if (controller.jumlahKContoller.text.isNotEmpty) {
-                  CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
-                  CacheManager.saveItemSet(controller.itemsetContoller.text);
+                CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
 
-                  controller.btntest();
+                if (controller.jumlahKContoller.text.isNotEmpty) {
+                  if (int.parse(controller.jumlahKContoller.text) <= 3) {
+                    controller.btntest();
+                  } else {
+                    CustomSnackBar.showToast(context, "Nilai K harus 1 - 3!");
+                  }
                 } else {
                   CustomSnackBar.showToast(
                       context, "Inputan nilai K belum diisi!");

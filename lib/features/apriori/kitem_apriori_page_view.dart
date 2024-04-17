@@ -67,6 +67,7 @@ class KItemAprioriPage extends GetView<KItemAprioriController> {
               color: purpleColor,
               onPressed: () {
                 if (controller.jumlahKContoller.text.isNotEmpty) {
+                  controller.btntest();
                 } else {
                   CustomSnackBar.showToast(
                       context, "Inputan nilai K belum diisi!");

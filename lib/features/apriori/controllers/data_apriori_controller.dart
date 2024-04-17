@@ -95,6 +95,7 @@ class DataAprioriController extends GetxController {
     final List<Map<String, dynamic>> maps = await db.query(TBLDATAAPRIORI);
     if (maps.isNotEmpty) {
       jsonData.value = maps.first['data_apriori'];
+      print(jsonData.value);
     }
   }
 }

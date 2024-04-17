@@ -31,8 +31,8 @@ class AlgorithmApriori {
           print(
               '****************************            ************************');
           print(
-              'candidats ${CkSet.length} taille de chaque candidat ${CkSet[0].length}');
-          print('candidats valide ${LkSet.length}');
+              'kandidat ${CkSet.length} ukuran masing-masing kandidat ${CkSet[0].length}');
+          print('kandidat valid ${LkSet.length}');
           print(
               '****************************            ************************');
           return findLk(tabTransaction, LkSet, tabL1, k);

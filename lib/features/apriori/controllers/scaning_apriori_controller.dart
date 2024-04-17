@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 import 'package:sqflite/sqlite_api.dart';
 
-class KItemAprioriController extends GetxController {
+class ScaningAprioriController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
   final jumlahKContoller = TextEditingController();
@@ -22,7 +22,23 @@ class KItemAprioriController extends GetxController {
     super.onInit();
   }
 
-  void btntest() async {
+  void saveScaningDataset(List<Map<String, dynamic>> list) async {
+    Database db = await database.db;
+
+    String jsonString = jsonEncode(list);
+    await db.transaction((txn) async {
+      await txn.delete(TBLSCANING);
+      await txn.insert(
+        TBLSCANING,
+        {
+          'data_scanig': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    });
+  }
+
+  void scaningDataset() async {
     Database db = await database.db;
     final List<Map<String, dynamic>> data = await db.query(TBLDATAAPRIORI);
     if (data.isNotEmpty) {
@@ -72,6 +88,7 @@ class KItemAprioriController extends GetxController {
       }
     }
     print(data);
+    saveScaningDataset(data);
   }
 
   void itemset2(List<Set<String>> Itemsets, Set<String> allTransaksi) {
@@ -96,6 +113,7 @@ class KItemAprioriController extends GetxController {
     }
 
     print(data);
+    saveScaningDataset(data);
   }
 
   void itemset3(List<Set<String>> Itemsets, Set<String> allTransaksi) {
@@ -122,6 +140,7 @@ class KItemAprioriController extends GetxController {
       }
     }
     print(data);
+    saveScaningDataset(data);
   }
 
   void loadDataTabular() async {

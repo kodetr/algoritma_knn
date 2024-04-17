@@ -453,9 +453,9 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
                     MenuItem(
                       iconWidth: 45,
                       iconUrl: 'assets/support.png',
-                      title: 'Itemset',
+                      title: 'Scaning',
                       onTap: () {
-                        Navigator.pushNamed(context, Routes.KITEMAPRIORI);
+                        Navigator.pushNamed(context, Routes.SCANINGAPRIORI);
                       },
                     ),
                   ],

@@ -1,4 +1,4 @@
-import 'package:algoritma_knn/features/apriori/controllers/kitem_apriori_controller.dart';
+import 'package:algoritma_knn/features/apriori/controllers/scaning_apriori_controller.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
@@ -7,10 +7,10 @@ import 'package:algoritma_knn/widgets/forms.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 
-class KItemAprioriPage extends GetView<KItemAprioriController> {
+class ScaningAprioriPage extends GetView<ScaningAprioriController> {
   final searchController = TextEditingController(text: '');
 
-  KItemAprioriPage({super.key});
+  ScaningAprioriPage({super.key});
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
@@ -18,7 +18,7 @@ class KItemAprioriPage extends GetView<KItemAprioriController> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'ITEMSET',
+          'SCANING DATASET',
         ),
       ),
       body: Form(
@@ -64,14 +64,14 @@ class KItemAprioriPage extends GetView<KItemAprioriController> {
               height: 15,
             ),
             CustomFillButton(
-              title: 'PROCESSING',
+              title: 'SCANNING',
               color: purpleColor,
               onPressed: () {
                 CacheManager.saveKNNJUMLAHK(controller.jumlahKContoller.text);
 
                 if (controller.jumlahKContoller.text.isNotEmpty) {
                   if (int.parse(controller.jumlahKContoller.text) <= 3) {
-                    controller.btntest();
+                    controller.scaningDataset();
                   } else {
                     CustomSnackBar.showToast(context, "Nilai K harus 1 - 3!");
                   }

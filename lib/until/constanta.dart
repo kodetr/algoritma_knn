@@ -14,6 +14,7 @@ String TBLDATAKMEANSPROCESSING = 'tblkmeanprocessing';
 //! APRIORI
 String TBLDATAAPRIORI = 'tbldataapriori';
 String TBLTABULAR = 'tbltabular';
+String TBLSCANING = 'tblscaningapriori';
 
 String INFOKNN =
     'https://docs.google.com/spreadsheets/d/1G49SwYRIlpVG4jNxKuKMPHQUh3fYEPNQg4PpLAMQJcM/preview#gid=0';

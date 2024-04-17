@@ -26,7 +26,7 @@ abstract class Routes {
   static const DATAAPRIORI = _Paths.DATAAPRIORI;
   static const TABULARAPRIORI = _Paths.TABULARAPRIORI;
   static const FREKUENSIAPRIORI = _Paths.FREKUENSIAPRIORI;
-  static const KITEMAPRIORI = _Paths.KITEMAPRIORI;
+  static const SCANINGAPRIORI = _Paths.SCANINGAPRIORI;
 
   static const TENTANG = _Paths.TENTANG;
   static const WEBPAGE = _Paths.WEBPAGE;
@@ -58,7 +58,7 @@ abstract class _Paths {
   static const DATAAPRIORI = '/data-apriori';
   static const TABULARAPRIORI = '/tabular-apriori';
   static const FREKUENSIAPRIORI = '/frekuensi-apriori';
-  static const KITEMAPRIORI = '/kitem-apriori';
+  static const SCANINGAPRIORI = '/scaning-apriori';
 
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';

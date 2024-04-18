@@ -18,7 +18,6 @@ class TabelSupportConfidenceAprioriController extends GetxController {
 
   @override
   void onInit() {
-    loadData();
     loadTabular();
     loadFrekuensi();
     super.onInit();
@@ -233,7 +232,18 @@ class TabelSupportConfidenceAprioriController extends GetxController {
         });
       }
 
-      return data.map((rowData) {
+      var filterSupport = data.where((item) {
+        // Mengubah string persentase menjadi integer untuk perbandingan
+        var supportValue =
+            int.parse(item['Supp'].toString().replaceAll('%', ''));
+        var confidenceValue = double.parse(item['Conf'].toString());
+        return supportValue >=
+                int.parse(CacheManager.loadDataSupport().toString()) &&
+            confidenceValue >=
+                double.parse(CacheManager.loadDataConfidenct().toString());
+      }).toList();
+
+      return filterSupport.map((rowData) {
         final cells = rowData.map((key, value) {
           return MapEntry(key, PlutoCell(value: value));
         });
@@ -309,16 +319,6 @@ class TabelSupportConfidenceAprioriController extends GetxController {
       }
 
       print(mapTabular);
-    }
-  }
-
-  Future<void> loadData() async {
-    Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
-    if (maps.isNotEmpty) {
-      List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
-
-      // print(dataList);
     }
   }
 }

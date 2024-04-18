@@ -72,6 +72,26 @@ class CacheManager {
     box.write(CacheManagerKey.KOMPOSISI.toString(), data);
   }
 
+  static String? loadDataSupport() {
+    final box = GetStorage();
+    return box.read(CacheManagerKey.SUPPORT.toString());
+  }
+
+  static void saveSupport(String data) {
+    final box = GetStorage();
+    box.write(CacheManagerKey.SUPPORT.toString(), data);
+  }
+
+  static String? loadDataConfidenct() {
+    final box = GetStorage();
+    return box.read(CacheManagerKey.CONFIDANCT.toString());
+  }
+
+  static void saveConfidenct(String data) {
+    final box = GetStorage();
+    box.write(CacheManagerKey.CONFIDANCT.toString(), data);
+  }
+
   static String? loadDataKomposisi() {
     final box = GetStorage();
     return box.read(CacheManagerKey.KOMPOSISI.toString());
@@ -123,4 +143,6 @@ enum CacheManagerKey {
   KNNJUMLAHK,
   KOMPOSISI,
   TESTINGITEM,
+  SUPPORT,
+  CONFIDANCT,
 }

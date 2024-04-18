@@ -18,7 +18,6 @@ class TabelRulesAprioriController extends GetxController {
 
   @override
   void onInit() {
-    loadData();
     loadTabular();
     loadFrekuensi();
     super.onInit();
@@ -232,7 +231,7 @@ class TabelRulesAprioriController extends GetxController {
           });
         });
       }
-
+      print(data);
       return data.map((rowData) {
         final cells = rowData.map((key, value) {
           return MapEntry(key, PlutoCell(value: value));
@@ -309,16 +308,6 @@ class TabelRulesAprioriController extends GetxController {
       }
 
       print(mapTabular);
-    }
-  }
-
-  Future<void> loadData() async {
-    Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
-    if (maps.isNotEmpty) {
-      List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
-
-      // print(dataList);
     }
   }
 }

@@ -85,12 +85,68 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
             const SizedBox(
               height: 15,
             ),
+            CustomFormField(
+              title: 'Support',
+              filled: false,
+              inputType: TextInputType.number,
+              controller: controller.supportContoller,
+              onValidator: (value) {
+                List<int> numbers = List.generate(100, (index) => index + 1);
+                if (value == null || value.isEmpty || numbers.contains(value)) {
+                  return 'Range 1 sampai 100, tanpa simbol %';
+                }
+
+                return null;
+              },
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text:
+                      'Rentan suport antara 1% sampai 100%, inputkan dalam bentuk bilangan bulat dan tanpa menggunakan %',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 15,
+            ),
+            CustomFormField(
+              title: 'Confidence',
+              filled: false,
+              inputType: TextInputType.number,
+              controller: controller.confidanceContoller,
+              onValidator: (value) {
+                List<double> numbers = List.generate(2, (index) => index + 1);
+                if (value == null || value.isEmpty || numbers.contains(value)) {
+                  return 'Rentan Confidence antara 0.1 sampai 0.9 ';
+                }
+
+                return null;
+              },
+            ),
+            const SizedBox(
+              height: 15,
+            ),
             CustomFillButton(
               title: 'SUPPORT & CONFIDENCE',
               color: purpleColor,
               onPressed: () {
-                Navigator.pushNamed(
-                    context, Routes.TABELSUPPORTCONFIDENCEAPRIORI);
+                if (controller.supportContoller.text.isNotEmpty &&
+                    controller.confidanceContoller.text.isNotEmpty) {
+                  CacheManager.saveSupport(controller.supportContoller.text);
+                  CacheManager.saveConfidenct(
+                      controller.confidanceContoller.text);
+                  Navigator.pushNamed(
+                      context, Routes.TABELSUPPORTCONFIDENCEAPRIORI);
+                } else {
+                  CustomSnackBar.showToast(context, "Inputan belum diisi!");
+                }
               },
             ),
             const SizedBox(

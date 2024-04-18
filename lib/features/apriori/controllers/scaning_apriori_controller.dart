@@ -13,12 +13,16 @@ class ScaningAprioriController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
   final jumlahKContoller = TextEditingController();
+  final supportContoller = TextEditingController();
+  final confidanceContoller = TextEditingController();
 
   Map<String, List<int>> resultTabular = {};
 
   @override
   void onInit() {
     jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK() ?? '1';
+    supportContoller.text = CacheManager.loadDataSupport() ?? '1%';
+    confidanceContoller.text = CacheManager.loadDataConfidenct() ?? '0.1';
     loadDataTabular();
     super.onInit();
   }

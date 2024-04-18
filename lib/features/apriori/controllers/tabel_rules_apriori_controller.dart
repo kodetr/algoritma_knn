@@ -232,7 +232,17 @@ class TabelRulesAprioriController extends GetxController {
         });
       }
       print(data);
-      return data.map((rowData) {
+      var filter = data.where((item) {
+        var supportValue =
+            int.parse(item['Supp'].toString().replaceAll('%', ''));
+        var confidenceValue = double.parse(item['Conf'].toString());
+        return supportValue >=
+                int.parse(CacheManager.loadDataSupport().toString()) &&
+            confidenceValue >=
+                double.parse(CacheManager.loadDataConfidenct().toString());
+      }).toList();
+
+      return filter.map((rowData) {
         final cells = rowData.map((key, value) {
           return MapEntry(key, PlutoCell(value: value));
         });

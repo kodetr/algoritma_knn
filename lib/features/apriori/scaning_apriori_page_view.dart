@@ -156,7 +156,15 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
               title: 'RULES',
               color: purpleColor,
               onPressed: () {
-                Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                if (controller.supportContoller.text.isNotEmpty &&
+                    controller.confidanceContoller.text.isNotEmpty) {
+                  CacheManager.saveSupport(controller.supportContoller.text);
+                  CacheManager.saveConfidenct(
+                      controller.confidanceContoller.text);
+                  Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                } else {
+                  CustomSnackBar.showToast(context, "Inputan belum diisi!");
+                }
               },
             ),
             const SizedBox(

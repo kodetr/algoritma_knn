@@ -232,8 +232,7 @@ class TabelSupportConfidenceAprioriController extends GetxController {
         });
       }
 
-      var filterSupport = data.where((item) {
-        // Mengubah string persentase menjadi integer untuk perbandingan
+      var filter = data.where((item) {
         var supportValue =
             int.parse(item['Supp'].toString().replaceAll('%', ''));
         var confidenceValue = double.parse(item['Conf'].toString());
@@ -243,7 +242,7 @@ class TabelSupportConfidenceAprioriController extends GetxController {
                 double.parse(CacheManager.loadDataConfidenct().toString());
       }).toList();
 
-      return filterSupport.map((rowData) {
+      return filter.map((rowData) {
         final cells = rowData.map((key, value) {
           return MapEntry(key, PlutoCell(value: value));
         });

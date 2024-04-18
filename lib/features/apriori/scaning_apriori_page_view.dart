@@ -1,4 +1,5 @@
 import 'package:algoritma_knn/features/apriori/controllers/scaning_apriori_controller.dart';
+import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
@@ -80,6 +81,25 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
                       context, "Inputan nilai K belum diisi!");
                 }
               },
+            ),
+            const SizedBox(
+              height: 15,
+            ),
+            CustomFillButton(
+              title: 'SUPPORT & CONFIDENCE',
+              color: purpleColor,
+              onPressed: () {
+                Navigator.pushNamed(
+                    context, Routes.TABELSUPPORTCONFIDENCEAPRIORI);
+              },
+            ),
+            const SizedBox(
+              height: 15,
+            ),
+            CustomFillButton(
+              title: 'RULES',
+              color: purpleColor,
+              onPressed: () {},
             ),
             const SizedBox(
               height: 50,

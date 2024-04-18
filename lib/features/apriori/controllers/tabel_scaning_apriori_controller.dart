@@ -16,12 +16,6 @@ class TabelScaningAprioriController extends GetxController {
   List<PlutoRow> rows = <PlutoRow>[].obs;
   RxString jsonData = ''.obs;
 
-  @override
-  void onInit() async {
-    await loadData();
-    super.onInit();
-  }
-
   List<String> getDBLabel() {
     List<String> data = [];
     if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 1) {
@@ -48,31 +42,27 @@ class TabelScaningAprioriController extends GetxController {
         .toList();
   }
 
+  void loadTest() {}
+
   Future<List<PlutoRow>> getRowsFromData() async {
     Database db = await database.db;
     final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
     List<Map<String, dynamic>> data = [];
     List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
-    // if (dataList.isNotEmpty) {
     for (var element in dataList) {
       // print(element.keys.elementAt(1));
       data.add(element);
     }
-    return data.map((rowData) {
-      final cells = rowData.map((key, value) {
-        return MapEntry(key, PlutoCell(value: value));
-      });
-      return PlutoRow(cells: cells);
-    }).toList();
-    // }
-  }
-
-  Future<void> loadData() async {
-    Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
-    if (maps.isNotEmpty) {
-      jsonData.value = maps.first['data_scanig'];
-      // print(jsonData.value);
+    print(data);
+    if (data.isNotEmpty) {
+      print(data);
+      return data.map((rowData) {
+        final cells = rowData.map((key, value) {
+          return MapEntry(key, PlutoCell(value: value));
+        });
+        return PlutoRow(cells: cells);
+      }).toList();
     }
+    return [];
   }
 }

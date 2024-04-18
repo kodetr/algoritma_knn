@@ -1,12 +1,14 @@
 import 'package:algoritma_knn/features/apriori/bindings/data_apriori_binding.dart';
 import 'package:algoritma_knn/features/apriori/bindings/frekuensi_apriori_binding.dart';
 import 'package:algoritma_knn/features/apriori/bindings/scaning_apriori_binding.dart';
+import 'package:algoritma_knn/features/apriori/bindings/tabel_rules_scaning_apriori_binding.dart';
 import 'package:algoritma_knn/features/apriori/bindings/tabel_scaning_apriori_binding.dart';
 import 'package:algoritma_knn/features/apriori/bindings/tabel_suport_confidence_scaning_apriori_bindin.dart';
 import 'package:algoritma_knn/features/apriori/bindings/tabular_apriori_binding.dart';
 import 'package:algoritma_knn/features/apriori/data_apriori_page_view.dart';
 import 'package:algoritma_knn/features/apriori/frekuensi_apriori_page_view.dart';
 import 'package:algoritma_knn/features/apriori/scaning_apriori_page_view.dart';
+import 'package:algoritma_knn/features/apriori/tabel_rules_apriori_page_view.dart';
 import 'package:algoritma_knn/features/apriori/tabel_scaning_apriori_page_view.dart';
 import 'package:algoritma_knn/features/apriori/tabel_support_confidence_apriori_page_view.dart';
 import 'package:algoritma_knn/features/apriori/tabular_apriori_page_view.dart';
@@ -177,8 +179,14 @@ class AppPages {
       binding: TabelScaningAprioriBinding(),
     ),
     GetPage(
-        name: _Paths.TABELSUPPORTCONFIDENCEAPRIORI,
-        page: () => TabelSupportConfidenceAprioriPage(),
-        binding: TabelSupportConfidenceAprioriBinding()),
+      name: _Paths.TABELSUPPORTCONFIDENCEAPRIORI,
+      page: () => TabelSupportConfidenceAprioriPage(),
+      binding: TabelSupportConfidenceAprioriBinding(),
+    ),
+    GetPage(
+      name: _Paths.TABELRULSAPRIORI,
+      page: () => TabelRulesAprioriPage(),
+      binding: TabelRulesAprioriBinding(),
+    ),
   ];
 }

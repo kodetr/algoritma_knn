@@ -1,0 +1,324 @@
+import 'dart:convert';
+
+import 'package:algoritma_knn/helper/sql_helper.dart';
+import 'package:algoritma_knn/until/cache_manager.dart';
+import 'package:algoritma_knn/until/constanta.dart';
+import 'package:get/get.dart';
+import 'package:get/state_manager.dart';
+import 'package:pluto_grid/pluto_grid.dart';
+import 'package:sqflite/sqlite_api.dart';
+
+class TabelRulesAprioriController extends GetxController {
+  SQLHelper database = SQLHelper.instance;
+
+  PlutoGridStateManager? stateManager;
+
+  List<PlutoRow> rows = <PlutoRow>[].obs;
+  var mapTabular = <String, int>{}.obs;
+
+  @override
+  void onInit() {
+    loadData();
+    loadTabular();
+    loadFrekuensi();
+    super.onInit();
+  }
+
+  List<String> getDBLabel() {
+    List<String> data = [];
+    if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 1) {
+      data = ['Item1', 'Frek', 'Supp', 'Conf'];
+    } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 2) {
+      data = ['Item1', 'Item2', 'Frek', 'Supp', 'Conf'];
+    } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 3) {
+      data = ['Item1', 'Item2', 'Item3', 'Frek', 'Supp', 'Conf'];
+    }
+
+    return data;
+  }
+
+  List<PlutoColumn> getColumnsLabels(List<String> columnNames) {
+    return columnNames
+        .map(
+          (name) => PlutoColumn(
+            title: name,
+            field: name,
+            type: PlutoColumnType.text(),
+          ),
+        )
+        .toList();
+  }
+
+  Future<List<PlutoRow>> getRowsFromData() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
+    List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
+
+    //! -----------------------------------------------------------------------
+    //! JUMLAH TRANSAKSI
+    //! -----------------------------------------------------------------------
+    final List<Map<String, dynamic>> data = await db.query(TBLDATAAPRIORI);
+    List<dynamic> mapsApriori = jsonDecode(data.first['data_apriori']);
+    Set<String> allCustomers = {};
+    for (var transaction in mapsApriori) {
+      allCustomers.add(transaction[CacheManager.loadDataAtribut()![0]]);
+    }
+    //! -----------------------------------------------------------------------
+
+    if (dataList.isNotEmpty) {
+      List<Map<String, dynamic>> data = [];
+      data.clear();
+      if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 1) {
+        //! -----------------------------------------------------------------------
+        //! FREKUENSI 1
+        //! -----------------------------------------------------------------------
+        Map<String, int> itemCounts = {};
+        for (var entry in dataList) {
+          itemCounts[entry["Item1"]!] = (itemCounts[entry["Item1"]!] ?? 0) + 1;
+        }
+
+        // itemCounts.forEach((item, frequency) {
+        //   data.add({"Item1": item, "Frek": frequency});
+        // });
+
+        //! -----------------------------------------------------------------------
+        //! SUPPORT & CONFIDENT 1
+        //! -----------------------------------------------------------------------
+        itemCounts.forEach((item, frequency) {
+          dynamic suppFormat = ((frequency / allCustomers.length) * 100);
+
+          dynamic supp = 0;
+          int conf = frequency ~/ frequency;
+
+          if (suppFormat == suppFormat.toInt()) {
+            supp = suppFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            supp = suppFormat.toStringAsFixed(2);
+          }
+
+          data.add({
+            "Item1": item,
+            "Frek": frequency,
+            "Supp": '$supp%',
+            "Conf": '$conf'
+          });
+        });
+
+        print(itemCounts);
+      } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 2) {
+        //! -----------------------------------------------------------------------
+        //! FREKUENSI 2
+        //! -----------------------------------------------------------------------
+        Map<String, int> itemCounts = {};
+
+        for (var entry in dataList) {
+          String item1 = entry["Item1"]!;
+          String item2 = entry["Item2"]!;
+          String key =
+              "$item1,$item2"; // Membuat kunci unik untuk setiap kombinasi item
+
+          if (itemCounts.containsKey(key)) {
+            itemCounts[key] = itemCounts[key]! + 1;
+          } else {
+            itemCounts[key] = 1;
+          }
+        }
+
+        // itemCounts.forEach((item, frequency) {
+        //   List<dynamic> sp = item.split(',');
+        //   data.add({"Item1": sp[0], "Item2": sp[1], "Frek": frequency});
+        // });
+
+        //! -----------------------------------------------------------------------
+        //! SUPPORT & CONFIDENT 2
+        //! -----------------------------------------------------------------------
+
+        itemCounts.forEach((item, frequency) {
+          List<dynamic> sp = item.split(',');
+
+          dynamic suppFormat = ((frequency / allCustomers.length) * 100);
+          dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
+
+          dynamic supp = 0;
+          dynamic conf = 0;
+
+          if (suppFormat == suppFormat.toInt()) {
+            supp = suppFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            supp = suppFormat.toStringAsFixed(2);
+          }
+
+          if (confFormat == confFormat.toInt()) {
+            conf = confFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            conf = confFormat.toStringAsFixed(2);
+          }
+
+          // print(itemCountsA);
+
+          data.add({
+            "Item1": sp[0],
+            "Item2": sp[1],
+            "Frek": frequency,
+            "Supp": '$supp%',
+            "Conf": '$conf'
+          });
+        });
+
+        // print(itemCounts);
+      } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 3) {
+        //! -----------------------------------------------------------------------
+        //! FREKUENSI 3
+        //! -----------------------------------------------------------------------
+        Map<String, int> itemCounts = {};
+
+        for (var entry in dataList) {
+          String item1 = entry["Item1"]!;
+          String item2 = entry["Item2"]!;
+          String item3 = entry["Item3"]!;
+          String key =
+              "$item1,$item2,$item3"; // Membuat kunci unik untuk setiap kombinasi item
+
+          if (itemCounts.containsKey(key)) {
+            itemCounts[key] = itemCounts[key]! + 1;
+          } else {
+            itemCounts[key] = 1;
+          }
+        }
+
+        print(itemCounts);
+
+        // itemCounts.forEach((item, frequency) {
+        //   List<dynamic> sp = item.split(',');
+        //   data.add({"Item1": sp[0], "Item2": sp[1], "Frek": frequency});
+        // });
+
+        //! -----------------------------------------------------------------------
+        //! SUPPORT & CONFIDENT 3
+        //! -----------------------------------------------------------------------
+
+        itemCounts.forEach((item, frequency) {
+          List<dynamic> sp = item.split(',');
+          dynamic suppFormat = ((frequency / allCustomers.length) * 100);
+          dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
+
+          dynamic supp = 0;
+          dynamic conf = 0;
+
+          if (suppFormat == suppFormat.toInt()) {
+            supp = suppFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            supp = suppFormat.toStringAsFixed(2);
+          }
+
+          if (confFormat == confFormat.toInt()) {
+            conf = confFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            conf = confFormat.toStringAsFixed(2);
+          }
+
+          data.add({
+            "Item1": sp[0],
+            "Item2": sp[1],
+            "Item3": sp[2],
+            "Frek": frequency,
+            "Supp": '$supp%',
+            "Conf": '$conf'
+          });
+        });
+      }
+
+      return data.map((rowData) {
+        final cells = rowData.map((key, value) {
+          return MapEntry(key, PlutoCell(value: value));
+        });
+        return PlutoRow(cells: cells);
+      }).toList();
+    } else {
+      return [];
+    }
+  }
+
+  void loadFrekuensi() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
+    if (maps.isNotEmpty) {
+      List<dynamic> data = jsonDecode(maps.first['data_scanig']);
+
+      // Dictionary untuk menghitung frekuensi setiap item
+      Map<String, int> itemCounts = {};
+
+      for (var entry in data) {
+        itemCounts[entry["Item1"]!] = (itemCounts[entry["Item1"]!] ?? 0) + 1;
+      }
+
+      // print("$itemCounts");
+    }
+  }
+
+  Future<void> loadTabular() async {
+    Database db = await database.db;
+
+    final List<Map<String, dynamic>> data = await db.query(TBLDATAAPRIORI);
+    List<dynamic> apriori = jsonDecode(data.first['data_apriori']);
+    //! item
+    Set<String> allItems = {};
+    for (var transaction in apriori) {
+      allItems.add(transaction[CacheManager.loadDataAtribut()![1]]);
+    }
+
+    //! frekuensi
+    final List<Map<String, dynamic>> maps = await db.query(TBLTABULAR);
+    if (maps.isNotEmpty) {
+      String jsonStr = maps.first['data_tabular'];
+      List<dynamic> tempTabular = jsonDecode(jsonStr);
+      List<List<dynamic>> listtabular = tempTabular
+          .map<List<dynamic>>((item) => List<dynamic>.from(item))
+          .toList();
+
+      // Menghapus kolom pertama dan mengonversi sisanya ke int
+      List<List<int>> tabular = listtabular.map((sublist) {
+        // Menghapus elemen pertama dan mengonversi sisanya ke int
+        return sublist.sublist(1).map<int>((item) => int.parse(item)).toList();
+      }).toList();
+
+      // Menentukan jumlah kolom data (mengurangi satu untuk mengabaikan kolom identifikasi)
+      int numColumns = tabular[0].length;
+
+      // Inisialisasi list frekuensi dengan nol untuk setiap kolom (kecuali kolom identifikasi)
+      List<int> frequencyApriori = List.filled(numColumns, 0);
+
+      // Iterasi melalui setiap baris dan kolom (kecuali kolom pertama)
+      for (var row in tabular) {
+        for (int col = 0; col < tabular[0].length; col++) {
+          if (row[col] == 1) {
+            frequencyApriori[
+                col]++; // Perhatikan `col` untuk menyesuaikan indeks
+          }
+        }
+      }
+
+      for (int i = 0; i < frequencyApriori.length; i++) {
+        mapTabular[allItems.toList()[i]] = frequencyApriori[i];
+        // print("Kolom ${i + 1}: ${frequencyApriori[i]}");
+      }
+
+      print(mapTabular);
+    }
+  }
+
+  Future<void> loadData() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
+    if (maps.isNotEmpty) {
+      List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
+
+      // print(dataList);
+    }
+  }
+}

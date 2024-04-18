@@ -65,7 +65,7 @@ class FrekuensiAprioriController extends GetxController {
         // print("Kolom ${i + 1}: ${frequencyApriori[i]}");
       }
 
-      // print(map);
+      print(map);
     }
   }
 }

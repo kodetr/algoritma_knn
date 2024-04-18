@@ -30,6 +30,7 @@ abstract class Routes {
   static const TABELSCANINGAPRIORI = _Paths.TABELSCANINGAPRIORI;
   static const TABELSUPPORTCONFIDENCEAPRIORI =
       _Paths.TABELSUPPORTCONFIDENCEAPRIORI;
+  static const TABELRULSAPRIORI = _Paths.TABELRULSAPRIORI;
 
   static const TENTANG = _Paths.TENTANG;
   static const WEBPAGE = _Paths.WEBPAGE;
@@ -65,6 +66,7 @@ abstract class _Paths {
   static const TABELSCANINGAPRIORI = '/tabel-scaning-apriori';
   static const TABELSUPPORTCONFIDENCEAPRIORI =
       '/tabel-support-confidence-apriori';
+  static const TABELRULSAPRIORI = '/tabel-rules-apriori';
 
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';

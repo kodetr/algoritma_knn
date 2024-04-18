@@ -99,7 +99,9 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
             CustomFillButton(
               title: 'RULES',
               color: purpleColor,
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+              },
             ),
             const SizedBox(
               height: 50,

@@ -14,10 +14,12 @@ class TabelSupportConfidenceAprioriController extends GetxController {
   PlutoGridStateManager? stateManager;
 
   List<PlutoRow> rows = <PlutoRow>[].obs;
+  var mapTabular = <String, int>{}.obs;
 
   @override
   void onInit() {
     loadData();
+    loadTabular();
     loadFrekuensi();
     super.onInit();
   }
@@ -25,7 +27,7 @@ class TabelSupportConfidenceAprioriController extends GetxController {
   List<String> getDBLabel() {
     List<String> data = [];
     if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 1) {
-      data = ['Item1', 'Frek', 'Supp'];
+      data = ['Item1', 'Frek', 'Supp', 'Conf'];
     } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 2) {
       data = ['Item1', 'Item2', 'Frek', 'Supp', 'Conf'];
     } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 3) {
@@ -55,8 +57,10 @@ class TabelSupportConfidenceAprioriController extends GetxController {
     //! -----------------------------------------------------------------------
     //! JUMLAH TRANSAKSI
     //! -----------------------------------------------------------------------
+    final List<Map<String, dynamic>> data = await db.query(TBLDATAAPRIORI);
+    List<dynamic> mapsApriori = jsonDecode(data.first['data_apriori']);
     Set<String> allCustomers = {};
-    for (var transaction in dataList) {
+    for (var transaction in mapsApriori) {
       allCustomers.add(transaction[CacheManager.loadDataAtribut()![0]]);
     }
     //! -----------------------------------------------------------------------
@@ -78,12 +82,13 @@ class TabelSupportConfidenceAprioriController extends GetxController {
         // });
 
         //! -----------------------------------------------------------------------
-        //! SUPPORT 1
+        //! SUPPORT & CONFIDENT 1
         //! -----------------------------------------------------------------------
         itemCounts.forEach((item, frequency) {
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
 
           dynamic supp = 0;
+          int conf = frequency ~/ frequency;
 
           if (suppFormat == suppFormat.toInt()) {
             supp = suppFormat.toInt();
@@ -92,11 +97,15 @@ class TabelSupportConfidenceAprioriController extends GetxController {
             supp = suppFormat.toStringAsFixed(2);
           }
 
-          data.add({"Item1": item, "Frek": frequency, "Supp": '$supp%'});
+          data.add({
+            "Item1": item,
+            "Frek": frequency,
+            "Supp": '$supp%',
+            "Conf": '$conf'
+          });
         });
-        //! -----------------------------------------------------------------------
-        //! CONFIDENT 1
-        //! -----------------------------------------------------------------------
+
+        print(itemCounts);
       } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 2) {
         //! -----------------------------------------------------------------------
         //! FREKUENSI 2
@@ -116,21 +125,23 @@ class TabelSupportConfidenceAprioriController extends GetxController {
           }
         }
 
-        print(itemCounts);
-
         // itemCounts.forEach((item, frequency) {
         //   List<dynamic> sp = item.split(',');
         //   data.add({"Item1": sp[0], "Item2": sp[1], "Frek": frequency});
         // });
 
         //! -----------------------------------------------------------------------
-        //! SUPPORT 2
+        //! SUPPORT & CONFIDENT 2
         //! -----------------------------------------------------------------------
 
         itemCounts.forEach((item, frequency) {
+          List<dynamic> sp = item.split(',');
+
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
+          dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
 
           dynamic supp = 0;
+          dynamic conf = 0;
 
           if (suppFormat == suppFormat.toInt()) {
             supp = suppFormat.toInt();
@@ -139,18 +150,25 @@ class TabelSupportConfidenceAprioriController extends GetxController {
             supp = suppFormat.toStringAsFixed(2);
           }
 
-          List<dynamic> sp = item.split(',');
+          if (confFormat == confFormat.toInt()) {
+            conf = confFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            conf = confFormat.toStringAsFixed(2);
+          }
+
+          // print(itemCountsA);
+
           data.add({
             "Item1": sp[0],
             "Item2": sp[1],
             "Frek": frequency,
-            "Supp": '$supp%'
+            "Supp": '$supp%',
+            "Conf": '$conf'
           });
         });
 
-        //! -----------------------------------------------------------------------
-        //! CONFIDENT 2
-        //! -----------------------------------------------------------------------
+        // print(itemCounts);
       } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 3) {
         //! -----------------------------------------------------------------------
         //! FREKUENSI 3
@@ -179,13 +197,16 @@ class TabelSupportConfidenceAprioriController extends GetxController {
         // });
 
         //! -----------------------------------------------------------------------
-        //! SUPPORT 3
+        //! SUPPORT & CONFIDENT 3
         //! -----------------------------------------------------------------------
 
         itemCounts.forEach((item, frequency) {
+          List<dynamic> sp = item.split(',');
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
+          dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
 
           dynamic supp = 0;
+          dynamic conf = 0;
 
           if (suppFormat == suppFormat.toInt()) {
             supp = suppFormat.toInt();
@@ -194,19 +215,22 @@ class TabelSupportConfidenceAprioriController extends GetxController {
             supp = suppFormat.toStringAsFixed(2);
           }
 
-          List<dynamic> sp = item.split(',');
+          if (confFormat == confFormat.toInt()) {
+            conf = confFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            conf = confFormat.toStringAsFixed(2);
+          }
+
           data.add({
             "Item1": sp[0],
             "Item2": sp[1],
             "Item3": sp[2],
             "Frek": frequency,
-            "Supp": '$supp%'
+            "Supp": '$supp%',
+            "Conf": '$conf'
           });
         });
-
-        //! -----------------------------------------------------------------------
-        //! CONFIDENT 3
-        //! -----------------------------------------------------------------------
       }
 
       return data.map((rowData) {
@@ -234,6 +258,57 @@ class TabelSupportConfidenceAprioriController extends GetxController {
       }
 
       // print("$itemCounts");
+    }
+  }
+
+  Future<void> loadTabular() async {
+    Database db = await database.db;
+
+    final List<Map<String, dynamic>> data = await db.query(TBLDATAAPRIORI);
+    List<dynamic> apriori = jsonDecode(data.first['data_apriori']);
+    //! item
+    Set<String> allItems = {};
+    for (var transaction in apriori) {
+      allItems.add(transaction[CacheManager.loadDataAtribut()![1]]);
+    }
+
+    //! frekuensi
+    final List<Map<String, dynamic>> maps = await db.query(TBLTABULAR);
+    if (maps.isNotEmpty) {
+      String jsonStr = maps.first['data_tabular'];
+      List<dynamic> tempTabular = jsonDecode(jsonStr);
+      List<List<dynamic>> listtabular = tempTabular
+          .map<List<dynamic>>((item) => List<dynamic>.from(item))
+          .toList();
+
+      // Menghapus kolom pertama dan mengonversi sisanya ke int
+      List<List<int>> tabular = listtabular.map((sublist) {
+        // Menghapus elemen pertama dan mengonversi sisanya ke int
+        return sublist.sublist(1).map<int>((item) => int.parse(item)).toList();
+      }).toList();
+
+      // Menentukan jumlah kolom data (mengurangi satu untuk mengabaikan kolom identifikasi)
+      int numColumns = tabular[0].length;
+
+      // Inisialisasi list frekuensi dengan nol untuk setiap kolom (kecuali kolom identifikasi)
+      List<int> frequencyApriori = List.filled(numColumns, 0);
+
+      // Iterasi melalui setiap baris dan kolom (kecuali kolom pertama)
+      for (var row in tabular) {
+        for (int col = 0; col < tabular[0].length; col++) {
+          if (row[col] == 1) {
+            frequencyApriori[
+                col]++; // Perhatikan `col` untuk menyesuaikan indeks
+          }
+        }
+      }
+
+      for (int i = 0; i < frequencyApriori.length; i++) {
+        mapTabular[allItems.toList()[i]] = frequencyApriori[i];
+        // print("Kolom ${i + 1}: ${frequencyApriori[i]}");
+      }
+
+      print(mapTabular);
     }
   }
 

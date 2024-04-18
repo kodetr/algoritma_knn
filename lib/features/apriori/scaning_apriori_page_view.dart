@@ -161,7 +161,12 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
                   CacheManager.saveSupport(controller.supportContoller.text);
                   CacheManager.saveConfidenct(
                       controller.confidanceContoller.text);
-                  Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+
+                  if (controller.jumlahKContoller.text == '2') {
+                    _showOptionDialogItemset2(context);
+                  } else if (controller.jumlahKContoller.text == '3') {
+                    _showOptionDialogItemset3(context);
+                  }
                 } else {
                   CustomSnackBar.showToast(context, "Inputan belum diisi!");
                 }
@@ -173,6 +178,98 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
           ],
         ),
       ),
+    );
+  }
+
+  void _showOptionDialogItemset2(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Kombinasi'),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                GestureDetector(
+                  child: const Text('AB => AB Default'),
+                  onTap: () {
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                    Navigator.of(context).pop();
+                  },
+                ),
+                const Padding(padding: EdgeInsets.all(8.0)),
+                GestureDetector(
+                  child: const Text('AB => BA'),
+                  onTap: () {
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showOptionDialogItemset3(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Kombinasi'),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                GestureDetector(
+                  child: const Text('AB => C Default'),
+                  onTap: () {
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                    Navigator.of(context).pop();
+                  },
+                ),
+                const Padding(padding: EdgeInsets.all(8.0)),
+                GestureDetector(
+                  child: const Text('BC => A'),
+                  onTap: () {
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                    Navigator.of(context).pop();
+                  },
+                ),
+                GestureDetector(
+                  child: const Text('AC => B'),
+                  onTap: () {
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                    Navigator.of(context).pop();
+                  },
+                ),
+                GestureDetector(
+                  child: const Text('A => BC'),
+                  onTap: () {
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                    Navigator.of(context).pop();
+                  },
+                ),
+                GestureDetector(
+                  child: const Text('B => CA'),
+                  onTap: () {
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                    Navigator.of(context).pop();
+                  },
+                ),
+                GestureDetector(
+                  child: const Text('C => BA'),
+                  onTap: () {
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:algoritma_knn/helper/sql_helper.dart';
+import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/until/constanta.dart';
 import 'package:flutter/widgets.dart';
@@ -38,7 +39,7 @@ class ScaningAprioriController extends GetxController {
     });
   }
 
-  void scaningDataset() async {
+  void scaningDataset(BuildContext context) async {
     Database db = await database.db;
     final List<Map<String, dynamic>> data = await db.query(TBLDATAAPRIORI);
     if (data.isNotEmpty) {
@@ -68,6 +69,7 @@ class ScaningAprioriController extends GetxController {
           itemset3(Itemsets, allTransaksi);
           break;
       }
+      Navigator.pushNamed(context, Routes.TABELSCANINGAPRIORI);
     }
   }
 
@@ -80,14 +82,14 @@ class ScaningAprioriController extends GetxController {
       for (int i = 0; i < resultTabular[item1]!.length; i++) {
         if (resultTabular[item1]![i] == 1) {
           Map<String, dynamic> map = {};
-          map['item1'] = item1;
+          map['Item1'] = item1;
           map[CacheManager.loadDataAtribut()![0]] = allTransaksi.toList()[i];
           // print('$item1 - ${allTransaksi.toList()[i]}');
           data.add(map);
         }
       }
     }
-    print(data);
+    // print(data);
     saveScaningDataset(data);
   }
 
@@ -103,8 +105,8 @@ class ScaningAprioriController extends GetxController {
       for (int i = 0; i < resultTabular[item1]!.length; i++) {
         if (resultTabular[item1]![i] == 1 && resultTabular[item2]![i] == 1) {
           Map<String, dynamic> map = {};
-          map['item1'] = item1;
-          map['item2'] = item2;
+          map['Item1'] = item1;
+          map['Item2'] = item2;
           map[CacheManager.loadDataAtribut()![0]] = allTransaksi.toList()[i];
           // print('$item1, $item2 - ${allTransaksi.toList()[i]}');
           data.add(map);
@@ -112,7 +114,7 @@ class ScaningAprioriController extends GetxController {
       }
     }
 
-    print(data);
+    // print(data);
     saveScaningDataset(data);
   }
 
@@ -130,16 +132,16 @@ class ScaningAprioriController extends GetxController {
             resultTabular[item2]![i] == 1 &&
             resultTabular[item3]![i] == 1) {
           Map<String, dynamic> map = {};
-          map['item1'] = item1;
-          map['item2'] = item2;
-          map['item3'] = item3;
+          map['Item1'] = item1;
+          map['Item2'] = item2;
+          map['Item3'] = item3;
           map[CacheManager.loadDataAtribut()![0]] = allTransaksi.toList()[i];
           // print('$item1, $item2, $item3 - ${allTransaksi.toList()[i]}');
           data.add(map);
         }
       }
     }
-    print(data);
+    // print(data);
     saveScaningDataset(data);
   }
 

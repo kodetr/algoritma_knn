@@ -71,7 +71,7 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
 
                 if (controller.jumlahKContoller.text.isNotEmpty) {
                   if (int.parse(controller.jumlahKContoller.text) <= 3) {
-                    controller.scaningDataset();
+                    controller.scaningDataset(context);
                   } else {
                     CustomSnackBar.showToast(context, "Nilai K harus 1 - 3!");
                   }

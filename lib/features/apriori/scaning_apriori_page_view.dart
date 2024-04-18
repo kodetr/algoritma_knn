@@ -124,7 +124,7 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
               onValidator: (value) {
                 List<double> numbers = List.generate(2, (index) => index + 1);
                 if (value == null || value.isEmpty || numbers.contains(value)) {
-                  return 'Rentan Confidence antara 0.1 sampai 0.9 ';
+                  return 'Rentan Confidence antara 0.1 sampai 1.0 ';
                 }
 
                 return null;

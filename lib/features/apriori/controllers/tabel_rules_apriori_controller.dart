@@ -28,9 +28,9 @@ class TabelRulesAprioriController extends GetxController {
     if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 1) {
       data = ['Item1', 'Frek', 'Supp', 'Conf'];
     } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 2) {
-      data = ['Item1', 'Item2', 'Frek', 'Supp', 'Conf'];
+      data = ['Item1', 'Item2', 'Frek', 'Supp', 'Conf', 'Liftratio'];
     } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 3) {
-      data = ['Item1', 'Item2', 'Item3', 'Frek', 'Supp', 'Conf'];
+      data = ['Item1', 'Item2', 'Item3', 'Frek', 'Supp', 'Conf', 'Liftratio'];
     }
 
     return data;
@@ -138,9 +138,11 @@ class TabelRulesAprioriController extends GetxController {
 
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
           dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
-
+          dynamic liftratioFormat =
+              suppFormat / (mapTabular[sp[0]]! * mapTabular[sp[1]]!);
           dynamic supp = 0;
           dynamic conf = 0;
+          dynamic litratio = 0;
 
           if (suppFormat == suppFormat.toInt()) {
             supp = suppFormat.toInt();
@@ -156,6 +158,20 @@ class TabelRulesAprioriController extends GetxController {
             conf = confFormat.toStringAsFixed(2);
           }
 
+          if (confFormat == confFormat.toInt()) {
+            conf = confFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            conf = confFormat.toStringAsFixed(2);
+          }
+
+          if (liftratioFormat == liftratioFormat.toInt()) {
+            litratio = liftratioFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            litratio = liftratioFormat.toStringAsFixed(2);
+          }
+
           // print(itemCountsA);
 
           data.add({
@@ -163,7 +179,8 @@ class TabelRulesAprioriController extends GetxController {
             "Item2": sp[1],
             "Frek": frequency,
             "Supp": '$supp%',
-            "Conf": '$conf'
+            "Conf": '$conf',
+            "Liftratio": '$litratio'
           });
         });
 
@@ -188,7 +205,7 @@ class TabelRulesAprioriController extends GetxController {
           }
         }
 
-        print(itemCounts);
+        // print(itemCounts);
 
         // itemCounts.forEach((item, frequency) {
         //   List<dynamic> sp = item.split(',');
@@ -203,9 +220,12 @@ class TabelRulesAprioriController extends GetxController {
           List<dynamic> sp = item.split(',');
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
           dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
+          dynamic liftratioFormat =
+              suppFormat / (mapTabular[sp[0]]! * mapTabular[sp[1]]!);
 
           dynamic supp = 0;
           dynamic conf = 0;
+          dynamic litratio = 0;
 
           if (suppFormat == suppFormat.toInt()) {
             supp = suppFormat.toInt();
@@ -221,17 +241,25 @@ class TabelRulesAprioriController extends GetxController {
             conf = confFormat.toStringAsFixed(2);
           }
 
+          if (liftratioFormat == liftratioFormat.toInt()) {
+            litratio = liftratioFormat.toInt();
+          } else {
+            // Jika tidak, cetak dengan dua desimal
+            litratio = liftratioFormat.toStringAsFixed(2);
+          }
+
           data.add({
             "Item1": sp[0],
             "Item2": sp[1],
             "Item3": sp[2],
             "Frek": frequency,
             "Supp": '$supp%',
-            "Conf": '$conf'
+            "Conf": '$conf',
+            "Liftratio": '$litratio'
           });
         });
       }
-      print(data);
+      // print(data);
       var filter = data.where((item) {
         var supportValue =
             int.parse(item['Supp'].toString().replaceAll('%', ''));

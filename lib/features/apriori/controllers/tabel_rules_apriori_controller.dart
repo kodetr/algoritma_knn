@@ -4,7 +4,6 @@ import 'package:algoritma_knn/helper/sql_helper.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/until/constanta.dart';
 import 'package:get/get.dart';
-import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:sqflite/sqlite_api.dart';
 
@@ -114,8 +113,12 @@ class TabelRulesAprioriController extends GetxController {
         for (var entry in dataList) {
           String item1 = entry["Item1"]!;
           String item2 = entry["Item2"]!;
-          String key =
-              "$item1,$item2"; // Membuat kunci unik untuk setiap kombinasi item
+          String key = "";
+          if (CacheManager.loadItemSet() == 'AB') {
+            key = "$item1,$item2";
+          } else {
+            key = "$item2,$item1";
+          }
 
           if (itemCounts.containsKey(key)) {
             itemCounts[key] = itemCounts[key]! + 1;
@@ -135,7 +138,7 @@ class TabelRulesAprioriController extends GetxController {
 
         itemCounts.forEach((item, frequency) {
           List<dynamic> sp = item.split(',');
-
+          print(allCustomers.length);
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
           dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
           dynamic liftratioFormat =
@@ -192,11 +195,23 @@ class TabelRulesAprioriController extends GetxController {
         Map<String, int> itemCounts = {};
 
         for (var entry in dataList) {
-          String item1 = entry["Item1"]!;
-          String item2 = entry["Item2"]!;
-          String item3 = entry["Item3"]!;
-          String key =
-              "$item1,$item2,$item3"; // Membuat kunci unik untuk setiap kombinasi item
+          String itemA = entry["Item1"]!;
+          String itemB = entry["Item2"]!;
+          String itemC = entry["Item3"]!;
+          String key = '';
+          if (CacheManager.loadItemSet() == 'AB_C') {
+            key = "$itemA,$itemB,$itemC";
+          } else if (CacheManager.loadItemSet() == 'BC_A') {
+            key = "$itemB,$itemC,$itemA";
+          } else if (CacheManager.loadItemSet() == 'AC_B') {
+            key = "$itemA,$itemC,$itemB";
+          } else if (CacheManager.loadItemSet() == 'A_BC') {
+            key = "$itemA,$itemB,$itemC";
+          } else if (CacheManager.loadItemSet() == 'B_CA') {
+            key = "$itemB,$itemC,$itemA";
+          } else if (CacheManager.loadItemSet() == 'C_BA') {
+            key = "$itemC,$itemB,$itemA";
+          }
 
           if (itemCounts.containsKey(key)) {
             itemCounts[key] = itemCounts[key]! + 1;

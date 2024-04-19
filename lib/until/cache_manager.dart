@@ -132,6 +132,17 @@ class CacheManager {
     final box = GetStorage();
     await box.remove(CacheManagerKey.TESTINGITEM.toString());
   }
+
+  //! itemset 1
+  static void saveItemSet(String data) {
+    final box = GetStorage();
+    box.write(CacheManagerKey.ITEMSET.toString(), data);
+  }
+
+  static String? loadItemSet() {
+    final box = GetStorage();
+    return box.read(CacheManagerKey.ITEMSET.toString());
+  }
 }
 
 enum CacheManagerKey {
@@ -145,4 +156,5 @@ enum CacheManagerKey {
   TESTINGITEM,
   SUPPORT,
   CONFIDANCT,
+  ITEMSET,
 }

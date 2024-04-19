@@ -166,6 +166,9 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
                     _showOptionDialogItemset2(context);
                   } else if (controller.jumlahKContoller.text == '3') {
                     _showOptionDialogItemset3(context);
+                  } else {
+                    CustomSnackBar.showToast(
+                        context, "Roles tidak bisa di K=1!");
                   }
                 } else {
                   CustomSnackBar.showToast(context, "Inputan belum diisi!");
@@ -193,16 +196,17 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
                 GestureDetector(
                   child: const Text('AB => AB Default'),
                   onTap: () {
+                    CacheManager.saveItemSet('AB');
                     Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
-                    Navigator.of(context).pop();
                   },
                 ),
                 const Padding(padding: EdgeInsets.all(8.0)),
                 GestureDetector(
                   child: const Text('AB => BA'),
                   onTap: () {
-                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
-                    Navigator.of(context).pop();
+                    CacheManager.saveItemSet('BA');
+                    Navigator.pushNamed(context, Routes.TABELRULSAPRIORI,
+                        arguments: 1);
                   },
                 ),
               ],
@@ -216,7 +220,7 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
   void _showOptionDialogItemset3(BuildContext context) {
     showDialog(
       context: context,
-      builder: (BuildContext context) {
+      builder: (BuildContext contextx) {
         return AlertDialog(
           title: const Text('Kombinasi'),
           content: SingleChildScrollView(
@@ -225,44 +229,48 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
                 GestureDetector(
                   child: const Text('AB => C Default'),
                   onTap: () {
+                    CacheManager.saveItemSet('AB_C');
                     Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
-                    Navigator.of(context).pop();
                   },
                 ),
                 const Padding(padding: EdgeInsets.all(8.0)),
                 GestureDetector(
                   child: const Text('BC => A'),
                   onTap: () {
+                    CacheManager.saveItemSet('BC_A');
                     Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
-                    Navigator.of(context).pop();
                   },
                 ),
+                const Padding(padding: EdgeInsets.all(8.0)),
                 GestureDetector(
                   child: const Text('AC => B'),
                   onTap: () {
+                    CacheManager.saveItemSet('AC_B');
                     Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
-                    Navigator.of(context).pop();
                   },
                 ),
+                const Padding(padding: EdgeInsets.all(8.0)),
                 GestureDetector(
                   child: const Text('A => BC'),
                   onTap: () {
+                    CacheManager.saveItemSet('A_BC');
                     Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
-                    Navigator.of(context).pop();
                   },
                 ),
+                const Padding(padding: EdgeInsets.all(8.0)),
                 GestureDetector(
                   child: const Text('B => CA'),
                   onTap: () {
+                    CacheManager.saveItemSet('B_CA');
                     Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
-                    Navigator.of(context).pop();
                   },
                 ),
+                const Padding(padding: EdgeInsets.all(8.0)),
                 GestureDetector(
                   child: const Text('C => BA'),
                   onTap: () {
+                    CacheManager.saveItemSet('C_BA');
                     Navigator.pushNamed(context, Routes.TABELRULSAPRIORI);
-                    Navigator.of(context).pop();
                   },
                 ),
               ],

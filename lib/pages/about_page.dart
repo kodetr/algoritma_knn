@@ -25,7 +25,7 @@ class TentangPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(
                 horizontal: 30,
-                vertical: 22,
+                vertical: 50,
               ),
               decoration: BoxDecoration(
                 color: whiteColor,
@@ -39,7 +39,7 @@ class TentangPage extends StatelessWidget {
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        fit: BoxFit.fill,
+                        fit: BoxFit.fitWidth,
                         image: AssetImage(
                           'assets/img_profile.png',
                         ),
@@ -56,6 +56,13 @@ class TentangPage extends StatelessWidget {
                       fontWeight: medium,
                     ),
                   ),
+                  Text(
+                    'Fullstack Developer',
+                    style: greyTextStyle.copyWith(
+                      fontSize: 15,
+                      fontWeight: regular,
+                    ),
+                  ),
                   const SizedBox(
                     height: 40,
                   ),
@@ -66,9 +73,9 @@ class TentangPage extends StatelessWidget {
               height: 10,
             ),
             CustomTextButton(
-                title: 'Report a Problem',
+                title: 'YOUTUBE KODETR',
                 onPressed: () async {
-                  Uri url = Uri.parse('https://www.youtube.com/@CODETR');
+                  Uri url = Uri.parse('https://www.youtube.com/CODETR');
                   if (!await launchUrl(url)) {
                     throw Exception('Tidak bisa membuka $url');
                   }

@@ -151,7 +151,6 @@ List<Cluster> initialClusters(int k, List<Instance> instances, {int? seed}) {
 }
 
 /// Perform the k-means algorithm.
-///
 Map<String, dynamic> kMeans({
   int maxIterations = 10,
   required List<Instance> instances,

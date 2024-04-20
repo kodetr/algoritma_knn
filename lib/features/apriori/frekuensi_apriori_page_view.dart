@@ -22,7 +22,8 @@ class FrekuensiAprioriPage extends GetView<FrekuensiAprioriController> {
             Center(
               child: Obx(
                 () {
-                  List<DataRow> rows = controller.map.entries.map((entry) {
+                  List<DataRow> rows =
+                      controller.mapApriori.entries.map((entry) {
                     return DataRow(cells: [
                       DataCell(Text(entry.key)),
                       DataCell(Text(entry.value.toString())),

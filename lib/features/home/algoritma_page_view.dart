@@ -92,6 +92,13 @@ class AlgoritmaPage extends GetView<AlgoritmaController> {
                 },
               ),
               ResultItemForm(
+                widgetImage: const AssetImage('assets/naive_bayes.png'),
+                name: 'Naive Bayes',
+                onTap: () {
+                  CustomSnackBar.showToast(context, "Masih dalam pengembangan");
+                },
+              ),
+              ResultItemForm(
                 widgetImage: const AssetImage('assets/apriori.png'),
                 name: 'Apriori',
                 onTap: () {

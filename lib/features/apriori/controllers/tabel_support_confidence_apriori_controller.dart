@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:convert';
 
 import 'package:algoritma_knn/helper/sql_helper.dart';
@@ -52,6 +53,20 @@ class TabelSupportConfidenceAprioriController extends GetxController {
     Database db = await database.db;
     final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
     List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
+
+    List<Map<String, String>> dataMaps = [];
+    for (var item in dataList) {
+      if (item is Map) {
+        Map<String, String> stringMap = item.map((key, value) {
+          // Ensure both key and value are strings
+          return MapEntry(key.toString(), value.toString());
+        });
+        dataMaps.add(stringMap);
+      } else {
+        // Optionally handle or log non-map items
+        print('Item is not a Map: $item');
+      }
+    }
 
     //! -----------------------------------------------------------------------
     //! JUMLAH TRANSAKSI
@@ -173,6 +188,15 @@ class TabelSupportConfidenceAprioriController extends GetxController {
         //! FREKUENSI 3
         //! -----------------------------------------------------------------------
         Map<String, int> itemCounts = {};
+        // print(dataList);
+
+        var itemCount = _countItemsets(dataMaps);
+        var ruleConfidences = _calculateRuleConfidences(dataMaps, itemCount);
+
+        // Display the confidence for each rule
+        ruleConfidences.forEach((rule, confidence) {
+          print('Rule: $rule, Confidence: ${confidence.toStringAsFixed(2)}');
+        });
 
         for (var entry in dataList) {
           String item1 = entry["Item1"]!;
@@ -188,7 +212,7 @@ class TabelSupportConfidenceAprioriController extends GetxController {
           }
         }
 
-        print(itemCounts);
+        // print(itemCounts);
 
         // itemCounts.forEach((item, frequency) {
         //   List<dynamic> sp = item.split(',');
@@ -270,6 +294,68 @@ class TabelSupportConfidenceAprioriController extends GetxController {
     }
   }
 
+  Map<List<String>, int> _countItemsets(
+      List<Map<String, String>> transactions) {
+    var itemsets = HashSet<List<String>>();
+    for (var transaction in transactions) {
+      var items = [
+        transaction['Item1']!,
+        transaction['Item2']!,
+        transaction['Item3']!,
+      ];
+      items.sort();
+      itemsets.add(items);
+    }
+
+    var itemCount = <List<String>, int>{};
+    for (var itemset in itemsets) {
+      var count = transactions
+          .where((transaction) =>
+              transaction['Item1'] == itemset[0] &&
+              transaction['Item2'] == itemset[1] &&
+              transaction['Item3'] == itemset[2])
+          .length;
+      itemCount[itemset] = count;
+    }
+
+    return itemCount;
+  }
+
+  Map<String, double> _calculateRuleConfidences(
+      List<Map<String, String>> transactions,
+      Map<List<String>, int> itemCount) {
+    var totalTransactions = transactions.length;
+    var ruleConfidences = <String, double>{};
+
+    // Calculate confidence for each rule based on the itemset counts
+    itemCount.forEach((itemset, count) {
+      var supportABC = count / totalTransactions;
+
+      // Confidence for AB => C
+      var countAB = transactions
+          .where((t) =>
+              t.values.contains(itemset[0]) && t.values.contains(itemset[1]))
+          .length;
+      var supportAB = countAB / totalTransactions;
+      ruleConfidences['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
+          supportABC / supportAB;
+
+      // Add other rules similarly
+      // Example for BC => A
+      var countBC = transactions
+          .where((t) =>
+              t.values.contains(itemset[1]) && t.values.contains(itemset[2]))
+          .length;
+      var supportBC = countBC / totalTransactions;
+      ruleConfidences['${itemset[1]}, ${itemset[2]} => ${itemset[0]}'] =
+          supportABC / supportBC;
+
+      // Continue similarly for AC => B, A => BC, B => CA, C => BA
+    });
+
+    return ruleConfidences;
+  }
+
   Future<void> loadTabular() async {
     Database db = await database.db;
 
@@ -317,7 +403,7 @@ class TabelSupportConfidenceAprioriController extends GetxController {
         // print("Kolom ${i + 1}: ${frequencyApriori[i]}");
       }
 
-      print(mapTabular);
+      // print(mapTabular);
     }
   }
 }

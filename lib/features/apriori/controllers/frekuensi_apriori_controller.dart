@@ -10,7 +10,7 @@ import 'package:sqflite/sqflite.dart';
 class FrekuensiAprioriController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
-  var map = <String, int>{}.obs;
+  Map<String, int> mapApriori = <String, int>{}.obs;
 
   @override
   void onInit() {
@@ -61,11 +61,17 @@ class FrekuensiAprioriController extends GetxController {
       }
 
       for (int i = 0; i < frequencyApriori.length; i++) {
-        map[allItems.toList()[i]] = frequencyApriori[i];
+        mapApriori[allItems.toList()[i]] = frequencyApriori[i];
         // print("Kolom ${i + 1}: ${frequencyApriori[i]}");
       }
+      // Mengubah Map menjadi List of MapEntries dan mengurutkannya
+      var sortedEntries = mapApriori.entries.toList()
+        ..sort((a, b) => b.value.compareTo(a.value));
 
-      print(map);
+      // Membuat Map baru dari entries yang sudah diurutkan
+      mapApriori = Map.fromEntries(sortedEntries);
+
+      print(mapApriori);
     }
   }
 }

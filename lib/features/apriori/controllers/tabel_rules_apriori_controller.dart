@@ -19,6 +19,7 @@ class TabelRulesAprioriController extends GetxController {
   void onInit() {
     loadTabular();
     loadFrekuensi();
+    itemSet3();
     super.onInit();
   }
 
@@ -61,6 +62,7 @@ class TabelRulesAprioriController extends GetxController {
     for (var transaction in mapsApriori) {
       allCustomers.add(transaction[CacheManager.loadDataAtribut()![0]]);
     }
+
     //! -----------------------------------------------------------------------
 
     if (dataList.isNotEmpty) {
@@ -138,7 +140,7 @@ class TabelRulesAprioriController extends GetxController {
 
         itemCounts.forEach((item, frequency) {
           List<dynamic> sp = item.split(',');
-          print(allCustomers.length);
+
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
           dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
           dynamic liftratioFormat =
@@ -193,30 +195,47 @@ class TabelRulesAprioriController extends GetxController {
         //! FREKUENSI 3
         //! -----------------------------------------------------------------------
         Map<String, int> itemCounts = {};
+        Map<String, int> itemCounts2 = {};
 
         for (var entry in dataList) {
           String itemA = entry["Item1"]!;
           String itemB = entry["Item2"]!;
           String itemC = entry["Item3"]!;
           String key = '';
+          String key2 = '';
+
           if (CacheManager.loadItemSet() == 'AB_C') {
             key = "$itemA,$itemB,$itemC";
+            print(key);
+            key2 = "$itemA,$itemB";
           } else if (CacheManager.loadItemSet() == 'BC_A') {
             key = "$itemB,$itemC,$itemA";
+            key2 = "$itemB,$itemC";
           } else if (CacheManager.loadItemSet() == 'AC_B') {
             key = "$itemA,$itemC,$itemB";
+            key2 = "$itemA,$itemC";
           } else if (CacheManager.loadItemSet() == 'A_BC') {
             key = "$itemA,$itemB,$itemC";
+            key2 = itemA;
           } else if (CacheManager.loadItemSet() == 'B_CA') {
             key = "$itemB,$itemC,$itemA";
+            key2 = itemB;
           } else if (CacheManager.loadItemSet() == 'C_BA') {
             key = "$itemC,$itemB,$itemA";
+            key2 = itemC;
           }
+
+          //! coding disii
 
           if (itemCounts.containsKey(key)) {
             itemCounts[key] = itemCounts[key]! + 1;
           } else {
             itemCounts[key] = 1;
+          }
+          if (itemCounts2.containsKey(key2)) {
+            itemCounts2[key2] = itemCounts2[key2]! + 1;
+          } else {
+            itemCounts2[key2] = 1;
           }
         }
 
@@ -230,11 +249,29 @@ class TabelRulesAprioriController extends GetxController {
         //! -----------------------------------------------------------------------
         //! SUPPORT & CONFIDENT 3
         //! -----------------------------------------------------------------------
+        // itemCounts2.forEach((item, frequency) {
+        //   dynamic suppFormat = ((frequency / allCustomers.length) * 100);
+        //   print(suppFormat);
+        // });
 
         itemCounts.forEach((item, frequency) {
           List<dynamic> sp = item.split(',');
+
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
-          dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
+
+          //! ANTESEDEN (A)    |      KONSEKUEN (B)
+          //!-----------------------------------------
+          //! A  B | A  B | A  B | A B  | A B  | A B
+          //!-----------------------------------------
+          //! AB_C | BC_A | AC_B | A_BC | B_CA | C_BA
+
+          // A,B,C
+          // dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
+
+          int? support = itemCounts2['${sp[0]},${sp[1]}'];
+
+          dynamic confFormat = ((frequency / support!));
+
           dynamic liftratioFormat =
               suppFormat / (mapTabular[sp[0]]! * mapTabular[sp[1]]!);
 
@@ -272,6 +309,8 @@ class TabelRulesAprioriController extends GetxController {
             "Conf": '$conf',
             "Liftratio": '$litratio'
           });
+
+          // print(data);
         });
       }
       // print(data);
@@ -362,5 +401,67 @@ class TabelRulesAprioriController extends GetxController {
 
       print(mapTabular);
     }
+  }
+
+  void itemSet3() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
+    List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
+    print(dataList);
+    // List<Transaction> transactions = [];
+
+    var transactions = [
+      Transaction({"Roti", "Mentega", "Madu"}, "TR01"),
+      Transaction({"Roti", "Mentega", "Madu"}, "TR07"),
+      Transaction({"Roti", "Mentega", "Cokelat"}, "TR07"),
+      Transaction({"Roti", "Mentega", "Cokelat"}, "TR08"),
+      Transaction({"Roti", "Madu", "Air Mineral"}, "TR09"),
+      Transaction({"Roti", "Madu", "Cokelat"}, "TR07"),
+      Transaction({"Mentega", "Madu", "Cokelat"}, "TR04"),
+      Transaction({"Mentega", "Madu", "Cokelat"}, "TR07")
+    ];
+
+    var calculator = AssociationRuleCalculator(transactions);
+    // Menghitung untuk kombinasi (Roti, Mentega) -> Madu
+    var supportabC = calculator.getSupport({"Roti", "Mentega", "Madu"});
+    var confidenceabC = calculator.getConfidence({"Roti", "Mentega"}, {"Madu"});
+    var liftabC = calculator.getLift({"Roti", "Mentega"}, {"Madu"});
+
+    print("Support (Roti, Mentega -> Madu): $supportabC");
+    print("Confidence (Roti, Mentega -> Madu): $confidenceabC");
+    print("Lift (Roti, Mentega -> Madu): $liftabC");
+  }
+}
+
+class Transaction {
+  Set<String> items;
+  String transactionId;
+
+  Transaction(this.items, this.transactionId);
+}
+
+class AssociationRuleCalculator {
+  List<Transaction> transactions;
+
+  AssociationRuleCalculator(this.transactions);
+
+  double getSupport(Set<String> items) {
+    int count = transactions
+        .where((t) => items.every((item) => t.items.contains(item)))
+        .length;
+    return count / transactions.length.toDouble();
+  }
+
+  double getConfidence(Set<String> antecedent, Set<String> consequent) {
+    Set<String> unionSet = {...antecedent, ...consequent};
+    double supportUnion = getSupport(unionSet);
+    double supportAntecedent = getSupport(antecedent);
+    return supportUnion / supportAntecedent;
+  }
+
+  double getLift(Set<String> antecedent, Set<String> consequent) {
+    double confidence = getConfidence(antecedent, consequent);
+    double supportConsequent = getSupport(consequent);
+    return confidence / supportConsequent;
   }
 }

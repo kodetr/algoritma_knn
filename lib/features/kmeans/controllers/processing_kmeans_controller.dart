@@ -57,6 +57,7 @@ class ProcessingKmeansController extends GetxController {
 
     int i = 0;
     for (var element in result) {
+      print(element);
       final location = element
           .sublist(0, element.length)
           .map((dynamic x) => num.parse(x.toString()))

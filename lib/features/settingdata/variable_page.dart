@@ -92,25 +92,35 @@ class _VariablePageState extends State<VariablePage> {
             icon: const Icon(Icons.more_vert),
             itemBuilder: (context) {
               List<PopupMenuEntry> list = [];
-
               list.add(
                 const PopupMenuItem(
                   value: 1,
-                  child: Text('Excel'),
+                  child: Text('Save'),
                 ),
               );
               list.add(
                 const PopupMenuItem(
                   value: 2,
-                  child: Text('Delete'),
+                  child: Text('Excel'),
+                ),
+              );
+              list.add(
+                const PopupMenuItem(
+                  value: 3,
+                  child: Text('Delete All'),
                 ),
               );
               return list;
             },
             onSelected: (value) async {
               if (value == 1) {
-                addExceltoDB();
+                setState(() {
+                  CacheManager.loadDataVariabel();
+                  saveDataVariabel(CacheManager.loadDataVariabel()!);
+                });
               } else if (value == 2) {
+                addExceltoDB();
+              } else if (value == 3) {
                 CacheManager.removeVariable();
                 setState(() {
                   CacheManager.loadDataVariabel();
@@ -179,7 +189,33 @@ class _VariablePageState extends State<VariablePage> {
                       iconWidth: 50,
                       title: CacheManager.loadDataVariabel()?.elementAt(index),
                       // phone: '${pasien.noHPNoWa}',
-                      onTap: () {},
+                      onTap: () {
+                        showDialog<String>(
+                            context: context,
+                            builder: (BuildContext context) => AlertDialog(
+                                  title: const Text('Informasi'),
+                                  content: const Text('Yakin hapus!'),
+                                  actions: <Widget>[
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text('Tidak'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () {
+                                        setState(() {
+                                          CacheManager.loadDataVariabel()!
+                                              .removeAt(index);
+                                          CacheManager.loadDataVariabel();
+                                        });
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text('Iya'),
+                                    ),
+                                  ],
+                                ));
+                      },
                     );
                   },
                 ),

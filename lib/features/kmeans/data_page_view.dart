@@ -79,12 +79,17 @@ class DataKmeansPage extends GetView<DataKmeansController> {
                 List list = data['Sheet1'];
                 List<Map<String, dynamic>> listData = [];
                 for (var element in list) {
-                  listData.add(element);
+                  // listData.add(element);
+                  if (element != 'class') {
+                    listData.add(element);
+                  }
                 }
 
                 controller.saveDataLabel(context, listData);
               } else if (value == 3) {
                 controller.stateManager!.removeCurrentRow();
+                
+                print('delete');
               }
             },
           ),

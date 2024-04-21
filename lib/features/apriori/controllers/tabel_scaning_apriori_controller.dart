@@ -53,9 +53,9 @@ class TabelScaningAprioriController extends GetxController {
       // print(element.keys.elementAt(1));
       data.add(element);
     }
-    print(data);
+    // print(data);
     if (data.isNotEmpty) {
-      print(data);
+      // print(data);
       return data.map((rowData) {
         final cells = rowData.map((key, value) {
           return MapEntry(key, PlutoCell(value: value));

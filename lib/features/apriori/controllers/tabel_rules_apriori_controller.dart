@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:convert';
 
 import 'package:algoritma_knn/helper/sql_helper.dart';
@@ -14,12 +15,13 @@ class TabelRulesAprioriController extends GetxController {
 
   List<PlutoRow> rows = <PlutoRow>[].obs;
   var mapTabular = <String, int>{}.obs;
+  List<Map<String, String>> mapItemset2 = [];
 
   @override
   void onInit() {
     loadTabular();
+    loadItemset2();
     loadFrekuensi();
-    itemSet3();
     super.onInit();
   }
 
@@ -52,6 +54,20 @@ class TabelRulesAprioriController extends GetxController {
     Database db = await database.db;
     final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
     List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
+
+    List<Map<String, String>> dataMaps = [];
+    for (var item in dataList) {
+      if (item is Map) {
+        Map<String, String> stringMap = item.map((key, value) {
+          // Ensure both key and value are strings
+          return MapEntry(key.toString(), value.toString());
+        });
+        dataMaps.add(stringMap);
+      } else {
+        // Optionally handle or log non-map items
+        print('Item is not a Map: $item');
+      }
+    }
 
     //! -----------------------------------------------------------------------
     //! JUMLAH TRANSAKSI
@@ -105,7 +121,7 @@ class TabelRulesAprioriController extends GetxController {
           });
         });
 
-        print(itemCounts);
+        // print(itemCounts);
       } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 2) {
         //! -----------------------------------------------------------------------
         //! FREKUENSI 2
@@ -177,7 +193,7 @@ class TabelRulesAprioriController extends GetxController {
             litratio = liftratioFormat.toStringAsFixed(2);
           }
 
-          // print(itemCountsA);
+          print(mapTabular);
 
           data.add({
             "Item1": sp[0],
@@ -192,128 +208,30 @@ class TabelRulesAprioriController extends GetxController {
         // print(itemCounts);
       } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 3) {
         //! -----------------------------------------------------------------------
-        //! FREKUENSI 3
+        //! FREKUENSI & CONFIDEN 3
         //! -----------------------------------------------------------------------
-        Map<String, int> itemCounts = {};
-        Map<String, int> itemCounts2 = {};
 
-        for (var entry in dataList) {
-          String itemA = entry["Item1"]!;
-          String itemB = entry["Item2"]!;
-          String itemC = entry["Item3"]!;
-          String key = '';
-          String key2 = '';
+        //! ANTESEDEN (A)    |      KONSEKUEN (B)
+        //!-----------------------------------------
+        //! A  B | A  B | A  B | A B  | A B  | A B
+        //!-----------------------------------------
+        //! AB_C | BC_A | AC_B | A_BC | B_CA | C_BA
 
-          if (CacheManager.loadItemSet() == 'AB_C') {
-            key = "$itemA,$itemB,$itemC";
-            print(key);
-            key2 = "$itemA,$itemB";
-          } else if (CacheManager.loadItemSet() == 'BC_A') {
-            key = "$itemB,$itemC,$itemA";
-            key2 = "$itemB,$itemC";
-          } else if (CacheManager.loadItemSet() == 'AC_B') {
-            key = "$itemA,$itemC,$itemB";
-            key2 = "$itemA,$itemC";
-          } else if (CacheManager.loadItemSet() == 'A_BC') {
-            key = "$itemA,$itemB,$itemC";
-            key2 = itemA;
-          } else if (CacheManager.loadItemSet() == 'B_CA') {
-            key = "$itemB,$itemC,$itemA";
-            key2 = itemB;
-          } else if (CacheManager.loadItemSet() == 'C_BA') {
-            key = "$itemC,$itemB,$itemA";
-            key2 = itemC;
-          }
+        var itemCount = _countItemsets(dataMaps);
 
-          //! coding disii
-
-          if (itemCounts.containsKey(key)) {
-            itemCounts[key] = itemCounts[key]! + 1;
-          } else {
-            itemCounts[key] = 1;
-          }
-          if (itemCounts2.containsKey(key2)) {
-            itemCounts2[key2] = itemCounts2[key2]! + 1;
-          } else {
-            itemCounts2[key2] = 1;
-          }
+        if (CacheManager.loadItemSet() == 'AB_C') {
+          data = _calculateRule_AB_C(allCustomers, mapItemset2, itemCount);
+        } else if (CacheManager.loadItemSet() == 'BC_A') {
+          data = _calculateRule_BC_A(allCustomers, mapItemset2, itemCount);
         }
 
-        // print(itemCounts);
-
-        // itemCounts.forEach((item, frequency) {
-        //   List<dynamic> sp = item.split(',');
-        //   data.add({"Item1": sp[0], "Item2": sp[1], "Frek": frequency});
-        // });
-
-        //! -----------------------------------------------------------------------
-        //! SUPPORT & CONFIDENT 3
-        //! -----------------------------------------------------------------------
-        // itemCounts2.forEach((item, frequency) {
-        //   dynamic suppFormat = ((frequency / allCustomers.length) * 100);
-        //   print(suppFormat);
-        // });
-
-        itemCounts.forEach((item, frequency) {
-          List<dynamic> sp = item.split(',');
-
-          dynamic suppFormat = ((frequency / allCustomers.length) * 100);
-
-          //! ANTESEDEN (A)    |      KONSEKUEN (B)
-          //!-----------------------------------------
-          //! A  B | A  B | A  B | A B  | A B  | A B
-          //!-----------------------------------------
-          //! AB_C | BC_A | AC_B | A_BC | B_CA | C_BA
-
-          // A,B,C
-          // dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
-
-          int? support = itemCounts2['${sp[0]},${sp[1]}'];
-
-          dynamic confFormat = ((frequency / support!));
-
-          dynamic liftratioFormat =
-              suppFormat / (mapTabular[sp[0]]! * mapTabular[sp[1]]!);
-
-          dynamic supp = 0;
-          dynamic conf = 0;
-          dynamic litratio = 0;
-
-          if (suppFormat == suppFormat.toInt()) {
-            supp = suppFormat.toInt();
-          } else {
-            // Jika tidak, cetak dengan dua desimal
-            supp = suppFormat.toStringAsFixed(2);
-          }
-
-          if (confFormat == confFormat.toInt()) {
-            conf = confFormat.toInt();
-          } else {
-            // Jika tidak, cetak dengan dua desimal
-            conf = confFormat.toStringAsFixed(2);
-          }
-
-          if (liftratioFormat == liftratioFormat.toInt()) {
-            litratio = liftratioFormat.toInt();
-          } else {
-            // Jika tidak, cetak dengan dua desimal
-            litratio = liftratioFormat.toStringAsFixed(2);
-          }
-
-          data.add({
-            "Item1": sp[0],
-            "Item2": sp[1],
-            "Item3": sp[2],
-            "Frek": frequency,
-            "Supp": '$supp%',
-            "Conf": '$conf',
-            "Liftratio": '$litratio'
-          });
-
-          // print(data);
-        });
+        // print(itemCount);
+        // print('--------------------');
+        // print(data);
       }
-      // print(data);
+
+      data.sort((a, b) => b['Frek'].compareTo(a['Frek']));
+
       var filter = data.where((item) {
         var supportValue =
             int.parse(item['Supp'].toString().replaceAll('%', ''));
@@ -399,69 +317,175 @@ class TabelRulesAprioriController extends GetxController {
         // print("Kolom ${i + 1}: ${frequencyApriori[i]}");
       }
 
-      print(mapTabular);
+      // print(mapTabular);
     }
   }
 
-  void itemSet3() async {
+  void loadItemset2() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING);
+    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING_BACKUP);
     List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
-    print(dataList);
-    // List<Transaction> transactions = [];
 
-    var transactions = [
-      Transaction({"Roti", "Mentega", "Madu"}, "TR01"),
-      Transaction({"Roti", "Mentega", "Madu"}, "TR07"),
-      Transaction({"Roti", "Mentega", "Cokelat"}, "TR07"),
-      Transaction({"Roti", "Mentega", "Cokelat"}, "TR08"),
-      Transaction({"Roti", "Madu", "Air Mineral"}, "TR09"),
-      Transaction({"Roti", "Madu", "Cokelat"}, "TR07"),
-      Transaction({"Mentega", "Madu", "Cokelat"}, "TR04"),
-      Transaction({"Mentega", "Madu", "Cokelat"}, "TR07")
-    ];
-
-    var calculator = AssociationRuleCalculator(transactions);
-    // Menghitung untuk kombinasi (Roti, Mentega) -> Madu
-    var supportabC = calculator.getSupport({"Roti", "Mentega", "Madu"});
-    var confidenceabC = calculator.getConfidence({"Roti", "Mentega"}, {"Madu"});
-    var liftabC = calculator.getLift({"Roti", "Mentega"}, {"Madu"});
-
-    print("Support (Roti, Mentega -> Madu): $supportabC");
-    print("Confidence (Roti, Mentega -> Madu): $confidenceabC");
-    print("Lift (Roti, Mentega -> Madu): $liftabC");
-  }
-}
-
-class Transaction {
-  Set<String> items;
-  String transactionId;
-
-  Transaction(this.items, this.transactionId);
-}
-
-class AssociationRuleCalculator {
-  List<Transaction> transactions;
-
-  AssociationRuleCalculator(this.transactions);
-
-  double getSupport(Set<String> items) {
-    int count = transactions
-        .where((t) => items.every((item) => t.items.contains(item)))
-        .length;
-    return count / transactions.length.toDouble();
+    for (var item in dataList) {
+      if (item is Map) {
+        Map<String, String> stringMap = item.map((key, value) {
+          // Ensure both key and value are strings
+          return MapEntry(key.toString(), value.toString());
+        });
+        mapItemset2.add(stringMap);
+      } else {
+        // Optionally handle or log non-map items
+        print('Item is not a Map: $item');
+      }
+    }
   }
 
-  double getConfidence(Set<String> antecedent, Set<String> consequent) {
-    Set<String> unionSet = {...antecedent, ...consequent};
-    double supportUnion = getSupport(unionSet);
-    double supportAntecedent = getSupport(antecedent);
-    return supportUnion / supportAntecedent;
+  Map<List<String>, int> _countItemsets(
+      List<Map<String, String>> transactions) {
+    var itemsets = HashSet<List<String>>();
+    for (var transaction in transactions) {
+      // String data =
+      //     '${transaction['Item1']},${transaction['Item2']},${transaction['Item3']}';
+      List<String> items = [
+        transaction['Item1']!,
+        transaction['Item2']!,
+        transaction['Item3']!,
+      ];
+      // items.sort();
+      itemsets.add(items);
+    }
+    // print(itemsets);
+
+    var itemCount = <List<String>, int>{};
+
+    for (var itemset in itemsets) {
+      var itemSet = Set.from(itemset); // Mengubah itemset menjadi Set
+      var count = transactions.where((transaction) {
+        var transactionSet =
+            Set.from(transaction.values); // Mengubah transaction menjadi Set
+        return transactionSet.containsAll(
+            itemSet); // Memeriksa apakah transaction mengandung semua elemen dari itemSet
+      }).length;
+
+      itemCount[itemset] = count;
+    }
+    // print(itemCount);
+
+    return itemCount;
   }
 
-  double getLift(Set<String> antecedent, Set<String> consequent) {
-    double confidence = getConfidence(antecedent, consequent);
-    double supportConsequent = getSupport(consequent);
-    return confidence / supportConsequent;
+  List<Map<String, dynamic>> _calculateRule_AB_C(
+      Set<String> allCustomers,
+      List<Map<String, String>> transactions,
+      Map<List<String>, int> itemCount) {
+    List<Map<String, dynamic>> data = [];
+
+    var totalTransactions = allCustomers.length;
+    // print(allCustomers.length);
+    // Calculate confidence for each rule based on the itemset counts
+    itemCount.forEach((itemset, frekuensi) {
+      // print(itemset);
+      Map<String, dynamic> rule = {};
+
+      var supportABC = frekuensi / totalTransactions;
+
+      // Confidence for AB => C
+      var countAB = transactions
+          .where((t) =>
+              t.values.contains(itemset[0]) && t.values.contains(itemset[1]))
+          .length;
+
+      var supportAB = countAB / totalTransactions;
+
+      // rule['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
+      //     supportABC / supportAB;
+
+      rule["Item1"] = itemset[0];
+      rule["Item2"] = itemset[1];
+      rule["Item3"] = itemset[2];
+      rule["Frek"] = frekuensi;
+      rule["Supp"] =
+          '${((frekuensi / totalTransactions) * 100).round()}%'; //format.format(myNumber);
+      rule["Conf"] = (supportABC / supportAB).toStringAsFixed(2);
+      rule["Liftratio"] = (supportABC /
+              (supportAB *
+                  ((int.parse(mapTabular[itemset[2]].toString())) /
+                      totalTransactions)))
+          .toStringAsFixed(2);
+      data.add(rule);
+    });
+
+    // hapus duplikat data sama
+    Set<String> uniqueData = {};
+    List<Map<String, dynamic>> uniqueItemList = [];
+    for (var item in data) {
+      String itemKey =
+          item.toString(); // Convert map to string to use as a key in Set
+      if (uniqueData.add(itemKey)) {
+        // Set.add returns true if item was added (i.e., it was not a duplicate)
+        uniqueItemList.add(item);
+      }
+    }
+
+    return uniqueItemList;
+  }
+
+  List<Map<String, dynamic>> _calculateRule_BC_A(
+      Set<String> allCustomers,
+      List<Map<String, String>> transactions,
+      Map<List<String>, int> itemCount) {
+    List<Map<String, dynamic>> data = [];
+
+    var totalTransactions = allCustomers.length;
+    // print(allCustomers.length);
+    // Calculate confidence for each rule based on the itemset counts
+    itemCount.forEach((itemset, frekuensi) {
+      // print(itemset);
+      Map<String, dynamic> rule = {};
+
+      var supportABC = frekuensi / totalTransactions;
+
+      // Confidence for AB => C
+      var countAB = transactions
+          .where((t) =>
+              t.values.contains(itemset[0]) && t.values.contains(itemset[1]))
+          .length;
+
+      var supportAB = countAB / totalTransactions;
+
+      // rule['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
+      //     supportABC / supportAB;
+
+      // 0 = A, B = 1, C = 2
+
+      // B,C = A
+      rule["Item1"] = itemset[1];
+      rule["Item2"] = itemset[2];
+      rule["Item3"] = itemset[0];
+      rule["Frek"] = frekuensi;
+      rule["Supp"] =
+          '${((frekuensi / totalTransactions) * 100).round()}%'; //format.format(myNumber);
+      rule["Conf"] = (supportABC / supportAB).toStringAsFixed(2);
+      rule["Liftratio"] = (supportABC /
+              (supportAB *
+                  ((int.parse(mapTabular[itemset[0]].toString())) /
+                      totalTransactions)))
+          .toStringAsFixed(2);
+      data.add(rule);
+    });
+
+    // hapus duplikat data sama
+    Set<String> uniqueData = {};
+    List<Map<String, dynamic>> uniqueItemList = [];
+    for (var item in data) {
+      String itemKey =
+          item.toString(); // Convert map to string to use as a key in Set
+      if (uniqueData.add(itemKey)) {
+        // Set.add returns true if item was added (i.e., it was not a duplicate)
+        uniqueItemList.add(item);
+      }
+    }
+
+    return uniqueItemList;
   }
 }

@@ -33,6 +33,7 @@ class TabularAprioriController extends GetxController {
     for (var transaction in transactions) {
       allItems.add(transaction[CacheManager.loadDataAtribut()![1]]);
     }
+    print(allItems);
 
     return allItems.toList();
   }
@@ -91,7 +92,7 @@ class TabularAprioriController extends GetxController {
       // menambahkan data pelanggan di awal index
       header.insert(0, CacheManager.loadDataAtribut()![0]);
 
-      print(dataAll);
+      // print(dataAll);
       saveDataTabular(dataAll);
 
       return dataAll.map((list) {

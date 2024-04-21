@@ -21,7 +21,7 @@ class ScaningAprioriController extends GetxController {
   @override
   void onInit() {
     jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK() ?? '1';
-    supportContoller.text = CacheManager.loadDataSupport() ?? '1%';
+    supportContoller.text = CacheManager.loadDataSupport() ?? '1';
     confidanceContoller.text = CacheManager.loadDataConfidenct() ?? '0.1';
     loadDataTabular();
     super.onInit();
@@ -43,6 +43,22 @@ class ScaningAprioriController extends GetxController {
     });
   }
 
+  void saveScaningDatasetBackup(List<Map<String, dynamic>> list) async {
+    Database db = await database.db;
+
+    String jsonString = jsonEncode(list);
+    await db.transaction((txn) async {
+      await txn.delete(TBLSCANING_BACKUP);
+      await txn.insert(
+        TBLSCANING_BACKUP,
+        {
+          'data_scanig': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    });
+  }
+
   void scaningDataset(BuildContext context) async {
     Database db = await database.db;
     final List<Map<String, dynamic>> data = await db.query(TBLDATAAPRIORI);
@@ -51,12 +67,16 @@ class ScaningAprioriController extends GetxController {
 
       Set<String> allTransaksi = {};
       Set<String> allItems = {};
+
       for (var transaction in maps) {
         allTransaksi.add(transaction[CacheManager.loadDataAtribut()![0]]);
         allItems.add(transaction[CacheManager.loadDataAtribut()![1]]);
       }
 
-      List<Set<String>> Itemsets =
+      // allItems.toList().sort();
+      // print(allItems);
+
+      List<Set<String>> itemSets =
           combine(allItems.toList(), int.parse(jumlahKContoller.text));
 
       // Itemsets.forEach(print);
@@ -64,13 +84,13 @@ class ScaningAprioriController extends GetxController {
       // print(resultTabular);
       switch (int.parse(jumlahKContoller.text)) {
         case 1:
-          itemset1(Itemsets, allTransaksi);
+          itemset1(itemSets, allTransaksi);
           break;
         case 2:
-          itemset2(Itemsets, allTransaksi);
+          itemset2(itemSets, allTransaksi);
           break;
         case 3:
-          itemset3(Itemsets, allTransaksi);
+          itemset3(itemSets, allTransaksi);
           break;
       }
       Navigator.pushNamed(context, Routes.TABELSCANINGAPRIORI);
@@ -120,10 +140,12 @@ class ScaningAprioriController extends GetxController {
 
     // print(data);
     saveScaningDataset(data);
+    saveScaningDatasetBackup(data);
   }
 
   void itemset3(List<Set<String>> Itemsets, Set<String> allTransaksi) {
     List<Map<String, dynamic>> data = [];
+
     for (var set in Itemsets) {
       List<String> items = set.toList();
       String item1 = items[0];

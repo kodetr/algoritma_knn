@@ -13,13 +13,14 @@ class TabelSupportConfidenceAprioriController extends GetxController {
   SQLHelper database = SQLHelper.instance;
 
   PlutoGridStateManager? stateManager;
-
   List<PlutoRow> rows = <PlutoRow>[].obs;
   var mapTabular = <String, int>{}.obs;
+  List<Map<String, String>> mapItemset2 = [];
 
   @override
   void onInit() {
     loadTabular();
+    loadItemset2();
     loadFrekuensi();
     super.onInit();
   }
@@ -81,6 +82,7 @@ class TabelSupportConfidenceAprioriController extends GetxController {
 
     if (dataList.isNotEmpty) {
       List<Map<String, dynamic>> data = [];
+
       data.clear();
       if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 1) {
         //! -----------------------------------------------------------------------
@@ -119,7 +121,7 @@ class TabelSupportConfidenceAprioriController extends GetxController {
           });
         });
 
-        print(itemCounts);
+        // print(itemCounts);
       } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 2) {
         //! -----------------------------------------------------------------------
         //! FREKUENSI 2
@@ -185,77 +187,18 @@ class TabelSupportConfidenceAprioriController extends GetxController {
         // print(itemCounts);
       } else if (int.parse(CacheManager.loadDataKNNJUMLAHK().toString()) == 3) {
         //! -----------------------------------------------------------------------
-        //! FREKUENSI 3
+        //! FREKUENSI & CONFIDEN 3
         //! -----------------------------------------------------------------------
-        Map<String, int> itemCounts = {};
-        // print(dataList);
-
         var itemCount = _countItemsets(dataMaps);
-        var ruleConfidences = _calculateRuleConfidences(dataMaps, itemCount);
-
-        // Display the confidence for each rule
-        ruleConfidences.forEach((rule, confidence) {
-          print('Rule: $rule, Confidence: ${confidence.toStringAsFixed(2)}');
-        });
-
-        for (var entry in dataList) {
-          String item1 = entry["Item1"]!;
-          String item2 = entry["Item2"]!;
-          String item3 = entry["Item3"]!;
-          String key =
-              "$item1,$item2,$item3"; // Membuat kunci unik untuk setiap kombinasi item
-
-          if (itemCounts.containsKey(key)) {
-            itemCounts[key] = itemCounts[key]! + 1;
-          } else {
-            itemCounts[key] = 1;
-          }
-        }
-
-        // print(itemCounts);
-
-        // itemCounts.forEach((item, frequency) {
-        //   List<dynamic> sp = item.split(',');
-        //   data.add({"Item1": sp[0], "Item2": sp[1], "Frek": frequency});
-        // });
-
-        //! -----------------------------------------------------------------------
-        //! SUPPORT & CONFIDENT 3
-        //! -----------------------------------------------------------------------
-
-        itemCounts.forEach((item, frequency) {
-          List<dynamic> sp = item.split(',');
-          dynamic suppFormat = ((frequency / allCustomers.length) * 100);
-          dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
-
-          dynamic supp = 0;
-          dynamic conf = 0;
-
-          if (suppFormat == suppFormat.toInt()) {
-            supp = suppFormat.toInt();
-          } else {
-            // Jika tidak, cetak dengan dua desimal
-            supp = suppFormat.toStringAsFixed(2);
-          }
-
-          if (confFormat == confFormat.toInt()) {
-            conf = confFormat.toInt();
-          } else {
-            // Jika tidak, cetak dengan dua desimal
-            conf = confFormat.toStringAsFixed(2);
-          }
-
-          data.add({
-            "Item1": sp[0],
-            "Item2": sp[1],
-            "Item3": sp[2],
-            "Frek": frequency,
-            "Supp": '$supp%',
-            "Conf": '$conf'
-          });
-        });
+        data = _calculateRuleConfidences(allCustomers, mapItemset2, itemCount);
+        print(itemCount);
+        print('--------------------');
+        print(data);
       }
 
+      data.sort((a, b) => b['Frek'].compareTo(a['Frek']));
+
+      // filter khusun supp dan conf
       var filter = data.where((item) {
         var supportValue =
             int.parse(item['Supp'].toString().replaceAll('%', ''));
@@ -298,62 +241,97 @@ class TabelSupportConfidenceAprioriController extends GetxController {
       List<Map<String, String>> transactions) {
     var itemsets = HashSet<List<String>>();
     for (var transaction in transactions) {
-      var items = [
+      // String data =
+      //     '${transaction['Item1']},${transaction['Item2']},${transaction['Item3']}';
+      List<String> items = [
         transaction['Item1']!,
         transaction['Item2']!,
         transaction['Item3']!,
       ];
-      items.sort();
+      // items.sort();
       itemsets.add(items);
     }
+    // print(itemsets);
 
     var itemCount = <List<String>, int>{};
+
     for (var itemset in itemsets) {
-      var count = transactions
-          .where((transaction) =>
-              transaction['Item1'] == itemset[0] &&
-              transaction['Item2'] == itemset[1] &&
-              transaction['Item3'] == itemset[2])
-          .length;
+      var itemSet = Set.from(itemset); // Mengubah itemset menjadi Set
+      var count = transactions.where((transaction) {
+        var transactionSet =
+            Set.from(transaction.values); // Mengubah transaction menjadi Set
+        return transactionSet.containsAll(
+            itemSet); // Memeriksa apakah transaction mengandung semua elemen dari itemSet
+      }).length;
+
       itemCount[itemset] = count;
     }
+    // print(itemCount);
 
     return itemCount;
   }
 
-  Map<String, double> _calculateRuleConfidences(
+  List<Map<String, dynamic>> _calculateRuleConfidences(
+      Set<String> allCustomers,
       List<Map<String, String>> transactions,
       Map<List<String>, int> itemCount) {
-    var totalTransactions = transactions.length;
-    var ruleConfidences = <String, double>{};
+    List<Map<String, dynamic>> data = [];
 
+    var totalTransactions = allCustomers.length;
+    // print(allCustomers.length);
     // Calculate confidence for each rule based on the itemset counts
-    itemCount.forEach((itemset, count) {
-      var supportABC = count / totalTransactions;
+    itemCount.forEach((itemset, frekuensi) {
+      // print(itemset);
+      Map<String, dynamic> ruleConfidences = {};
+
+      var supportABC = frekuensi / totalTransactions;
 
       // Confidence for AB => C
       var countAB = transactions
           .where((t) =>
               t.values.contains(itemset[0]) && t.values.contains(itemset[1]))
           .length;
+
       var supportAB = countAB / totalTransactions;
-      ruleConfidences['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
-          supportABC / supportAB;
+
+      // ruleConfidences['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
+      //     supportABC / supportAB;
+
+      ruleConfidences["Item1"] = itemset[0];
+      ruleConfidences["Item2"] = itemset[1];
+      ruleConfidences["Item3"] = itemset[2];
+      ruleConfidences["Frek"] = frekuensi;
+      ruleConfidences["Supp"] =
+          '${((frekuensi / totalTransactions) * 100).round()}%'; //format.format(myNumber);
+      ruleConfidences["Conf"] = (supportABC / supportAB).toStringAsFixed(2);
 
       // Add other rules similarly
       // Example for BC => A
-      var countBC = transactions
-          .where((t) =>
-              t.values.contains(itemset[1]) && t.values.contains(itemset[2]))
-          .length;
-      var supportBC = countBC / totalTransactions;
-      ruleConfidences['${itemset[1]}, ${itemset[2]} => ${itemset[0]}'] =
-          supportABC / supportBC;
+      // var countBC = transactions
+      //     .where((t) =>
+      //         t.values.contains(itemset[1]) && t.values.contains(itemset[2]))
+      //     .length;
+      // var supportBC = countBC / totalTransactions;
+      // ruleConfidences['${itemset[1]}, ${itemset[2]} => ${itemset[0]}'] =
+      //     supportABC / supportBC;
 
       // Continue similarly for AC => B, A => BC, B => CA, C => BA
+      data.add(ruleConfidences);
     });
 
-    return ruleConfidences;
+    // hapus duplikat data sama
+    Set<String> uniqueData = {};
+    List<Map<String, dynamic>> uniqueItemList = [];
+    for (var item in data) {
+      String itemKey =
+          item.toString(); // Convert map to string to use as a key in Set
+      if (uniqueData.add(itemKey)) {
+        // Set.add returns true if item was added (i.e., it was not a duplicate)
+        uniqueItemList.add(item);
+      }
+    }
+
+    return uniqueItemList;
   }
 
   Future<void> loadTabular() async {
@@ -404,6 +382,25 @@ class TabelSupportConfidenceAprioriController extends GetxController {
       }
 
       // print(mapTabular);
+    }
+  }
+
+  void loadItemset2() async {
+    Database db = await database.db;
+    final List<Map<String, dynamic>> maps = await db.query(TBLSCANING_BACKUP);
+    List<dynamic> dataList = jsonDecode(maps.first['data_scanig']);
+
+    for (var item in dataList) {
+      if (item is Map) {
+        Map<String, String> stringMap = item.map((key, value) {
+          // Ensure both key and value are strings
+          return MapEntry(key.toString(), value.toString());
+        });
+        mapItemset2.add(stringMap);
+      } else {
+        // Optionally handle or log non-map items
+        print('Item is not a Map: $item');
+      }
     }
   }
 }

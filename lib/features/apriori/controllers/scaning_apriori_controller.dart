@@ -15,6 +15,7 @@ class ScaningAprioriController extends GetxController {
   final jumlahKContoller = TextEditingController();
   final supportContoller = TextEditingController();
   final confidanceContoller = TextEditingController();
+  final confidanceTerbaikContoller = TextEditingController();
 
   Map<String, List<int>> resultTabular = {};
 
@@ -23,6 +24,8 @@ class ScaningAprioriController extends GetxController {
     jumlahKContoller.text = CacheManager.loadDataKNNJUMLAHK() ?? '1';
     supportContoller.text = CacheManager.loadDataSupport() ?? '1';
     confidanceContoller.text = CacheManager.loadDataConfidenct() ?? '0.1';
+    confidanceTerbaikContoller.text =
+        CacheManager.loadDataConfidenctTerbaik() ?? '0.9';
     loadDataTabular();
     super.onInit();
   }

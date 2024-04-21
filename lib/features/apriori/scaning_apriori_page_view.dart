@@ -152,6 +152,36 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
             const SizedBox(
               height: 15,
             ),
+            CustomFormField(
+              title: 'Confidence Terbaik',
+              filled: false,
+              inputType: TextInputType.number,
+              controller: controller.confidanceTerbaikContoller,
+              onValidator: (value) {
+                List<double> numbers = List.generate(2, (index) => index + 1);
+                if (value == null || value.isEmpty || numbers.contains(value)) {
+                  return 'Range Confidence antara 0.1 sampai 1.0 ';
+                }
+
+                return null;
+              },
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
+              child: RichText(
+                textAlign: TextAlign.justify,
+                text: TextSpan(
+                  text: 'Batas Confidance Rule Terbaik',
+                  style: TextStyle(fontSize: 14.0, color: greyColor),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 15,
+            ),
             CustomFillButton(
               title: 'RULES',
               color: purpleColor,
@@ -161,6 +191,8 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
                   CacheManager.saveSupport(controller.supportContoller.text);
                   CacheManager.saveConfidenct(
                       controller.confidanceContoller.text);
+                  CacheManager.saveConfidenctTerbaik(
+                      controller.confidanceTerbaikContoller.text);
 
                   if (controller.jumlahKContoller.text == '2') {
                     _showOptionDialogItemset2(context);

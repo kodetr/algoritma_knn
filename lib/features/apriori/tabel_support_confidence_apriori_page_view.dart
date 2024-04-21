@@ -1,4 +1,5 @@
 import 'package:algoritma_knn/features/apriori/controllers/tabel_support_confidence_apriori_controller.dart';
+import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';

@@ -1,4 +1,5 @@
 import 'package:algoritma_knn/features/apriori/controllers/tabel_rules_apriori_controller.dart';
+import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
@@ -43,6 +44,16 @@ class TabelRulesAprioriPage extends GetView<TabelRulesAprioriController> {
                       print(event);
                     },
                     onLoaded: (event) {},
+                    rowColorCallback: (rowColorContext) {
+                      var conf = rowColorContext.row.cells['Conf']?.value;
+
+                      if (double.parse(conf) ==
+                          double.parse(CacheManager.loadDataConfidenctTerbaik()
+                              .toString())) {
+                        return Colors.red.withOpacity(0.2);
+                      }
+                      return Colors.transparent;
+                    },
                   );
                 }
               } else {

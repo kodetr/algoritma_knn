@@ -92,6 +92,16 @@ class CacheManager {
     box.write(CacheManagerKey.CONFIDANCT.toString(), data);
   }
 
+  static String? loadDataConfidenctTerbaik() {
+    final box = GetStorage();
+    return box.read(CacheManagerKey.CONFIDANCTTERBAIK.toString());
+  }
+
+  static void saveConfidenctTerbaik(String data) {
+    final box = GetStorage();
+    box.write(CacheManagerKey.CONFIDANCTTERBAIK.toString(), data);
+  }
+
   static String? loadDataKomposisi() {
     final box = GetStorage();
     return box.read(CacheManagerKey.KOMPOSISI.toString());
@@ -157,4 +167,5 @@ enum CacheManagerKey {
   SUPPORT,
   CONFIDANCT,
   ITEMSET,
+  CONFIDANCTTERBAIK,
 }

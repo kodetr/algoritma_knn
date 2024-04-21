@@ -223,6 +223,14 @@ class TabelRulesAprioriController extends GetxController {
           data = _calculateRule_AB_C(allCustomers, mapItemset2, itemCount);
         } else if (CacheManager.loadItemSet() == 'BC_A') {
           data = _calculateRule_BC_A(allCustomers, mapItemset2, itemCount);
+        } else if (CacheManager.loadItemSet() == 'AC_B') {
+          data = _calculateRule_AC_B(allCustomers, mapItemset2, itemCount);
+        } else if (CacheManager.loadItemSet() == 'A_BC') {
+          data = _calculateRule_A_BC(allCustomers, mapItemset2, itemCount);
+        } else if (CacheManager.loadItemSet() == 'B_CA') {
+          data = _calculateRule_B_CA(allCustomers, mapItemset2, itemCount);
+        } else if (CacheManager.loadItemSet() == 'C_BA') {
+          data = _calculateRule_C_BA(allCustomers, mapItemset2, itemCount);
         }
 
         // print(itemCount);
@@ -400,6 +408,9 @@ class TabelRulesAprioriController extends GetxController {
       // rule['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
       //     supportABC / supportAB;
 
+      // 0 = A, B = 1, C = 2
+
+      // A,B = C
       rule["Item1"] = itemset[0];
       rule["Item2"] = itemset[1];
       rule["Item3"] = itemset[2];
@@ -446,10 +457,10 @@ class TabelRulesAprioriController extends GetxController {
 
       var supportABC = frekuensi / totalTransactions;
 
-      // Confidence for AB => C
+      // Confidence for  B,C = A
       var countAB = transactions
           .where((t) =>
-              t.values.contains(itemset[0]) && t.values.contains(itemset[1]))
+              t.values.contains(itemset[1]) && t.values.contains(itemset[2]))
           .length;
 
       var supportAB = countAB / totalTransactions;
@@ -470,6 +481,251 @@ class TabelRulesAprioriController extends GetxController {
       rule["Liftratio"] = (supportABC /
               (supportAB *
                   ((int.parse(mapTabular[itemset[0]].toString())) /
+                      totalTransactions)))
+          .toStringAsFixed(2);
+      data.add(rule);
+    });
+
+    // hapus duplikat data sama
+    Set<String> uniqueData = {};
+    List<Map<String, dynamic>> uniqueItemList = [];
+    for (var item in data) {
+      String itemKey =
+          item.toString(); // Convert map to string to use as a key in Set
+      if (uniqueData.add(itemKey)) {
+        // Set.add returns true if item was added (i.e., it was not a duplicate)
+        uniqueItemList.add(item);
+      }
+    }
+
+    return uniqueItemList;
+  }
+
+  List<Map<String, dynamic>> _calculateRule_AC_B(
+      Set<String> allCustomers,
+      List<Map<String, String>> transactions,
+      Map<List<String>, int> itemCount) {
+    List<Map<String, dynamic>> data = [];
+
+    var totalTransactions = allCustomers.length;
+    // print(allCustomers.length);
+    // Calculate confidence for each rule based on the itemset counts
+    itemCount.forEach((itemset, frekuensi) {
+      // print(itemset);
+      Map<String, dynamic> rule = {};
+
+      var supportABC = frekuensi / totalTransactions;
+
+      // Confidence for AC => B
+      var countAB = transactions
+          .where((t) =>
+              t.values.contains(itemset[0]) && t.values.contains(itemset[2]))
+          .length;
+
+      var supportAB = countAB / totalTransactions;
+
+      // rule['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
+      //     supportABC / supportAB;
+
+      // 0 = A, B = 1, C = 2
+
+      // A,C = B
+      rule["Item1"] = itemset[0];
+      rule["Item2"] = itemset[2];
+      rule["Item3"] = itemset[1];
+      rule["Frek"] = frekuensi;
+      rule["Supp"] =
+          '${((frekuensi / totalTransactions) * 100).round()}%'; //format.format(myNumber);
+      rule["Conf"] = (supportABC / supportAB).toStringAsFixed(2);
+      rule["Liftratio"] = (supportABC /
+              (supportAB *
+                  ((int.parse(mapTabular[itemset[1]].toString())) /
+                      totalTransactions)))
+          .toStringAsFixed(2);
+      data.add(rule);
+    });
+
+    // hapus duplikat data sama
+    Set<String> uniqueData = {};
+    List<Map<String, dynamic>> uniqueItemList = [];
+    for (var item in data) {
+      String itemKey =
+          item.toString(); // Convert map to string to use as a key in Set
+      if (uniqueData.add(itemKey)) {
+        // Set.add returns true if item was added (i.e., it was not a duplicate)
+        uniqueItemList.add(item);
+      }
+    }
+
+    return uniqueItemList;
+  }
+
+  List<Map<String, dynamic>> _calculateRule_A_BC(
+      Set<String> allCustomers,
+      List<Map<String, String>> transactions,
+      Map<List<String>, int> itemCount) {
+    List<Map<String, dynamic>> data = [];
+
+    var totalTransactions = allCustomers.length;
+    // print(allCustomers.length);
+    // Calculate confidence for each rule based on the itemset counts
+    itemCount.forEach((itemset, frekuensi) {
+      // print(itemset);
+      Map<String, dynamic> rule = {};
+
+      var supportABC = frekuensi / totalTransactions;
+
+      // Confidence for AC => B
+      var countAB = transactions
+          .where((t) =>
+              t.values.contains(itemset[0]) && t.values.contains(itemset[2]))
+          .length;
+
+      var supportAB = countAB / totalTransactions;
+
+      // rule['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
+      //     supportABC / supportAB;
+
+      // 0 = A, B = 1, C = 2
+
+      // A => B,C
+      rule["Item1"] = itemset[0];
+      rule["Item2"] = itemset[1];
+      rule["Item3"] = itemset[2];
+      rule["Frek"] = frekuensi;
+      rule["Supp"] =
+          '${((frekuensi / totalTransactions) * 100).round()}%'; //format.format(myNumber);
+      rule["Conf"] = (supportABC /
+              ((int.parse(mapTabular[itemset[0]].toString())) /
+                  totalTransactions))
+          .toStringAsFixed(2);
+      rule["Liftratio"] = (supportABC /
+              (supportAB *
+                  ((int.parse(mapTabular[itemset[0]].toString())) /
+                      totalTransactions)))
+          .toStringAsFixed(2);
+      data.add(rule);
+    });
+
+    // hapus duplikat data sama
+    Set<String> uniqueData = {};
+    List<Map<String, dynamic>> uniqueItemList = [];
+    for (var item in data) {
+      String itemKey =
+          item.toString(); // Convert map to string to use as a key in Set
+      if (uniqueData.add(itemKey)) {
+        // Set.add returns true if item was added (i.e., it was not a duplicate)
+        uniqueItemList.add(item);
+      }
+    }
+
+    return uniqueItemList;
+  }
+
+  List<Map<String, dynamic>> _calculateRule_B_CA(
+      Set<String> allCustomers,
+      List<Map<String, String>> transactions,
+      Map<List<String>, int> itemCount) {
+    List<Map<String, dynamic>> data = [];
+
+    var totalTransactions = allCustomers.length;
+    // print(allCustomers.length);
+    // Calculate confidence for each rule based on the itemset counts
+    itemCount.forEach((itemset, frekuensi) {
+      // print(itemset);
+      Map<String, dynamic> rule = {};
+
+      var supportABC = frekuensi / totalTransactions;
+
+      // Confidence for B => C,A
+      var countAB = transactions
+          .where((t) =>
+              t.values.contains(itemset[2]) && t.values.contains(itemset[0]))
+          .length;
+
+      var supportAB = countAB / totalTransactions;
+
+      // rule['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
+      //     supportABC / supportAB;
+
+      // 0 = A, B = 1, C = 2
+
+      // B => C,A
+      rule["Item1"] = itemset[1];
+      rule["Item2"] = itemset[2];
+      rule["Item3"] = itemset[0];
+      rule["Frek"] = frekuensi;
+      rule["Supp"] =
+          '${((frekuensi / totalTransactions) * 100).round()}%'; //format.format(myNumber);
+      rule["Conf"] = (supportABC /
+              ((int.parse(mapTabular[itemset[1]].toString())) /
+                  totalTransactions))
+          .toStringAsFixed(2);
+      rule["Liftratio"] = (supportABC /
+              (supportAB *
+                  ((int.parse(mapTabular[itemset[1]].toString())) /
+                      totalTransactions)))
+          .toStringAsFixed(2);
+      data.add(rule);
+    });
+
+    // hapus duplikat data sama
+    Set<String> uniqueData = {};
+    List<Map<String, dynamic>> uniqueItemList = [];
+    for (var item in data) {
+      String itemKey =
+          item.toString(); // Convert map to string to use as a key in Set
+      if (uniqueData.add(itemKey)) {
+        // Set.add returns true if item was added (i.e., it was not a duplicate)
+        uniqueItemList.add(item);
+      }
+    }
+
+    return uniqueItemList;
+  }
+
+  List<Map<String, dynamic>> _calculateRule_C_BA(
+      Set<String> allCustomers,
+      List<Map<String, String>> transactions,
+      Map<List<String>, int> itemCount) {
+    List<Map<String, dynamic>> data = [];
+
+    var totalTransactions = allCustomers.length;
+    // print(allCustomers.length);
+    // Calculate confidence for each rule based on the itemset counts
+    itemCount.forEach((itemset, frekuensi) {
+      // print(itemset);
+      Map<String, dynamic> rule = {};
+
+      var supportABC = frekuensi / totalTransactions;
+
+      // Confidence for C => B,A
+      var countAB = transactions
+          .where((t) =>
+              t.values.contains(itemset[1]) && t.values.contains(itemset[0]))
+          .length;
+
+      var supportAB = countAB / totalTransactions;
+
+      // rule['${itemset[0]}, ${itemset[1]} => ${itemset[2]}'] =
+      //     supportABC / supportAB;
+
+      // 0 = A, B = 1, C = 2
+
+      // C => B,A
+      rule["Item1"] = itemset[2];
+      rule["Item2"] = itemset[1];
+      rule["Item3"] = itemset[0];
+      rule["Frek"] = frekuensi;
+      rule["Supp"] =
+          '${((frekuensi / totalTransactions) * 100).round()}%'; //format.format(myNumber);
+      rule["Conf"] = (supportABC /
+              ((int.parse(mapTabular[itemset[2]].toString())) /
+                  totalTransactions))
+          .toStringAsFixed(2);
+      rule["Liftratio"] = (supportABC /
+              (supportAB *
+                  ((int.parse(mapTabular[itemset[2]].toString())) /
                       totalTransactions)))
           .toStringAsFixed(2);
       data.add(rule);

@@ -423,7 +423,14 @@ class TabelRulesAprioriController extends GetxController {
                   ((int.parse(mapTabular[itemset[2]].toString())) /
                       totalTransactions)))
           .toStringAsFixed(2);
-
+      // print(rule["Supp"]);
+      // print(rule["Conf"]);
+      // print(supportAB);
+      // print(mapTabular[itemset[2]].toString());
+      // print(supportAB *
+      //     ((int.parse(mapTabular[itemset[2]].toString())) / totalTransactions));
+      // print(rule["Liftratio"]);
+      // print('-------------');
       data.add(rule);
     });
 

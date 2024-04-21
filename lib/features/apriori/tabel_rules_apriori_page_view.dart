@@ -45,13 +45,27 @@ class TabelRulesAprioriPage extends GetView<TabelRulesAprioriController> {
                     },
                     onLoaded: (event) {},
                     rowColorCallback: (rowColorContext) {
-                      var conf = rowColorContext.row.cells['Conf']?.value;
+                      var confStr = rowColorContext.row.cells['Conf']?.value;
+                      if (confStr != null) {
+                        double conf = double.tryParse(confStr) ?? 0.0;
+                        double bestConf = double.tryParse(
+                                CacheManager.loadDataConfidenctTerbaik()
+                                    .toString()) ??
+                            0.0;
+                        double tolerance =
+                            0.05; // Toleransi yang Anda tentukan, misal 5%
 
-                      if (double.parse(conf) ==
-                          double.parse(CacheManager.loadDataConfidenctTerbaik()
-                              .toString())) {
-                        return Colors.red.withOpacity(0.2);
+                        if ((conf - tolerance <= bestConf) &&
+                            (conf + tolerance >= bestConf)) {
+                          return Colors.red.withOpacity(0.2);
+                        }
                       }
+
+                      // if (double.parse(conf) ==
+                      //     double.parse(CacheManager.loadDataConfidenctTerbaik()
+                      //         .toString())) {
+                      //   return Colors.red.withOpacity(0.2);
+                      // }
                       return Colors.transparent;
                     },
                   );

@@ -108,7 +108,7 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
                 textAlign: TextAlign.justify,
                 text: TextSpan(
                   text:
-                      'Rentan suport antara 1% sampai 100%, inputkan dalam bentuk bilangan bulat dan tanpa menggunakan %',
+                      'Range suport antara 1% sampai 100%, inputkan dalam bentuk bilangan bulat dan tanpa menggunakan simbol %',
                   style: TextStyle(fontSize: 14.0, color: greyColor),
                 ),
               ),
@@ -124,7 +124,7 @@ class ScaningAprioriPage extends GetView<ScaningAprioriController> {
               onValidator: (value) {
                 List<double> numbers = List.generate(2, (index) => index + 1);
                 if (value == null || value.isEmpty || numbers.contains(value)) {
-                  return 'Rentan Confidence antara 0.1 sampai 1.0 ';
+                  return 'Range Confidence antara 0.1 sampai 1.0 ';
                 }
 
                 return null;

@@ -159,8 +159,8 @@ class TabelRulesAprioriController extends GetxController {
 
           dynamic suppFormat = ((frequency / allCustomers.length) * 100);
           dynamic confFormat = ((frequency / mapTabular[sp[0]]!));
-          dynamic liftratioFormat =
-              suppFormat / (mapTabular[sp[0]]! * mapTabular[sp[1]]!);
+          dynamic liftratioFormat = confFormat /
+              (int.parse(mapTabular[sp[1]].toString()) / allCustomers.length);
           dynamic supp = 0;
           dynamic conf = 0;
           dynamic litratio = 0;
@@ -412,6 +412,7 @@ class TabelRulesAprioriController extends GetxController {
                   ((int.parse(mapTabular[itemset[2]].toString())) /
                       totalTransactions)))
           .toStringAsFixed(2);
+
       data.add(rule);
     });
 

@@ -79,27 +79,6 @@ class TrainingNaiveBayesController extends GetxController {
         .toList();
   }
 
-  // List<PlutoColumn> getColumnsClassValue(List<String> columnNames) {
-  //   return columnNames
-  //       .map(
-  //         (name) => PlutoColumn(
-  //           title: 'Value $name',
-  //           field: 'value_$name',
-  //           type: PlutoColumnType.text(),
-  //         ),
-  //       )
-  //       .toList();
-  // }
-
-  // List<PlutoRow> createRowsFromData(List<Map<String, dynamic>> data) {
-  //   return data.map((rowData) {
-  //     final cells = rowData.map((key, value) {
-  //       return MapEntry(key, PlutoCell(value: value));
-  //     });
-  //     return PlutoRow(cells: cells);
-  //   }).toList();
-  // }
-
   List<PlutoRow> getRowsFromData() {
     if (jsonTraining.value.isNotEmpty) {
       List<Map<String, dynamic>> data = [];

@@ -32,7 +32,7 @@ abstract class Routes {
       _Paths.TABELSUPPORTCONFIDENCEAPRIORI;
   static const TABELRULSAPRIORI = _Paths.TABELRULSAPRIORI;
   static const TRAININGNAIVEBAYES = _Paths.TRAININGNAIVEBAYES;
-  static const ITEMPREDIKSINAIVEBAYES = _Paths.ITEMPREDIKSINAIVEBAYES;
+  static const ITEMKLASIFIKASINAIVEBAYES = _Paths.ITEMKLASIFIKASINAIVEBAYES;
 
   static const TENTANG = _Paths.TENTANG;
   static const WEBPAGE = _Paths.WEBPAGE;
@@ -70,7 +70,7 @@ abstract class _Paths {
       '/tabel-support-confidence-apriori';
   static const TABELRULSAPRIORI = '/tabel-rules-apriori';
   static const TRAININGNAIVEBAYES = '/training-naive-bayes';
-  static const ITEMPREDIKSINAIVEBAYES = '/prediksi-naive-bayes';
+  static const ITEMKLASIFIKASINAIVEBAYES = '/klasifikasi-naive-bayes';
 
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';

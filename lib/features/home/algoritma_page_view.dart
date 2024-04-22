@@ -549,8 +549,8 @@ class MenuNaiveBayesDialog extends GetView<AlgoritmaController> {
                               SimpleDialogOption(
                                 child: const Text('Klasifikasi'),
                                 onPressed: () async {
-                                  Navigator.pushNamed(
-                                      context, Routes.ITEMPREDIKSINAIVEBAYES);
+                                  Navigator.pushNamed(context,
+                                      Routes.ITEMKLASIFIKASINAIVEBAYES);
                                   // CacheManager.removeTestingItem();
                                 },
                               ),

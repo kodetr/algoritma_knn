@@ -1,21 +1,18 @@
-import 'package:algoritma_knn/features/naive_bayes/controllers/item_prediksi_naive_bayes_controller.dart';
-import 'package:algoritma_knn/shared/snackbar.dart';
+import 'package:algoritma_knn/features/naive_bayes/controllers/item_klasifikasi_naive_bayes_controller.dart';
 import 'package:algoritma_knn/shared/theme.dart';
-import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/widgets/buttons.dart';
-import 'package:algoritma_knn/widgets/forms.dart';
 import 'package:algoritma_knn/widgets/menu_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 
-class ItemPrediksiNaiveBayesPage
-    extends GetView<ItemPrediksiNaiveBayesController> {
+class ItemKlasifikasiNaiveBayesPage
+    extends GetView<ItemKlasifikasiNaiveBayesController> {
   final searchController = TextEditingController(text: '');
 
   // NotepadModel? selectedNotepads;
 
-  ItemPrediksiNaiveBayesPage({super.key});
+  ItemKlasifikasiNaiveBayesPage({super.key});
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
@@ -159,8 +156,8 @@ class ItemPrediksiNaiveBayesPage
                         MenuItem(
                           height: 100,
                           width: 100,
-                          iconWidth: 33,
-                          iconUrl: 'assets/training.png',
+                          iconWidth: 50,
+                          iconUrl: 'assets/probabilitas.png',
                           title: 'Class',
                           onTap: () {
                             // controller.saveNorTraining(context);
@@ -169,8 +166,8 @@ class ItemPrediksiNaiveBayesPage
                         MenuItem(
                           height: 100,
                           width: 100,
-                          iconWidth: 40,
-                          iconUrl: 'assets/testing.png',
+                          iconWidth: 50,
+                          iconUrl: 'assets/probabilitas.png',
                           title: 'Atribut',
                           onTap: () {
                             // controller.saveNorTesting(context);

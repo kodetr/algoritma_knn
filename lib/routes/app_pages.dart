@@ -42,9 +42,9 @@ import 'package:algoritma_knn/features/knn/testing_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_normalisasi_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_page_view.dart';
 import 'package:algoritma_knn/features/home/algoritma_page_view.dart';
-import 'package:algoritma_knn/features/naive_bayes/bindings/item_prediksi_naive_bayes_binding.dart';
+import 'package:algoritma_knn/features/naive_bayes/bindings/item_klasifikasi_naive_bayes_binding.dart';
 import 'package:algoritma_knn/features/naive_bayes/bindings/training_naive_bayes_binding.dart';
-import 'package:algoritma_knn/features/naive_bayes/item_prediksi_naive_bayes_page_view.dart';
+import 'package:algoritma_knn/features/naive_bayes/item_klasifikasi_naive_bayes_page_view.dart';
 import 'package:algoritma_knn/features/naive_bayes/training_naive_bayes_page_view.dart';
 import 'package:algoritma_knn/features/settingdata/atribut_page.dart';
 import 'package:algoritma_knn/features/settingdata/class_page.dart';
@@ -198,9 +198,9 @@ class AppPages {
       binding: TrainingNaiveBayesBinding(),
     ),
     GetPage(
-      name: _Paths.ITEMPREDIKSINAIVEBAYES,
-      page: () => ItemPrediksiNaiveBayesPage(),
-      binding: ItemPrediksiNaiveBayesBinding(),
+      name: _Paths.ITEMKLASIFIKASINAIVEBAYES,
+      page: () => ItemKlasifikasiNaiveBayesPage(),
+      binding: ItemKlasifikasiNaiveBayesBinding(),
     ),
   ];
 }

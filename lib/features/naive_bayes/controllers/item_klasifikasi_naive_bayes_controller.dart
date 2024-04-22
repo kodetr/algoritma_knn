@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:algoritma_knn/features/naive_bayes/models/model_class.dart';
 import 'package:algoritma_knn/helper/sql_helper.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
 import 'package:algoritma_knn/shared/snackbar.dart';
@@ -106,24 +107,47 @@ class ItemKlasifikasiNaiveBayesController extends GetxController {
     //! proses belum selesai
     List<Map<String, dynamic>> data = await readDataTraining();
 
-    print(data);
+    Map<String, int> classCount = {};
+
+    for (var item in data) {
+      String classValue = item['class'];
+      classCount[classValue] = (classCount[classValue] ?? 0) + 1;
+    }
+
+    List<ModelClass> probalitasClass = [];
+
+    // kelas | jumlah | prob_class
+    //  ya       4       0.4
+
+    classCount.forEach((key, value) {
+      // print('$key: $value');
+
+      ModelClass mo = ModelClass(
+        labelClass: key,
+        jumlah: value,
+        prob_class: value / data.length,
+      );
+
+      probalitasClass.add(mo);
+    });
+    print(jsonEncode(probalitasClass.toList()));
 
     // proses save database
-    // String jsonString = jsonEncode('');
-    // Database db = await database.db;
-    // await db.transaction((txn) async {
-    //   await txn.delete(TBLPROBABILITASCLASS);
-    //   await txn.insert(
-    //     TBLPROBABILITASCLASS,
-    //     {
-    //       'data_class': jsonString,
-    //     },
-    //     conflictAlgorithm: ConflictAlgorithm.replace,
-    //   );
+    String jsonString = jsonEncode(probalitasClass.toList());
+    Database db = await database.db;
+    await db.transaction((txn) async {
+      await txn.delete(TBLPROBABILITASCLASS);
+      await txn.insert(
+        TBLPROBABILITASCLASS,
+        {
+          'data_class': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
 
-    //   CustomSnackBar.showToast(context, "Proses selesai");
-    //   Navigator.pushNamed(context, Routes.PROBABILITASCLASS);
-    // });
+      CustomSnackBar.showToast(context, "Proses selesai");
+      Navigator.pushNamed(context, Routes.PROBABILITASCLASS);
+    });
   }
 
   void saveProbabilitasAtribut(BuildContext context) async {

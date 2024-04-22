@@ -18,8 +18,7 @@ class ProbabilitasClassPage extends GetView<ProbabilitasClassController> {
       body: Container(
           padding: const EdgeInsets.all(10),
           child: FutureBuilder(
-            future:
-                Future.wait([controller.getDBLabel(), controller.getDBClass()]),
+            future: Future.wait([controller.getDBProbabilitasClass()]),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const CircularProgressIndicator();
@@ -30,26 +29,12 @@ class ProbabilitasClassPage extends GetView<ProbabilitasClassController> {
                   return const Center(child: Text('Tidak ada data'));
                 } else {
                   final columnVar = snapshot.data![0];
-                  final columnClassList = snapshot.data![1];
 
                   List<PlutoColumn> columnsAll = [];
                   List<PlutoColumn> columnsLabels =
                       controller.getColumnsLabels(columnVar);
-                  List<PlutoColumn> columnsClass = [
-                    PlutoColumn(
-                      title: 'Class',
-                      field: 'class',
-                      type: PlutoColumnType.select(columnClassList),
-                    ),
-                    // PlutoColumn(
-                    //   title: 'CLASS VALUE',
-                    //   field: 'class_value',
-                    //   type: PlutoColumnType.number(),
-                    // ),
-                  ];
 
                   columnsAll.addAll(columnsLabels);
-                  columnsAll.addAll(columnsClass);
 
                   return PlutoGrid(
                       columns: columnsAll,

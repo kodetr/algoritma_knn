@@ -21,24 +21,17 @@ class ProbabilitasClassController extends GetxController {
     super.onInit();
   }
 
-  Future<List<String>> getDBLabel() async {
+  Future<List<String>> getDBProbabilitasClass() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> data = await db.query(TBLVAR);
+    final List<Map<String, dynamic>> data =
+        await db.query(TBLPROBABILITASCLASS);
 
-    final List<String> columnNames =
-        data.map((row) => row['label_var'].toString()).toList();
+    List<Map<String, dynamic>> decodedData =
+        List<Map<String, dynamic>>.from(jsonDecode(data.first['data_class']));
 
-    // await db.close();
-    return columnNames;
-  }
+    List<String> keyColum = decodedData.first.keys.toList();
 
-  Future<List<String>> getDBClass() async {
-    Database db = await database.db;
-    final List<Map<String, dynamic>> data = await db.query(TBLCLASS);
-
-    final List<String> columnNames =
-        data.map((row) => row['label_class'].toString()).toList();
-    return columnNames;
+    return keyColum;
   }
 
   List<PlutoColumn> getColumnsLabels(List<String> columnNames) {
@@ -52,27 +45,6 @@ class ProbabilitasClassController extends GetxController {
         )
         .toList();
   }
-
-  // List<PlutoColumn> getColumnsClassValue(List<String> columnNames) {
-  //   return columnNames
-  //       .map(
-  //         (name) => PlutoColumn(
-  //           title: 'Value $name',
-  //           field: 'value_$name',
-  //           type: PlutoColumnType.text(),
-  //         ),
-  //       )
-  //       .toList();
-  // }
-
-  // List<PlutoRow> createRowsFromData(List<Map<String, dynamic>> data) {
-  //   return data.map((rowData) {
-  //     final cells = rowData.map((key, value) {
-  //       return MapEntry(key, PlutoCell(value: value));
-  //     });
-  //     return PlutoRow(cells: cells);
-  //   }).toList();
-  // }
 
   List<PlutoRow> getRowsFromData() {
     if (jsonTraning.value.isNotEmpty) {

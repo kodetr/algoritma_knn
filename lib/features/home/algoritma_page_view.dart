@@ -11,8 +11,6 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 class AlgoritmaPage extends GetView<AlgoritmaController> {
   final searchController = TextEditingController(text: '');
 
-  // NotepadModel? selectedNotepads;
-
   AlgoritmaPage({super.key});
 
   @override
@@ -22,15 +20,13 @@ class AlgoritmaPage extends GetView<AlgoritmaController> {
         title: const Text(
           'ALGORITMA',
         ),
+        leading: IconButton(
+          icon: const Icon(Icons.help),
+          onPressed: () {
+            Navigator.pushNamed(context, Routes.TENTANG);
+          },
+        ),
         actions: [
-          IconButton(
-            onPressed: () {
-              Navigator.pushNamed(context, Routes.TENTANG);
-            },
-            color: whiteColor,
-            icon: const Icon(Icons.help),
-            iconSize: 25,
-          ),
           IconButton(
             onPressed: () {
               showDialog(

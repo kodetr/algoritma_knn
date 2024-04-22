@@ -171,9 +171,9 @@ class ItemKlasifikasiNaiveBayesPage
                           iconUrl: 'assets/probabilitas.png',
                           title: 'Atribut',
                           onTap: () {
-                            // controller.saveProbabilitasAtribut(context);
-                            CustomSnackBar.showToast(
-                                context, "Masih dalam pengembangan");
+                            controller.saveProbabilitasAtribut(context);
+                            // CustomSnackBar.showToast(
+                            //     context, "Masih dalam pengembangan");
                           },
                         ),
                       ],

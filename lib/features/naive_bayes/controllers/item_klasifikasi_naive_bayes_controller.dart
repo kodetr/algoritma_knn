@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:algoritma_knn/features/naive_bayes/models/model_atribut.dart';
 import 'package:algoritma_knn/features/naive_bayes/models/model_class.dart';
 import 'package:algoritma_knn/helper/sql_helper.dart';
 import 'package:algoritma_knn/routes/app_pages.dart';
@@ -104,7 +105,6 @@ class ItemKlasifikasiNaiveBayesController extends GetxController {
   }
 
   void saveProbabilitasClass(BuildContext context) async {
-    //! proses belum selesai
     List<Map<String, dynamic>> data = await readDataTraining();
 
     Map<String, int> classCount = {};
@@ -151,7 +151,19 @@ class ItemKlasifikasiNaiveBayesController extends GetxController {
   }
 
   void saveProbabilitasAtribut(BuildContext context) async {
-    //! proses belum selesai
+    List<Map<String, dynamic>> data = await readDataTraining();
+
+    List<ModelAtribut> proAtribut = [];
+
+    for (var item in data) {
+      item.forEach((key, value) {
+        proAtribut.add(ModelAtribut(
+          atribut: key,
+          subset: value,
+          probAtribut: [],
+        ));
+      });
+    }
 
     // // proses save database
     // String jsonString = jsonEncode('');
@@ -166,7 +178,7 @@ class ItemKlasifikasiNaiveBayesController extends GetxController {
     //     conflictAlgorithm: ConflictAlgorithm.replace,
     //   );
 
-    //   CustomSnackBar.showToast(context, "Proses selesai");
+    CustomSnackBar.showToast(context, "Masih dalam pengembangan");
     //   // Navigator.pushNamed(context, Routes.PROBABILITASATRIBUT);
     // });
   }

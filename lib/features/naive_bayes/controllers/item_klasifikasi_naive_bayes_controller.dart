@@ -1,7 +1,10 @@
 import 'dart:convert';
 import 'package:algoritma_knn/helper/sql_helper.dart';
+import 'package:algoritma_knn/routes/app_pages.dart';
+import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/until/cache_manager.dart';
 import 'package:algoritma_knn/until/constanta.dart';
+import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:pluto_grid/pluto_grid.dart';
 import 'package:sqflite/sqflite.dart';
@@ -115,5 +118,47 @@ class ItemKlasifikasiNaiveBayesController extends GetxController {
     } else {
       return [];
     }
+  }
+
+  void saveProbabilitasClass(BuildContext context) async {
+    //! proses belum selesai
+
+    // proses save database
+    String jsonString = jsonEncode('');
+    Database db = await database.db;
+    await db.transaction((txn) async {
+      await txn.delete(TBLPROBABILITASCLASS);
+      await txn.insert(
+        TBLPROBABILITASCLASS,
+        {
+          'data_class': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+
+      CustomSnackBar.showToast(context, "Proses selesai");
+      Navigator.pushNamed(context, Routes.PROBABILITASCLASS);
+    });
+  }
+
+  void saveProbabilitasAtribut(BuildContext context) async {
+    //! proses belum selesai
+
+    // proses save database
+    String jsonString = jsonEncode('');
+    Database db = await database.db;
+    await db.transaction((txn) async {
+      await txn.delete(TBLPROBABILITASATTRIBUT);
+      await txn.insert(
+        TBLPROBABILITASATTRIBUT,
+        {
+          'data_atribut': jsonString,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+
+      CustomSnackBar.showToast(context, "Proses selesai");
+      // Navigator.pushNamed(context, Routes.PROBABILITASATRIBUT);
+    });
   }
 }

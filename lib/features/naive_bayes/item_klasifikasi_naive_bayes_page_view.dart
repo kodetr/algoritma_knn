@@ -160,7 +160,7 @@ class ItemKlasifikasiNaiveBayesPage
                           iconUrl: 'assets/probabilitas.png',
                           title: 'Class',
                           onTap: () {
-                            // controller.saveNorTraining(context);
+                            controller.saveProbabilitasClass(context);
                           },
                         ),
                         MenuItem(
@@ -170,7 +170,7 @@ class ItemKlasifikasiNaiveBayesPage
                           iconUrl: 'assets/probabilitas.png',
                           title: 'Atribut',
                           onTap: () {
-                            // controller.saveNorTesting(context);
+                            controller.saveProbabilitasAtribut(context);
                           },
                         ),
                       ],

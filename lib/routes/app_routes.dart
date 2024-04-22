@@ -33,6 +33,7 @@ abstract class Routes {
   static const TABELRULSAPRIORI = _Paths.TABELRULSAPRIORI;
   static const TRAININGNAIVEBAYES = _Paths.TRAININGNAIVEBAYES;
   static const ITEMKLASIFIKASINAIVEBAYES = _Paths.ITEMKLASIFIKASINAIVEBAYES;
+  static const PROBABILITASCLASS = _Paths.PROBABILITASCLASS;
 
   static const TENTANG = _Paths.TENTANG;
   static const WEBPAGE = _Paths.WEBPAGE;
@@ -71,6 +72,7 @@ abstract class _Paths {
   static const TABELRULSAPRIORI = '/tabel-rules-apriori';
   static const TRAININGNAIVEBAYES = '/training-naive-bayes';
   static const ITEMKLASIFIKASINAIVEBAYES = '/klasifikasi-naive-bayes';
+  static const PROBABILITASCLASS = '/probabilitas-class-naive-bayes';
 
   static const TENTANG = '/tentang';
   static const WEBPAGE = '/web-page';

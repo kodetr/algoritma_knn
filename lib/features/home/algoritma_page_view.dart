@@ -95,7 +95,15 @@ class AlgoritmaPage extends GetView<AlgoritmaController> {
                 widgetImage: const AssetImage('assets/naive_bayes.png'),
                 name: 'Naive Bayes',
                 onTap: () {
-                  CustomSnackBar.showToast(context, "Masih dalam pengembangan");
+                  if (CacheManager.loadDataClass() != null &&
+                      CacheManager.loadDataVariabel() != null &&
+                      CacheManager.loadDataTitle() != null) {
+                    showDialog(
+                        context: context,
+                        builder: (context) => const MenuNaiveBayesDialog());
+                  } else {
+                    CustomSnackBar.showToast(context, "Setting terlebih dulu");
+                  }
                 },
               ),
               ResultItemForm(
@@ -144,12 +152,12 @@ class SettingDialog extends StatelessWidget {
               Text(
                 'Project',
                 style: blackTextStyle.copyWith(
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: semiBold,
                 ),
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               Wrap(
                 spacing: 29,
@@ -168,14 +176,14 @@ class SettingDialog extends StatelessWidget {
                 height: 30,
               ),
               Text(
-                'K-NN & K-Means',
+                'K-NN  |  K-Means  |  Naive Bayes',
                 style: blackTextStyle.copyWith(
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: semiBold,
                 ),
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               Wrap(
                 spacing: 29,
@@ -203,12 +211,12 @@ class SettingDialog extends StatelessWidget {
               Text(
                 'Apriori',
                 style: blackTextStyle.copyWith(
-                  fontSize: 16,
+                  fontSize: 15,
                   fontWeight: semiBold,
                 ),
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               Wrap(
                 spacing: 29,
@@ -470,6 +478,99 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class MenuNaiveBayesDialog extends GetView<AlgoritmaController> {
+  const MenuNaiveBayesDialog({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: EdgeInsets.zero,
+      alignment: Alignment.bottomCenter,
+      content: Container(
+        height: 230,
+        width: MediaQuery.of(context).size.width,
+        padding: const EdgeInsets.all(30),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(40),
+          color: lightBackgroundColor,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Menu',
+              style: blackTextStyle.copyWith(
+                fontSize: 16,
+                fontWeight: semiBold,
+              ),
+            ),
+            const SizedBox(
+              height: 30,
+            ),
+            Center(
+              child: Wrap(
+                spacing: 29,
+                runSpacing: 25,
+                children: [
+                  MenuItem(
+                    iconWidth: 33,
+                    iconUrl: 'assets/training.png',
+                    title: 'Training',
+                    onTap: () {
+                      Navigator.pushNamed(context, Routes.TRAININGNAIVEBAYES);
+                    },
+                  ),
+                  // MenuItem(
+                  //   iconWidth: 40,
+                  //   iconUrl: 'assets/testing.png',
+                  //   title: 'Testing',
+                  //   onTap: () {
+                  //     // Navigator.pushNamed(context, Routes.TESTING);
+                  //   },
+                  // ),
+                  MenuItem(
+                    iconWidth: 45,
+                    iconUrl: 'assets/prediksi.png',
+                    title: 'Processing',
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return SimpleDialog(
+                            title: const Text('Processing'),
+                            children: <Widget>[
+                              SimpleDialogOption(
+                                child: const Text('Klasifikasi'),
+                                onPressed: () async {
+                                  Navigator.pushNamed(
+                                      context, Routes.ITEMPREDIKSINAIVEBAYES);
+                                  // CacheManager.removeTestingItem();
+                                },
+                              ),
+                              // SimpleDialogOption(
+                              //   child: const Text('Performance'),
+                              //   onPressed: () {
+                              // Navigator.pushNamed(
+                              //     context, Routes.PROCESSING);
+                              //   },
+                              // ),
+                            ],
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

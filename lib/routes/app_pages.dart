@@ -42,6 +42,10 @@ import 'package:algoritma_knn/features/knn/testing_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_normalisasi_page_view.dart';
 import 'package:algoritma_knn/features/knn/training_page_view.dart';
 import 'package:algoritma_knn/features/home/algoritma_page_view.dart';
+import 'package:algoritma_knn/features/naive_bayes/bindings/item_prediksi_naive_bayes_binding.dart';
+import 'package:algoritma_knn/features/naive_bayes/bindings/training_naive_bayes_binding.dart';
+import 'package:algoritma_knn/features/naive_bayes/item_prediksi_naive_bayes_page_view.dart';
+import 'package:algoritma_knn/features/naive_bayes/training_naive_bayes_page_view.dart';
 import 'package:algoritma_knn/features/settingdata/atribut_page.dart';
 import 'package:algoritma_knn/features/settingdata/class_page.dart';
 import 'package:algoritma_knn/features/settingdata/title_input_page.dart';
@@ -187,6 +191,16 @@ class AppPages {
       name: _Paths.TABELRULSAPRIORI,
       page: () => TabelRulesAprioriPage(),
       binding: TabelRulesAprioriBinding(),
+    ),
+    GetPage(
+      name: _Paths.TRAININGNAIVEBAYES,
+      page: () => const TrainingNaiveBayesPage(),
+      binding: TrainingNaiveBayesBinding(),
+    ),
+    GetPage(
+      name: _Paths.ITEMPREDIKSINAIVEBAYES,
+      page: () => ItemPrediksiNaiveBayesPage(),
+      binding: ItemPrediksiNaiveBayesBinding(),
     ),
   ];
 }

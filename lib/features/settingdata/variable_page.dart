@@ -52,6 +52,7 @@ class _VariablePageState extends State<VariablePage> {
     await db.transaction((txn) async {
       await txn.delete(TBLVAR);
       await txn.delete(TBLDATAKMEANS);
+      await txn.delete(TBLTRAININGNAIVEBAYES);
 
       for (var element in listlabel) {
         await txn.insert(
@@ -63,7 +64,7 @@ class _VariablePageState extends State<VariablePage> {
         );
       }
     });
-    CustomSnackBar.showToast(context, "Berhasil diimport");
+    CustomSnackBar.showToast(context, "Berhasil disimpan");
     // Get.back();
   }
 

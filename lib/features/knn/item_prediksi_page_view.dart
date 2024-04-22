@@ -39,72 +39,79 @@ class ItemPrediksiPage extends GetView<ItemPrediksiController> {
             ]),
             // Future.wait([controller.getDBLabel(), controller.getDBClass()]),
             builder: (context, snapshot) {
-              if (snapshot.data != null) {
-                final columnVar = snapshot.data![0];
-                // final columnClassList = snapshot.data![1];
-
-                List<PlutoColumn> columnsAll = [];
-                List<PlutoColumn> columnsLabelVar =
-                    controller.getColumnsLabel(columnVar);
-
-                List<PlutoColumn> columnsClass = [
-                  PlutoColumn(
-                    enableEditingMode: false,
-                    title: 'DISTANCE',
-                    field: 'distance',
-                    type: PlutoColumnType.text(),
-                  ),
-                  PlutoColumn(
-                    enableEditingMode: false,
-                    title: 'CLASS',
-                    field: 'class',
-                    type: PlutoColumnType.text(),
-                  ),
-                ];
-
-                columnsAll.addAll(columnsLabelVar);
-                columnsAll.addAll(columnsClass);
-
-                return PlutoGrid(
-                  columns: columnsAll,
-                  rows: controller.rows,
-                  rowColorCallback: (rowColorContext) {
-                    if (rowColorContext.rowIdx <
-                        int.parse(CacheManager.loadDataKNNJUMLAHK()!)) {
-                      return Colors.green.withOpacity(0.3);
-                    }
-                    return Colors.white;
-                  },
-                  // onChanged: (PlutoGridOnChangedEvent event) {
-                  //   print(event.value);
-                  // },
-                  // onSelected: (event) {
-                  //   print(event);
-                  // },
-                  onLoaded: (event) {
-                    controller.stateManager = event.stateManager;
-
-                    final List<PlutoRow> newRows = controller.getRowsFromData();
-
-                    event.stateManager.appendRows(newRows);
-                  },
-                  configuration: const PlutoGridConfiguration(
-                      enableMoveDownAfterSelecting: false,
-                      enableMoveHorizontalInEditing: false,
-                      style: PlutoGridStyleConfig(
-                        // cellColorInReadOnlyState: Colors.black,
-                        // cellColorInEditState: Colors.black,
-                        // cellColorGroupedRow: Colors.black,
-                        // activatedBorderColor: Colors.black,
-                        // activatedColor: Colors.black,
-                        // checkedColor: Colors.black,
-                        borderColor: Color.fromARGB(255, 169, 169, 169),
-                      )),
-                );
-              } else if (snapshot.hasError) {
-                return Text("Error: ${snapshot.error}");
-              } else {
+              if (snapshot.connectionState == ConnectionState.waiting) {
                 return const CircularProgressIndicator();
+              } else if (snapshot.hasError) {
+                return Center(child: Text('Error: ${snapshot.error}'));
+              } else if (snapshot.hasData) {
+                if (snapshot.data == null || snapshot.data!.isEmpty) {
+                  return const Center(child: Text('Tidak ada data'));
+                } else {
+                  final columnVar = snapshot.data![0];
+                  // final columnClassList = snapshot.data![1];
+
+                  List<PlutoColumn> columnsAll = [];
+                  List<PlutoColumn> columnsLabelVar =
+                      controller.getColumnsLabel(columnVar);
+
+                  List<PlutoColumn> columnsClass = [
+                    PlutoColumn(
+                      enableEditingMode: false,
+                      title: 'DISTANCE',
+                      field: 'distance',
+                      type: PlutoColumnType.text(),
+                    ),
+                    PlutoColumn(
+                      enableEditingMode: false,
+                      title: 'CLASS',
+                      field: 'class',
+                      type: PlutoColumnType.text(),
+                    ),
+                  ];
+
+                  columnsAll.addAll(columnsLabelVar);
+                  columnsAll.addAll(columnsClass);
+
+                  return PlutoGrid(
+                    columns: columnsAll,
+                    rows: controller.rows,
+                    rowColorCallback: (rowColorContext) {
+                      if (rowColorContext.rowIdx <
+                          int.parse(CacheManager.loadDataKNNJUMLAHK()!)) {
+                        return Colors.green.withOpacity(0.3);
+                      }
+                      return Colors.white;
+                    },
+                    // onChanged: (PlutoGridOnChangedEvent event) {
+                    //   print(event.value);
+                    // },
+                    // onSelected: (event) {
+                    //   print(event);
+                    // },
+                    onLoaded: (event) {
+                      controller.stateManager = event.stateManager;
+
+                      final List<PlutoRow> newRows =
+                          controller.getRowsFromData();
+
+                      event.stateManager.appendRows(newRows);
+                    },
+                    configuration: const PlutoGridConfiguration(
+                        enableMoveDownAfterSelecting: false,
+                        enableMoveHorizontalInEditing: false,
+                        style: PlutoGridStyleConfig(
+                          // cellColorInReadOnlyState: Colors.black,
+                          // cellColorInEditState: Colors.black,
+                          // cellColorGroupedRow: Colors.black,
+                          // activatedBorderColor: Colors.black,
+                          // activatedColor: Colors.black,
+                          // checkedColor: Colors.black,
+                          borderColor: Color.fromARGB(255, 169, 169, 169),
+                        )),
+                  );
+                }
+              } else {
+                return const Center(child: Text('Unknown error'));
               }
             },
           )),

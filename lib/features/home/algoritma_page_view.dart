@@ -256,76 +256,78 @@ class MenuKNNDialog extends GetView<AlgoritmaController> {
           borderRadius: BorderRadius.circular(40),
           color: lightBackgroundColor,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Menu',
-              style: blackTextStyle.copyWith(
-                fontSize: 16,
-                fontWeight: semiBold,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Menu',
+                style: blackTextStyle.copyWith(
+                  fontSize: 16,
+                  fontWeight: semiBold,
+                ),
               ),
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            Center(
-              child: Wrap(
-                spacing: 29,
-                runSpacing: 25,
-                children: [
-                  MenuItem(
-                    iconWidth: 33,
-                    iconUrl: 'assets/training.png',
-                    title: 'Training',
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.TRAINING);
-                    },
-                  ),
-                  MenuItem(
-                    iconWidth: 40,
-                    iconUrl: 'assets/testing.png',
-                    title: 'Testing',
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.TESTING);
-                    },
-                  ),
-                  MenuItem(
-                    iconWidth: 45,
-                    iconUrl: 'assets/prediksi.png',
-                    title: 'Processing',
-                    onTap: () {
-                      showDialog(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return SimpleDialog(
-                            title: const Text('Processing'),
-                            children: <Widget>[
-                              SimpleDialogOption(
-                                child: const Text('Prediksi'),
-                                onPressed: () async {
-                                  Navigator.pushNamed(
-                                      context, Routes.ITEMPREDIKSIK);
-                                  CacheManager.removeTestingItem();
-                                },
-                              ),
-                              SimpleDialogOption(
-                                child: const Text('Performance'),
-                                onPressed: () {
-                                  Navigator.pushNamed(
-                                      context, Routes.PROCESSING);
-                                },
-                              ),
-                            ],
-                          );
-                        },
-                      );
-                    },
-                  ),
-                ],
+              const SizedBox(
+                height: 30,
               ),
-            ),
-          ],
+              Center(
+                child: Wrap(
+                  spacing: 20,
+                  runSpacing: 20,
+                  children: [
+                    MenuItem(
+                      iconWidth: 33,
+                      iconUrl: 'assets/training.png',
+                      title: 'Training',
+                      onTap: () {
+                        Navigator.pushNamed(context, Routes.TRAINING);
+                      },
+                    ),
+                    MenuItem(
+                      iconWidth: 40,
+                      iconUrl: 'assets/testing.png',
+                      title: 'Testing',
+                      onTap: () {
+                        Navigator.pushNamed(context, Routes.TESTING);
+                      },
+                    ),
+                    MenuItem(
+                      iconWidth: 45,
+                      iconUrl: 'assets/prediksi.png',
+                      title: 'Processing',
+                      onTap: () {
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return SimpleDialog(
+                              title: const Text('Processing'),
+                              children: <Widget>[
+                                SimpleDialogOption(
+                                  child: const Text('Prediksi'),
+                                  onPressed: () async {
+                                    Navigator.pushNamed(
+                                        context, Routes.ITEMPREDIKSIK);
+                                    CacheManager.removeTestingItem();
+                                  },
+                                ),
+                                SimpleDialogOption(
+                                  child: const Text('Performance'),
+                                  onPressed: () {
+                                    Navigator.pushNamed(
+                                        context, Routes.PROCESSING);
+                                  },
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -438,8 +440,8 @@ class MenuAprioriDialog extends GetView<AlgoritmaController> {
               ),
               Center(
                 child: Wrap(
-                  spacing: 29,
-                  runSpacing: 25,
+                  spacing: 20,
+                  runSpacing: 20,
                   children: [
                     MenuItem(
                       iconWidth: 33,

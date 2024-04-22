@@ -1,4 +1,5 @@
 import 'package:algoritma_knn/features/naive_bayes/controllers/item_klasifikasi_naive_bayes_controller.dart';
+import 'package:algoritma_knn/shared/snackbar.dart';
 import 'package:algoritma_knn/shared/theme.dart';
 import 'package:algoritma_knn/widgets/buttons.dart';
 import 'package:algoritma_knn/widgets/menu_item.dart';
@@ -170,7 +171,9 @@ class ItemKlasifikasiNaiveBayesPage
                           iconUrl: 'assets/probabilitas.png',
                           title: 'Atribut',
                           onTap: () {
-                            controller.saveProbabilitasAtribut(context);
+                            // controller.saveProbabilitasAtribut(context);
+                            CustomSnackBar.showToast(
+                                context, "Masih dalam pengembangan");
                           },
                         ),
                       ],
@@ -185,7 +188,9 @@ class ItemKlasifikasiNaiveBayesPage
             CustomFillButton(
               title: 'RESULT',
               color: purpleColor,
-              onPressed: () {},
+              onPressed: () {
+                CustomSnackBar.showToast(context, "Masih dalam pengembangan");
+              },
             ),
             const SizedBox(
               height: 50,

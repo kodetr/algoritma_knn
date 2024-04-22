@@ -20,7 +20,8 @@ class ItemKlasifikasiNaiveBayesController extends GetxController {
 
   Future<List<Map<String, dynamic>>> readDataTraining() async {
     Database db = await database.db;
-    final List<Map<String, dynamic>> maps = await db.query(TBLTRAINING);
+    final List<Map<String, dynamic>> maps =
+        await db.query(TBLTRAININGNAIVEBAYES);
 
     if (maps.isNotEmpty) {
       String json = maps.first['data_training'];
@@ -28,25 +29,6 @@ class ItemKlasifikasiNaiveBayesController extends GetxController {
       return List<Map<String, dynamic>>.from(dataList);
     }
 
-    return [];
-  }
-
-  Future<List<List<num>>> dataTraining() async {
-    List<Map<String, dynamic>> fetchedData = await readDataTraining();
-    List<List<num>> trainingSet = [];
-    if (fetchedData.isNotEmpty) {
-      for (var item in fetchedData) {
-        List<num> numericValues = [];
-        item.forEach((key, value) {
-          if (key != 'class') {
-            num data = num.parse(value.toString());
-            numericValues.add(data);
-          }
-        });
-        trainingSet.add(numericValues);
-      }
-      return trainingSet;
-    }
     return [];
   }
 
@@ -122,43 +104,46 @@ class ItemKlasifikasiNaiveBayesController extends GetxController {
 
   void saveProbabilitasClass(BuildContext context) async {
     //! proses belum selesai
+    List<Map<String, dynamic>> data = await readDataTraining();
+
+    print(data);
 
     // proses save database
-    String jsonString = jsonEncode('');
-    Database db = await database.db;
-    await db.transaction((txn) async {
-      await txn.delete(TBLPROBABILITASCLASS);
-      await txn.insert(
-        TBLPROBABILITASCLASS,
-        {
-          'data_class': jsonString,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+    // String jsonString = jsonEncode('');
+    // Database db = await database.db;
+    // await db.transaction((txn) async {
+    //   await txn.delete(TBLPROBABILITASCLASS);
+    //   await txn.insert(
+    //     TBLPROBABILITASCLASS,
+    //     {
+    //       'data_class': jsonString,
+    //     },
+    //     conflictAlgorithm: ConflictAlgorithm.replace,
+    //   );
 
-      CustomSnackBar.showToast(context, "Proses selesai");
-      Navigator.pushNamed(context, Routes.PROBABILITASCLASS);
-    });
+    //   CustomSnackBar.showToast(context, "Proses selesai");
+    //   Navigator.pushNamed(context, Routes.PROBABILITASCLASS);
+    // });
   }
 
   void saveProbabilitasAtribut(BuildContext context) async {
     //! proses belum selesai
 
-    // proses save database
-    String jsonString = jsonEncode('');
-    Database db = await database.db;
-    await db.transaction((txn) async {
-      await txn.delete(TBLPROBABILITASATTRIBUT);
-      await txn.insert(
-        TBLPROBABILITASATTRIBUT,
-        {
-          'data_atribut': jsonString,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+    // // proses save database
+    // String jsonString = jsonEncode('');
+    // Database db = await database.db;
+    // await db.transaction((txn) async {
+    //   await txn.delete(TBLPROBABILITASATTRIBUT);
+    //   await txn.insert(
+    //     TBLPROBABILITASATTRIBUT,
+    //     {
+    //       'data_atribut': jsonString,
+    //     },
+    //     conflictAlgorithm: ConflictAlgorithm.replace,
+    //   );
 
-      CustomSnackBar.showToast(context, "Proses selesai");
-      // Navigator.pushNamed(context, Routes.PROBABILITASATRIBUT);
-    });
+    //   CustomSnackBar.showToast(context, "Proses selesai");
+    //   // Navigator.pushNamed(context, Routes.PROBABILITASATRIBUT);
+    // });
   }
 }
